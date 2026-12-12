@@ -1,0 +1,112 @@
+{
+  "slug": "keras",
+  "hook": {
+    "en": "Keras 0.0.1 had a warning about “wild bugs” and a recipe for captioning images.",
+    "zh": "Keras 0.0.1 教你搭建图片描述模型，也提醒你当心「野生 bug」。"
+  },
+  "headline": {
+    "en": "An alpha with a taste for Homer",
+    "zh": "写进神经网络库的《奥德赛》"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "This was version 0.0.1, an alpha. After walking through a neural network for classifying sequences and a design for generating image captions, the README warned readers that “wild bugs may appear.” At the bottom came an explanation of the name, complete with a passage from the Odyssey.",
+        "zh": "这是 0.0.1，一个早期试用版。README 介绍了序列分类的神经网络和生成图片描述的模型结构，接着提醒读者「wild bugs may appear」。翻到末尾，还有项目名的来历，甚至引用了一段《奥德赛》。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The attraction for a researcher was being able to try an idea quickly. A model could be put together from individual layers in Python, in the same file as the experiment. The computation underneath relied on Theano.",
+        "zh": "对研究者而言，它的吸引力在于能快速试验一个想法。用 Python 把独立的层组合成模型，和实验写在同一个文件里就行。当时底层计算依靠 Theano。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The idea of interchangeable parts eventually reached the computation itself. Keras 3 lets a researcher keep much of a model definition and choose among JAX, TensorFlow and PyTorch to run it.",
+        "zh": "后来，可以自由替换的部件延伸到了计算框架本身。用 Keras 3，研究者能保留大部分模型定义，自选 JAX、TensorFlow 或 PyTorch 来运行。"
+      },
+      "source": "three"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-03-28",
+      "text": {
+        "en": "A commit adds what its author calls the first public version of Keras.",
+        "zh": "一条提交加入了作者所称的 Keras 首个公开版本。"
+      },
+      "source": "publicVersion"
+    },
+    {
+      "date": "2017-03-14",
+      "text": {
+        "en": "François Chollet announces Keras 2 and plans to bring the API into TensorFlow.",
+        "zh": "François Chollet 发布 Keras 2，并宣布将其 API 引入 TensorFlow 的计划。"
+      },
+      "source": "two"
+    },
+    {
+      "date": "2023-11-28",
+      "text": {
+        "en": "The Keras 3.0.0 package arrives on PyPI.",
+        "zh": "Keras 3.0.0 安装包在 PyPI 发布。"
+      },
+      "source": "pypi"
+    }
+  ],
+  "then": [
+    {
+      "en": "Theano backend",
+      "zh": "Theano 后端"
+    },
+    {
+      "en": "Stack layers in Python",
+      "zh": "用 Python 堆叠网络层"
+    },
+    {
+      "en": "Sequence classification with LSTM",
+      "zh": "用 LSTM 做序列分类"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Train on JAX, TensorFlow or PyTorch",
+      "zh": "用 JAX、TensorFlow 或 PyTorch 训练"
+    },
+    {
+      "en": "OpenVINO inference",
+      "zh": "OpenVINO 推理"
+    },
+    {
+      "en": "GPU and TPU cluster training",
+      "zh": "GPU、TPU 集群训练"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "An ambitious example can fit inside a very young library. Pair it with a frank warning so readers know how much to trust the result.",
+    "zh": "很年轻的库也能放进一个有雄心的示例。再加上一句坦诚的风险提示，读者就知道该对结果抱多大信心。"
+  },
+  "sources": {
+    "publicVersion": {
+      "title": "Keras · Add initial public version of Keras",
+      "url": "https://github.com/keras-team/keras/commit/37a1db225420851cc668600c49697d9a2057f098"
+    },
+    "two": {
+      "title": "Introducing Keras 2",
+      "url": "https://blog.keras.io/introducing-keras-2.html"
+    },
+    "three": {
+      "title": "Keras 3: Multi-backend deep learning",
+      "url": "https://keras.io/keras_3/"
+    },
+    "pypi": {
+      "title": "Keras 3.0.0 on PyPI",
+      "url": "https://pypi.org/project/keras/3.0.0/"
+    }
+  }
+}

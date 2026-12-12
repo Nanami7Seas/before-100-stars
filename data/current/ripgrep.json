@@ -1,0 +1,10 @@
+{
+  "id": 53631945,
+  "repo": "BurntSushi/ripgrep",
+  "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+  "stars": 71012,
+  "fork": false,
+  "archived": false,
+  "createdAt": "2016-03-11T02:02:33Z",
+  "capturedAt": "2026-12-12T04:26:02.000Z"
+}

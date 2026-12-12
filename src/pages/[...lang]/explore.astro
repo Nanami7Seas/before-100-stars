@@ -1,0 +1,41 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import Explorer from '../../components/Explorer'
+import { collection } from '../../lib/collection'
+import { languagePages } from '../../lib/paths'
+import { local } from '../../lib/words'
+import type { Lang } from '../../lib/schema'
+export const getStaticPaths = languagePages
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = local(lang)
+const index = collection().map(({ slug, repo, current, git, stars }) => ({
+  slug,
+  repo,
+  id: current.id,
+  firstParentRoot: git.snapshots[0].sha,
+  aliases: stars.growth.aliases,
+}))
+---
+
+<Shell
+  lang={lang}
+  page="explore"
+  route="explore/"
+  image="explore"
+  title={t('Explore a GitHub repository', '探索 GitHub 仓库')}
+  description={t(
+    'Compare a verified root commit with the latest revision of a public GitHub repository, including file sizes, file lists and README previews.',
+    '对比公开 GitHub 仓库中可核实的根提交与最新版本，查看文件体积、文件列表和 README 预览。',
+  )}
+>
+  <noscript>
+    {t(
+      'Enable JavaScript to read public repositories from GitHub.',
+      '请启用 JavaScript 从 GitHub 读取公开仓库。',
+    )}
+  </noscript>
+  <Explorer lang={lang} index={index} client:load />
+</Shell>

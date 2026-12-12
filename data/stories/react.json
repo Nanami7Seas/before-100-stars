@@ -1,0 +1,102 @@
+{
+  "slug": "react",
+  "hook": {
+    "en": "At one star, React said “Hello John.” Today the same demo greets Taylor.",
+    "zh": "只有 1 颗星时，React 用「Hello John」打招呼。如今同一个示例问候的是 Taylor。"
+  },
+  "headline": {
+    "en": "Hello John, meet Taylor",
+    "zh": "John，认识一下 Taylor"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The first example in this 2013 README takes a name and puts a greeting on the page. To say hello to John, you call React.createClass, load a second script to translate JSX in the browser and mount the result with React.renderComponent.",
+        "zh": "翻开 2013 年的 README，第一个例子接收一个名字，在页面上显示一句问候。要向 John 问好，可以用 React.createClass 创建组件，额外加载一个脚本，在浏览器里转换 JSX，再用 React.renderComponent 挂到页面上。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The interesting question comes on the second greeting. If the name changes, who edits the page? A week after launch, Pete Hunt explained the bargain. The developer describes the view again. React compares the two descriptions and works out which parts of the page to touch.",
+        "zh": "第二次打招呼才有意思。名字变了，谁来改页面？开源一周后，Pete Hunt 解释了这套分工。开发者重新描述界面，React 比较前后两份描述，算出页面上哪些地方需要改。"
+      },
+      "source": "design"
+    },
+    {
+      "text": {
+        "en": "Jump to the latest README. HelloMessage lives on as a plain function. A new API, createRoot, takes care of mounting it. The name on the screen is Taylor. The very first sentence describing React is still the same, word for word.",
+        "zh": "跳到最新的 README，HelloMessage 还在，写法变成了普通函数，挂载用上了 createRoot。屏幕上的名字换成 Taylor。再往上翻，两版介绍 React 的第一句话依然一字不差。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-06-05",
+      "text": {
+        "en": "Pete Hunt explains why React runs render again when data changes.",
+        "zh": "Pete Hunt 解释了数据变化时为何重新执行 render。"
+      },
+      "source": "design"
+    },
+    {
+      "date": "2014-05-29",
+      "text": {
+        "en": "The team recalls early skepticism about JSX and reports nearly 7,000 stars a year in.",
+        "zh": "开源一周年，团队回顾了早期对 JSX 的质疑，称仓库已接近 7,000 颗星。"
+      },
+      "source": "anniversary"
+    },
+    {
+      "date": "2019-02-06",
+      "text": {
+        "en": "React 16.8 makes Hooks stable, bringing state to function components.",
+        "zh": "React 16.8 正式发布 Hooks，让函数组件也可以管理状态。"
+      },
+      "source": "hooks"
+    },
+    {
+      "date": "2024-12-05",
+      "text": {
+        "en": "React 19 brings Actions to forms and adds useOptimistic for immediate feedback.",
+        "zh": "React 19 为表单引入 Actions，并加入了能即时反馈操作结果的 useOptimistic。"
+      },
+      "source": "actions"
+    }
+  ],
+  "then": [
+    { "en": "Components via React.createClass", "zh": "用 React.createClass 创建组件" },
+    { "en": "Optional JSX transform in the browser", "zh": "可在浏览器里转换 JSX" },
+    { "en": "Install with Bower", "zh": "可通过 Bower 安装" }
+  ],
+  "thenSource": "early",
+  "now": [
+    { "en": "Function components with props", "zh": "用函数组件接收属性" },
+    { "en": "Mount with createRoot", "zh": "用 createRoot 挂载组件" },
+    { "en": "Native mobile apps via React Native", "zh": "借助 React Native 开发原生移动应用" }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Try rewriting your oldest demo with your newest API. The lines you can leave alone may tell you what your users came for.",
+    "zh": "试着用最新的 API 重写你最早的示例。那些不用改的地方，或许正是用户一直需要的东西。"
+  },
+  "sources": {
+    "design": {
+      "title": "Why did we build React?",
+      "url": "https://legacy.reactjs.org/blog/2013/06/05/why-react.html"
+    },
+    "anniversary": {
+      "title": "One Year of Open-Source React",
+      "url": "https://legacy.reactjs.org/blog/2014/05/29/one-year-of-open-source-react.html"
+    },
+    "hooks": {
+      "title": "React v16.8: The One With Hooks",
+      "url": "https://legacy.reactjs.org/blog/2019/02/06/react-v16.8.0.html"
+    },
+    "actions": {
+      "title": "React v19",
+      "url": "https://react.dev/blog/2024/12/05/react-19"
+    }
+  }
+}

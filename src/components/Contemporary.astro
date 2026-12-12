@@ -1,0 +1,178 @@
+---
+import { ArrowRight, ArrowUpRight, Clock3 } from 'lucide-preact'
+import { Disk } from './Art'
+import { Share } from './Share'
+import { pathTo, projectPath } from '../lib/paths'
+import { countStars, date, local, number } from '../lib/words'
+import { sum } from '../lib/time'
+import type { Exhibit } from '../lib/museum'
+import type { Poster } from '../lib/poster'
+import type { Lang } from '../lib/schema'
+interface Props {
+  lang: Lang
+  project: Exhibit
+  other: Exhibit
+}
+const { lang, project, other } = Astro.props
+const t = local(lang)
+const gap = Math.abs(+new Date(project.stars.at) - +new Date(other.stars.at)) / 1000
+const eligible = project.stars.growth.eligible && other.stars.growth.eligible
+const a = sum(project.stars.growth.next30)
+const b = sum(other.stars.growth.next30)
+const title =
+  gap === 0
+    ? t('In the same second', '在同一秒')
+    : t(`${number(gap)} seconds apart`, `相隔 ${number(gap)} 秒`)
+const comparison =
+  project.stars.stars === other.stars.stars
+    ? t(
+        `${project.name} and ${other.name} each had ${countStars(lang, project.stars.stars)}.`,
+        `${project.name} 和 ${other.name} 当时各有 ${countStars(lang, project.stars.stars)}。`,
+      )
+    : t(
+        `${project.name} had ${countStars(lang, project.stars.stars)}. ${other.name} had ${countStars(lang, other.stars.stars)}.`,
+        `${project.name} 当时有 ${countStars(lang, project.stars.stars)}，${other.name} 有 ${countStars(lang, other.stars.stars)}。`,
+      )
+const outcome = eligible
+  ? t(
+      `Over the next 30 days the archive recorded ${number(a)} ${a === 1 ? 'star event' : 'star events'} for ${project.name} and ${number(b)} for ${other.name}.`,
+      `此后 30 天的公开加星记录中，${project.name} 有 ${number(a)} 次，${other.name} 有 ${number(b)} 次。`,
+    )
+  : t(
+      'A gap in the archive prevents a reliable 30-day comparison.',
+      '档案存在中断，无法可靠比较 30 天的加星活动。',
+    )
+const poster: Poster = {
+  title,
+  feature: eligible ? number(a) + '  /  ' + number(b) : date(lang, project.stars.at),
+  label: t('In the same archive hour', '同一小时档案'),
+  body: comparison + ' ' + outcome,
+  foot: date(lang, project.stars.at) + ' · GH Archive',
+  screen: eligible ? ['30', 'DAYS', 'STAR EVENTS'] : [String(gap), 'SEC', 'APART'],
+}
+---
+
+<aside id="contemporary" class="peer-room">
+  <div>
+    <p class="eyebrow">
+      <Clock3 size={16} />
+      {t('In the same archive hour', '同一小时档案')}
+    </p>
+    <h3>{title}</h3>
+    <p>
+      {comparison} {outcome}
+    </p>
+    <div class="row">
+      <Share
+        lang={lang}
+        filename={project.slug + '-and-' + other.slug}
+        main={poster}
+        label={t('Share comparison', '分享对照')}
+        permalink={projectPath(lang, project.slug) + '#contemporary'}
+        client:visible
+      />
+      <a href={pathTo(lang, 'methodology/#contemporaries')} class="inline">
+        {t('Why this pair?', '为什么选择这一组？')}
+        <ArrowUpRight size={14} />
+      </a>
+    </div>
+  </div>
+  <a class="peer-link" href={projectPath(lang, other.slug)}>
+    <Disk slug={other.slug} />
+    <div>
+      <span class="mono">{other.stars.at.slice(11, 19)} UTC</span>
+      <strong>{other.name}</strong>
+      <span>{other.article.hook[lang]}</span>
+    </div>
+    <ArrowRight size={21} />
+  </a>
+</aside>
+<style>
+  .peer-room {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 75px);
+    padding: 30px;
+    margin-top: 24px;
+    background: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  h3 {
+    font: 550 clamp(29px, 2.7vw, 38px)/1.15 var(--serif);
+    margin: 15px 0 6px;
+    letter-spacing: -0.03em;
+  }
+  p:not(.eyebrow),
+  .peer-link {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .row {
+    margin-top: 20px;
+    font-size: 13px;
+    gap: 18px;
+  }
+  .peer-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .peer-link > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .peer-link .mono {
+    font-size: 12px;
+  }
+  .peer-link strong {
+    display: block;
+    color: var(--ink);
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    margin: 5px 0;
+  }
+  .peer-link:hover strong {
+    color: var(--accent);
+  }
+  .peer-link :global(.disk) {
+    width: 60px;
+    transform: rotate(-6deg);
+    transition: transform 0.2s;
+  }
+  .peer-link:hover :global(.disk) {
+    transform: rotate(4deg);
+  }
+  @media (max-width: 880px) {
+    .peer-room {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px;
+      gap: 22px;
+    }
+    .peer-link {
+      padding-top: 18px;
+      border-top: 1px dashed var(--edge);
+    }
+    .peer-link :global(.disk) {
+      width: 48px;
+    }
+  }
+  @media (max-width: 480px) {
+    .peer-link {
+      gap: 10px;
+    }
+    .peer-link strong {
+      font-size: 18px;
+    }
+    .peer-link :global(.disk) {
+      width: 38px;
+    }
+    .peer-link > svg {
+      display: none;
+    }
+  }
+</style>

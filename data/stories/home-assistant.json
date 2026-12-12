@@ -1,0 +1,120 @@
+{
+  "slug": "home-assistant",
+  "hook": {
+    "en": "At three stars, Home Assistant could already play ten hours of Epic Sax Guy.",
+    "zh": "只有 3 颗星时，Home Assistant 已经能播放十小时版的「萨克斯哥」了。"
+  },
+  "headline": {
+    "en": "Sunset, a fireplace and ten hours of sax",
+    "zh": "日落、壁炉和十小时萨克斯"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Look closely at the Chromecast controls in the April 2014 README. You could send a video by ID, put a virtual fireplace on the screen or use a dedicated service called start_epic_sax. That last one queued up a ten-hour cut of Epic Sax Guy.",
+        "zh": "仔细看看 2014 年 4 月 README 里的 Chromecast 控制项。你能指定视频编号，给屏幕换上一座壁炉，或者调用一个专门的服务 start_epic_sax。最后这个会播一段长达十小时的「萨克斯哥」视频。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "It began with lights. In 2012, Paulus Schoutsen came across a Philips Hue kit with a hub, three bulbs and a local programming interface. He started playing with it in Python. The following September, he decided someone else might enjoy it too and put his work on GitHub.",
+        "zh": "故事是从灯泡开始的。2012 年，Paulus Schoutsen 接触到一套飞利浦 Hue 灯具，有一个网关、三只灯泡，还有一个能在本地调用的接口。他用 Python 捣鼓起来。第二年 9 月，他觉得别人或许也能用得上，就把代码放到了 GitHub。"
+      },
+      "source": "origin"
+    },
+    {
+      "text": {
+        "en": "The everyday trick was quieter. The software checked the router to see who was home and calculated when the sun would set. As daylight faded, the lights could come up gradually. When everyone left, they switched off.",
+        "zh": "更日常的功能安静得多。软件根据路由器上连接的设备判断家里有没有人，再算出日落时间。人在家时，天色渐暗，灯光就渐亮。人都出门了，灯也随之熄灭。"
+      },
+      "source": "early"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-09-17",
+      "text": {
+        "en": "Schoutsen shares the first version on GitHub.",
+        "zh": "Schoutsen 在 GitHub 上分享第一版。"
+      },
+      "source": "origin"
+    },
+    {
+      "date": "2021-08-04",
+      "text": {
+        "en": "A new dashboard breaks down household energy use by the hour.",
+        "zh": "新的能源面板能按小时展示家庭能耗。"
+      },
+      "source": "energy"
+    },
+    {
+      "date": "2023-05-03",
+      "text": {
+        "en": "The voice release pairs local speech recognition with local speech synthesis.",
+        "zh": "这次更新同时支持了本地语音识别与合成。"
+      },
+      "source": "voice"
+    },
+    {
+      "date": "2024-12-19",
+      "text": {
+        "en": "The project launches dedicated voice hardware, Voice Preview Edition.",
+        "zh": "项目推出专用语音硬件 Voice Preview Edition。"
+      },
+      "source": "hardware"
+    }
+  ],
+  "then": [
+    {
+      "en": "Detect arrivals via Wi-Fi",
+      "zh": "用无线网络判断到家状态"
+    },
+    {
+      "en": "Fade lights up at sunset",
+      "zh": "日落时逐渐亮灯"
+    },
+    {
+      "en": "Play videos on a Chromecast",
+      "zh": "用 Chromecast 播放视频"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Custom voice pipelines",
+      "zh": "自定义语音处理流程"
+    },
+    {
+      "en": "Local transcription with Whisper",
+      "zh": "用 Whisper 在本地识别语音"
+    },
+    {
+      "en": "Local speech with Piper",
+      "zh": "用 Piper 在本地合成语音"
+    }
+  ],
+  "nowSource": "voice",
+  "note": {
+    "en": "A tiny bit of code can tell you whose living room a project came from. There is room in a useful first release for one feature that makes you laugh.",
+    "zh": "几行代码就能让人想象出项目诞生的那间客厅。即使是实用至上的第一版，也可以留一个让自己发笑的功能。"
+  },
+  "sources": {
+    "origin": {
+      "title": "10 years Home Assistant",
+      "url": "https://www.home-assistant.io/blog/2023/09/17/10-years-home-assistant/"
+    },
+    "energy": {
+      "title": "Energy Management in Home Assistant",
+      "url": "https://www.home-assistant.io/blog/2021/08/04/home-energy-management/"
+    },
+    "voice": {
+      "title": "2023.5: Let’s talk!",
+      "url": "https://www.home-assistant.io/blog/2023/05/03/release-20235/"
+    },
+    "hardware": {
+      "title": "The era of open voice assistants has arrived",
+      "url": "https://www.home-assistant.io/blog/2024/12/19/voice-Preview-edition-the-era-of-open-voice/"
+    }
+  }
+}

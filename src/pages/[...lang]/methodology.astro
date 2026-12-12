@@ -1,0 +1,487 @@
+---
+import { ArrowRight, Download, FileSearch, GitCommitHorizontal } from 'lucide-preact'
+import Shell from '../../layouts/Shell.astro'
+import { base, languagePages, projectPath, pathTo, commitLink } from '../../lib/paths'
+import { collection } from '../../lib/collection'
+import coverage from '../../../data/coverage.json'
+import { local, number, timestamp, common } from '../../lib/words'
+import { findSnapshot } from '../../lib/museum'
+import type { Lang } from '../../lib/schema'
+import '../../styles/methods.css'
+
+export const getStaticPaths = languagePages
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = local(lang)
+const repo = import.meta.env.REPOSITORY_URL
+const items = collection()
+const withheld = items.filter((x) => !x.stars.growth.eligible)
+const example = items.find((x) => x.slug === 'react')!
+const event = example.stars
+const revision = findSnapshot(example.git, 'early')
+const sections = [
+  ['definition', t('Before 100', '百星之前')],
+  ['events', t('Reading a chart', '如何读图')],
+  ['source-lines', t('Measuring code', '统计口径')],
+  ['contemporaries', t('Contemporaries', '同期档案')],
+  ['explorer', t('Live lookups', '在线查询')],
+  ['archives', t('Other archives', '其他档案库')],
+  ['contribute', t('Contribute', '参与贡献')],
+  ['corrections', t('Corrections', '提交纠错')],
+  ['credits', t('Credits & rights', '鸣谢与权利')],
+]
+const measures = [
+  [
+    common.files[lang],
+    t(
+      'Regular Git files only, including images, tests and vendored code. We skip symlinks and submodules. Trees over 3,000 files load a separate path index.',
+      '统计普通 Git 文件，含图片、测试和第三方代码。排除符号链接和子模块。超过 3,000 个文件时，完整路径索引按需加载。',
+    ),
+  ],
+  [
+    common.lines[lang],
+    t(
+      'Nonblank physical lines, including comments, in recognized UTF-8 source files up to 1 MiB each. Exclude binary files, LFS pointers, common build, vendor, test, fixture and documentation paths, minified files and recognized generated code. Unmarked generated code can slip through.',
+      '统计每个不超过 1 MiB、可识别的 UTF-8 源文件中的非空物理行，包含注释。排除二进制、LFS 指针、常见构建、第三方、测试、样本和文档目录、压缩文件及可识别的生成代码。未标记的生成代码仍可能混入。',
+    ),
+  ],
+  [
+    t('Languages', '语言'),
+    t(
+      'Shares of those same lines by extension or script interpreter. Each file gets one label. GitHub Linguist can return different shares because it measures bytes.',
+      '按扩展名或脚本解释器给每个文件标注一种语言，计算其行数占比。GitHub Linguist 按字节计量，结果可能不同。',
+    ),
+  ],
+  [
+    common.dependencies[lang],
+    t(
+      'One named package manifest per snapshot. We count declared npm dependencies, Cargo dependencies, Python project dependencies or direct Go requirements. This excludes separate development and peer sections. It cannot describe a full monorepo or resolved lockfile.',
+      '每个快照选择一份注明路径的清单，统计 npm、Cargo、Python 项目中的依赖项，或 Go 直接依赖。单列的开发和对等依赖不计入。此数无法代表整个多包仓库或锁文件。',
+    ),
+  ],
+  [
+    t('Commits & authors', '提交与作者'),
+    t(
+      'All commits reachable from this revision, including merges. Author IDs count distinct trimmed, lowercased Git author email fields. We store the count. Bots, aliases and shared addresses make it an imperfect measure of people.',
+      '包括沿合并分支可达的所有提交。按 Git 作者邮箱去除首尾空白、转小写后去重，仅保存数量。机器人、别名和共用邮箱都会让它与实际人数产生偏差。',
+    ),
+  ],
+]
+const knowledge = [
+  [
+    'GH Archive',
+    'https://www.gharchive.org/',
+    t(
+      'Public GitHub events in hourly files since February 2011. Older Timeline API data and post-2014 Events API records have different fields. Archive access can fail. We pin exact lines and retain small extracts.',
+      '自 2011 年 2 月起按小时保存公开事件。早期 Timeline API 和 2015 年起的 Events API 字段不同。文件可能暂时不可用，因此我们固定行号并保留少量必要字段。',
+    ),
+  ],
+  [
+    'GitHub Archive Program',
+    'https://archiveprogram.github.com/approach/',
+    t(
+      'Long-term preservation of software, including periodic snapshots. A preserved source tree alone gives no star reading at a particular second.',
+      '长期保存软件和定期快照。仅凭保存下来的源码树，无法确定某一秒的星数。',
+    ),
+  ],
+  [
+    'Software Heritage',
+    'https://archive.softwareheritage.org/api/',
+    t(
+      'Origin visits, snapshots and revision graphs can help check a lost history. Our lookup of the old facebook/react address found a November 2026 visit. Visit times differ from commit times. API quotas apply.',
+      '来源访问记录、快照和版本关系能帮助查验遗失的历史。查询 facebook/react 旧地址时找到了 2026 年 11 月的存档访问。访问时间与提交时间不同，接口也有额度限制。',
+    ),
+  ],
+  [
+    'Internet Archive',
+    'https://archive.org/help/wayback_api.php',
+    t(
+      'Wayback can locate a nearby crawl of a page. For facebook/react on May 29, 2013 the closest result we received was October 6. That gap rules it out as evidence for launch day.',
+      'Wayback 可以定位邻近日期的页面抓取。查找 2013 年 5 月 29 日的 facebook/react 页面时，返回的最近结果为 10 月 6 日，无法用于证明首日情况。',
+    ),
+  ],
+]
+const counts = [
+  [items.length, t('Repositories', '仓库')],
+  [
+    items.reduce((n, x) => n + 1 + (x.stars.later?.length ?? 0), 0),
+    t('Archived readings', '历史星数记录'),
+  ],
+  [items.reduce((n, x) => n + x.git.snapshots.length, 0), t('Git snapshots', 'Git 快照')],
+] as const
+---
+
+<Shell
+  lang={lang}
+  page="methodology"
+  title={common.methodology[lang]}
+  route="methodology/"
+  description={t(
+    'Follow a star reading back to its original GitHub event. Check the commit, counting rules, archive gaps and selection of contemporaries.',
+    '从星数观测追溯到 GitHub 原始事件，核对提交、统计规则、档案缺口与同期档案选取方法。',
+  )}
+>
+  <div class="dots methods-hero">
+    <div class="wrap method-wrap">
+      <div>
+        <p class="eyebrow">
+          <FileSearch size={17} />
+          {common.methodology[lang]}
+        </p>
+        <h1 class="page-title">
+          {t('How do we ', '我们如何')}
+          <em class="accent">{t('know?', '核实历史？')}</em>
+        </h1>
+        <p class="lead">
+          {t(
+            'Start with one star. Follow it all the way back to a line in the archive.',
+            '从一颗星出发，一直追溯到原始档案中的一行。',
+          )}
+        </p>
+      </div>
+      <dl class="method-counts">
+        {counts.map(([n, what]) => (
+          <div>
+            <dt>{what}</dt>
+            <dd class="mono">{number(n)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+  <div class="wrap method-wrap methods-body">
+    <nav aria-label={t('On this page', '本页目录')}>
+      <p class="kicker">{t('Field notes', '研究笔记')}</p>
+      {sections.map(([id, label], i) => (
+        <a href={'#' + id}>
+          <span>0{i + 1}</span>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <article class="prose">
+      <section id="definition">
+        <h2>{t('What counts as “before 100”?', '什么是「百星之前」？')}</h2>
+        <p>
+          <strong>
+            {t(
+              'A public event must record a balance of 0–99 stars and a specific Git revision of the same repository.',
+              '必须有一条公开事件，同时记载同一仓库的 0 至 99 颗星和具体 Git 版本。',
+            )}
+          </strong>{' '}
+          {t(
+            'A timestamp on a commit alone cannot tell us how many people had starred the project. We never estimate a balance from a daily total.',
+            '提交时间本身无法说明当时的星数。我们不会从每日总量估算某个时点的余额。',
+          )}
+        </p>
+        <figure class="evidence-example">
+          <figcaption>
+            <span class="eyebrow">
+              <GitCommitHorizontal size={17} /> {event.repo}
+            </span>
+            <span class="mono">ID {event.repoId}</span>
+          </figcaption>
+          <dl>
+            <div>
+              <dt>{t('Commit time', '提交时间')}</dt>
+              <dd>{timestamp(revision.committedAt)}</dd>
+            </div>
+            <div>
+              <dt>{t('PR event', '拉取请求事件')}</dt>
+              <dd>{timestamp(event.at)}</dd>
+            </div>
+            <div>
+              <dt>{event.field}</dt>
+              <dd>
+                <strong>★ {event.stars}</strong>
+              </dd>
+            </div>
+            <div>
+              <dt>base.sha</dt>
+              <dd>
+                <a href={commitLink(example.repo, event.sha)}>{event.sha.slice(0, 12)}</a>
+              </dd>
+            </div>
+          </dl>
+          <p>
+            <a href={event.archive}>{event.archive.split('/').pop()}</a> · {t('line', '行号')}{' '}
+            {event.line}
+          </p>
+          <a class="inline" href={projectPath(lang, 'react') + '#sources'}>
+            {t('Audit the React exhibit', '复核 React 的证据')}
+            <ArrowRight size={15} />
+          </a>
+        </figure>
+        <p>
+          {t(
+            'We check the embedded UTC event time, numeric repository ID, default branch and public non-fork status. For an opened pull request, we read its base commit. Some older pushes also contain a counter and a head SHA. Archive filenames can use another time zone.',
+            '我们检查事件内的 UTC 时间、数字仓库 ID、默认分支及公开且非派生的仓库状态。对于新建的拉取请求，取目标分支的基准提交。部分早期推送也包含星数和提交 SHA。文件名所用时区可能不同。',
+          )}
+        </p>
+        <p>
+          {t(
+            'The reading can lag a change. A project may have passed 100 before losing stars. The evidence establishes one recorded moment below 100. Its first crossing and its final moment below 100 may both be unknown.',
+            '计数器更新可能滞后。项目也可能曾经超过 100 颗星，随后又因取消星标而回落。我们能确认的是一次低于 100 的记录。首次到达百星和最后一次低于百星的时刻可能都未知。',
+          )}
+        </p>
+        <details>
+          <summary>{t('How to replay the record', '如何重放这条证据')}</summary>
+          <p>
+            {t(
+              'From a local checkout with dependencies installed, run the commands below. The first checks the original UTF-8 event line against the stored SHA-256, excluding its line ending. It also compares the activity query. The second recomputes the snapshots from pinned Git objects.',
+              '在本地项目安装依赖后运行以下命令。第一条核对原始 UTF-8 事件行的 SHA-256（去掉行尾换行符），同时比对活动查询结果。第二条用固定的 Git 对象重新计算快照。',
+            )}
+          </p>
+          <pre>pnpm data:stars react{'\n'}node scripts/git/collect.ts --slug react --check</pre>
+          <p>
+            {t(
+              'A matching hash detects changes relative to our copy. It provides no upstream signature.',
+              '散列值可检测内容相对于馆藏的变化。上游没有为它提供数字签名。',
+            )}
+          </p>
+          <a href={base + 'records/react.json'} class="inline" download>
+            <Download size={15} />
+            {t('Download the evidence', '下载该展品证据')} · JSON
+          </a>
+        </details>
+      </section>
+      <section id="events">
+        <h2>{t('Two ways of counting stars', '两种星数口径')}</h2>
+        <p>
+          {t(
+            'In October 2014, a React event carried a balance of 9,794 stars. By that timestamp the index already held 10,011 star additions. Subtracting the two cannot recover the number of removals.',
+            '2014 年 10 月，React 有一次星数观测为 9,794 颗。同一时点，索引已记录 10,011 次加星。两数相减无法还原取消星标的次数。',
+          )}
+        </p>
+        <p>
+          {t('Our charts count public ', '图表统计公开的 ')}
+          <a href="https://docs.github.com/en/rest/using-the-rest-api/github-event-types#watchevent">
+            WatchEvent
+          </a>{' '}
+          {t('actions marked started in the ', '事件，取 ')}
+          <a href="https://clickhouse.com/docs/get-started/sample-datasets/playground">
+            ClickHouse
+          </a>{' '}
+          {t(
+            'github_events index. A second star after a removal counts again. We collapse records from the same account in the same second across reviewed names. The index can miss events and names can be reused.',
+            '的 github_events 索引中动作标记为 started 的记录。取消后再次加星会被再次记录。同一账号同一秒在已核实别名下的记录合并计数。索引可能漏记，旧名称也可能被其他仓库重用。',
+          )}
+        </p>
+        <p>
+          {t(
+            'We use UTC months from September 2012 through April 2025. A zero means no matching rows. A milestone counts additions since the start of coverage. We stop before ',
+            '统计窗口为 2012 年 9 月至 2025 年 4 月，按 UTC 自然月汇总。零表示未找到记录。里程碑按覆盖期内累计加星计算。此后存在 ',
+          )}
+          <a href="https://open-digger.cn/en/docs/user-docs/data-sources/github">
+            {t('documented archive gaps', '已知档案缺口')}
+          </a>
+          {t(
+            '. Later readings use their own capture dates.',
+            '，因此停止统计。之后的星数单独标明采集日期。',
+          )}
+        </p>
+        <p>
+          {t(
+            'The GitHub ID ties a direct reading to the current repository across transfers. The chart index only exposes names. Each chart links to the exact query, including the cutoffs we used for retired names.',
+            '直接星数记录通过 GitHub ID 对应迁移后的当前仓库。图表索引仅提供仓库名，每个图表都能打开实际查询，包含停用旧名的时间边界。',
+          )}
+        </p>
+      </section>
+      <section id="source-lines">
+        <h2>{t('What changed in the code?', '代码发生了什么变化？')}</h2>
+        <p>
+          {t(
+            'We follow the first parent of the early revision back to its root. This can include unpublished work. A release marks a pinned tag commit. “Latest” is the saved default branch head. We date its Git capture and its GitHub star reading separately.',
+            '从早期版本沿第一父系回到根提交，期间可能包含未公开的工作。版本标签指向核实过的固定提交。「最新快照」是采集时保存的默认分支头，其 Git 采集时间和星数观测时间分别列明。',
+          )}
+        </p>
+        <p>
+          {t(
+            'A rewrite may leave an early commit outside the current history. ',
+            '历史改写可能让早期提交脱离当前分支。',
+          )}
+          <a href={projectPath(lang, 'vue')}>
+            {t('Vue illustrates this split.', 'Vue 就有这样的分叉。')}
+          </a>{' '}
+          {t('Each total belongs to its own branch history.', '各项统计仅对应各自可追溯的历史。')}
+        </p>
+        <p>
+          {t('One commit can appear at more than one observation. ', '同一个提交可能出现在多条观测中。')}
+          <a href={projectPath(lang, 'vue') + '#june-2018'}>
+            {t(
+              'In June 2018, two Vue readings shared the same Git revision.',
+              '2018 年 6 月，Vue 两条星数读数对应同一个 Git 版本。',
+            )}
+          </a>{' '}
+          {t(
+            'The file counts agree because the SHA agrees. A path match across different commits guarantees only that the spelling and case of the path agree.',
+            '相同的 SHA 对应相同的文件树。不同提交之间的路径匹配仅表示完整路径及大小写一致，文件内容可能有变化。',
+          )}
+        </p>
+        <dl class="rules">
+          {measures.map(([label, text]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          {t(
+            'Each story links claims to primary or dated material. Curator’s notes are interpretations. A release and a sudden burst of stars in the same week leave the cause open.',
+            '每篇故事都将事实连接到一手资料或有时间记录的材料。策展人手记属于解读。同一周内发生新版本发布和加星激增，也无法单凭时间证明因果。',
+          )}
+        </p>
+      </section>
+      <section id="contemporaries">
+        <h2>{t('What was happening in the same hour?', '同一小时，还有哪些项目？')}</h2>
+        <p>
+          {t(
+            'We started with popular projects. To see beyond those successes we looked for repositories from the same archive hour with a similar language family, age and star count. We chose them before checking their later activity. Only public histories we could verify made the cut. This sample cannot predict the odds of a new project succeeding.',
+            '主展项目选自后来流行的仓库。为了减轻幸存者偏差，我们在查看后续结果前，按语言族、仓库年龄和相近星数，从同一小时的档案中选取同期项目。只有仍能核实公开历史的仓库才有机会入选。不能用这组样本估算新项目的成功率。',
+          )}
+        </p>
+        <p>
+          {t(
+            'We count recorded star additions over 30 days of 86,400 seconds each, starting at each observation and excluding the end instant. We flag intervals with known gaps or hours without a single star action anywhere in GitHub’s global index. Even other hours can have omissions.',
+            '从各自的观测时刻起算 30 天的加星事件。每天 86,400 秒，包含起点，排除终点。窗口内若存在已知缺档，或任一小时内 GitHub 全站索引都没有加星记录，我们会标明缺口。其他时段仍可能存在部分漏记。',
+          )}
+        </p>
+        <details id="coverage">
+          <summary>{t('Check the archive gaps', '核对缺档时段')}</summary>
+          <p>
+            {t(
+              `Across ${number(coverage.observedHours + coverage.emptyHours.length)} UTC hours, ${number(coverage.emptyHours.length)} had no star events in the global index. We also excluded ${number(coverage.additionalHours.length)} known partial hours. The file lists both sets, the query and a checksum for the observed hours.`,
+              `在 ${number(coverage.observedHours + coverage.emptyHours.length)} 个 UTC 小时中，全站索引有 ${number(coverage.emptyHours.length)} 个小时没有任何加星记录。另排除了 ${number(coverage.additionalHours.length)} 个已知有部分缺失的小时。清单列出了两类时段、查询和已观测时段的校验值。`,
+            )}
+          </p>
+          <p>
+            {t('Projects with known gaps in the 30-day window', '30 天窗口内有已知缺档的项目')}
+            {' · '}
+            {withheld.map((p, i) => (
+              <>
+                {i > 0 ? ' · ' : ''}
+                <a href={projectPath(lang, p.slug) + '#growth'}>{p.name}</a>
+              </>
+            ))}
+          </p>
+          <p>
+            <a href={base + 'coverage.json'} download="coverage.json">
+              <Download size={14} /> {t('Download coverage data', '下载覆盖数据')} (JSON)
+            </a>
+            {' · '}
+            <a href={coverage.query}>{t('Replay the query', '复查原查询')}</a>
+          </p>
+        </details>
+        <a class="inline" href={pathTo(lang, '?category=peers#collection')}>
+          {t('Explore contemporaries', '浏览同期档案')} <ArrowRight size={15} />
+        </a>
+      </section>
+      <section id="explorer">
+        <h2>{t('Look up a public repository', '查阅公开仓库')}</h2>
+        <p>
+          {t(
+            'Submitting a repository makes up to ten anonymous API calls directly from your browser to GitHub. Its usual ',
+            '提交查询后，你的浏览器会直接匿名调用 GitHub API，最多 10 次。通常的 ',
+          )}
+          <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">
+            {t('limit', '访问上限')}
+          </a>
+          {t(
+            ' is 60 per IP per hour. We send no token or cookies. A shared link pre-fills the search. This tab can reuse up to three complete reports of 256 KiB each for ten minutes. If session storage is blocked they stay in page memory. Refresh requests a fresh reading. Oversized responses can leave parts of a report unavailable.',
+            ' 是每个 IP 每小时 60 次。请求不携带令牌或 Cookie。分享链接会预填地址，同一标签页可在 10 分钟内复用最多 3 份完整报告，每份不超过 256 KiB。存储被禁用时只保存在页面内存中。点击刷新会重新请求。超大响应可能导致报告部分缺失。',
+          )}
+        </p>
+        <p>
+          {t(
+            'We inspect the latest commit, verify a parentless commit on the last page of that pinned listing when possible, then compare regular files and READMEs. Forks may show their parent’s history. Truncated trees have no total. Results stay separate from the collection.',
+            '先读取最新提交，尝试在固定于该提交的列表末页验证无父提交的根版本，再对比普通文件与 README。派生仓库可能继承上游历史。文件树被截断时不显示总数。在线结果不会进入馆藏。',
+          )}
+        </p>
+        <p>
+          <a href="https://docs.github.com/en/rest/activity/starring#get-repository-star-history">
+            {t('GitHub’s history endpoint', 'GitHub 的星标历史接口')}
+          </a>
+          {t(
+            ' groups surviving stars by calendar week. We check the week containing the creation date. Boundaries may differ from UTC, and ',
+            ' 按自然周汇总目前仍保留的星标。我们查看仓库创建日期所在的那一周。周界可能偏离 UTC，且',
+          )}
+          <a href="https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/">
+            {t('removed stars disappear', '已取消的星标会消失')}
+          </a>
+          {t('. It cannot establish the original balance.', '，无法据此还原历史余额。')}
+        </p>
+      </section>
+      <section id="archives">
+        <h2>{t('What the archives preserve', '档案库保存了什么？')}</h2>
+        <dl class="rules">
+          {knowledge.map(([name, url, text]) => (
+            <div>
+              <dt>
+                <a href={url}>{name}</a>
+              </dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section id="contribute">
+        <h2>{t('Add a piece of history', '补上一段历史')}</h2>
+        <p>
+          {t(
+            'Start with a repository ID, an archive file and its line number, and a revision that still resolves. A translation, a dated primary source or a better question is equally useful. Check the instructions in CONTRIBUTING.md before preparing a patch.',
+            '可以从仓库 ID、带行号的档案原始文件和一个仍可访问的提交入手。翻译、带日期的一手资料或更好的匿名题目同样有帮助。准备补丁前请查看 CONTRIBUTING.md。',
+          )}
+        </p>
+        {repo && (
+          <a class="inline" href={repo + '#contributing'}>
+            {t('Contributor guide', '查看贡献指南')} <ArrowRight size={15} />
+          </a>
+        )}
+      </section>
+      <section id="corrections">
+        <h2>{t('Found a discrepancy?', '发现记录有误？')}</h2>
+        <p>
+          {t(
+            'Send the exhibit URL, stage, disputed field and primary source to the maintainer of this copy. Include the SHA and UTC timestamp when available. Leave out personal data, secrets and full event payloads.',
+            '请将展品链接、阶段、存疑字段和一手资料发给本站维护者。尽可能提供 SHA 和 UTC 时间。不要提供个人信息、密钥或完整的事件载荷。',
+          )}
+        </p>
+        <div class="row">
+          {repo && (
+            <a class="button small solid" href={repo + '/issues/new?template=correction.yml'}>
+              {t('Open a correction', '提交纠错')}
+            </a>
+          )}
+          <a class="button small" href={base + 'correction.md'} download>
+            <Download size={15} />
+            {t('Download report template', '下载纠错模板')}
+          </a>
+        </div>
+      </section>
+      <section id="credits">
+        <h2>{t('Credits & rights', '鸣谢与权利')}</h2>
+        <p>
+          {t(
+            'Thanks to the upstream authors and volunteer archivists. Every exhibit lists original files and available notices under Sources. We show excerpts only after a license review. Otherwise we link to the revision. Raw text is inert, images and embeds stay off, and some excerpts are clipped or redacted.',
+            '感谢原项目作者和档案维护者。各展品的资料来源列出了原始文件和可用的许可声明。仅在核查许可后展示节选，其他情况链接到原版本。文本不会执行，图片与嵌入内容不加载，部分节选经截断或脱敏处理。',
+          )}
+        </p>
+        <p>
+          {t(
+            'The museum code is MIT licensed. Upstream rights remain with the respective owners. The pixel computer illustration was created with an image generation tool. Read our ',
+            '博物馆代码使用 MIT 许可。上游材料的权利归各自权利人。像素电脑插画使用图像生成工具创作。查看',
+          )}
+          <a href={base + 'notices.txt'}>{t('software and typeface notices', '软件和字体声明')}</a>
+          {t(' and GitHub’s ', '及 GitHub 的')}
+          <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">
+            {t('acceptable use policies', '可接受使用政策')}
+          </a>
+          {t('.', '。')}
+        </p>
+      </section>
+    </article>
+  </div>
+</Shell>

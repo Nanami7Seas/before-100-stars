@@ -1,0 +1,128 @@
+{
+  "slug": "mistral",
+  "hook": {
+    "en": "Two three-star projects, 83 seconds apart. One managed lights. The other ran cloud tasks.",
+    "zh": "两条 3 星记录只隔了 83 秒。一个项目管家里的灯，另一个管云端任务。"
+  },
+  "headline": {
+    "en": "A cloud workflow and a living room",
+    "zh": "云端工作流和一间客厅"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "At 20:55:16 UTC on 23 April 2014, a push to Mistral recorded three stars. At 20:56:39, a pull request to Home Assistant recorded the same number. Both were Python projects interested in what should happen next, on very different scales.",
+        "zh": "2014 年 4 月 23 日，按 UTC 时间，20 时 55 分 16 秒，一次推送记录了 Mistral 的三颗星。20 时 56 分 39 秒，Home Assistant 的一条拉取请求也记录了三颗星。两个 Python 项目都在安排接下来应该做的事，只是场景截然不同。"
+      },
+      "source": "hour"
+    },
+    {
+      "text": {
+        "en": "Mistral’s job was to schedule work in an OpenStack cloud. Start the API server and you were only halfway there. The README reminded developers to run at least one executor to process the tasks. For local debugging, the two could run together without a separate message broker.",
+        "zh": "Mistral 要在 OpenStack 云里调度任务。启动 API 服务只是第一步。README 提醒开发者，至少还要运行一个执行器，才能真正处理任务。本地调试时可以把两者放在一起，省去单独的消息中间件。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The current guide opens with a small puzzle. You have asked the cloud for a new virtual machine. When can you use it? One task requests the machine and saves its ID. A second looks for that exact ID in the active state, waiting five seconds between retries.",
+        "zh": "现在的指南开头抛出一道小问题。你向云平台申请了一台虚拟机，什么时候才能用上？一个任务发起申请并记下机器编号，另一个任务按编号查询机器是否已就绪，每次重试相隔五秒。"
+      },
+      "source": "language"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-04-23",
+      "text": {
+        "en": "The project merges support for workflow logging.",
+        "zh": "项目合入工作流日志功能。"
+      },
+      "source": "logging"
+    },
+    {
+      "date": "2014-08-27",
+      "text": {
+        "en": "A change introduces workflows as independent entities.",
+        "zh": "工作流开始成为独立的对象。"
+      },
+      "source": "workflow"
+    },
+    {
+      "date": "2014-10-14",
+      "text": {
+        "en": "An API endpoint for scheduled triggers is merged.",
+        "zh": "定时触发器的 API 接口合入项目。"
+      },
+      "source": "cron"
+    },
+    {
+      "date": "2016-12-22",
+      "text": {
+        "en": "New tests cover joining 100 and 500 parallel tasks.",
+        "zh": "新增测试覆盖 100 和 500 个并行任务的汇合。"
+      },
+      "source": "parallel"
+    }
+  ],
+  "then": [
+    {
+      "en": "Schedule cloud tasks",
+      "zh": "调度云端任务"
+    },
+    {
+      "en": "Separate API and executor processes",
+      "zh": "独立的 API 和执行器进程"
+    },
+    {
+      "en": "Local debugging without RabbitMQ",
+      "zh": "本地调试可省去 RabbitMQ"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Describe workflows in YAML",
+      "zh": "用 YAML 描述工作流"
+    },
+    {
+      "en": "Pass results between tasks",
+      "zh": "在任务间传递结果"
+    },
+    {
+      "en": "Retry with configurable delays",
+      "zh": "配置重试间隔"
+    }
+  ],
+  "nowSource": "language",
+  "note": {
+    "en": "A light turning on and a cloud machine becoming ready are both changes of state. You can understand a large automation system by following one transition from request to result.",
+    "zh": "灯亮了，云端的机器就绪了，都是一次状态变化。理解一套庞大的自动化系统，可以从跟踪一件事的请求和结果开始。"
+  },
+  "sources": {
+    "hour": {
+      "title": "GH Archive · 23 April 2014 · lines 18087 and 18545 (gzip, 6.7 MiB)",
+      "url": "https://data.gharchive.org/2014-04-23-13.json.gz"
+    },
+    "language": {
+      "title": "OpenStack · Mistral Workflow Language v2",
+      "url": "https://docs.openstack.org/mistral/latest/user/wf_lang_v2.html"
+    },
+    "logging": {
+      "title": "Mistral · Merge workflow logging",
+      "url": "https://github.com/openstack/mistral/commit/e1a63d4bf6b2b79d6f9515c4124fe08d3c3db719"
+    },
+    "workflow": {
+      "title": "Mistral · Standalone workflows",
+      "url": "https://github.com/openstack/mistral/commit/2b64cae30819ded2efbf7d2db9b2a0106bb49f65"
+    },
+    "cron": {
+      "title": "Mistral · API endpoint for cron triggers",
+      "url": "https://github.com/openstack/mistral/commit/5d2b557f3222d43f791a3b7666ca57954b9fcf28"
+    },
+    "parallel": {
+      "title": "Mistral · Tests for parallel tasks",
+      "url": "https://github.com/openstack/mistral/commit/75f8894c725ab0bcbe8d6cfe2afb55499036b159"
+    }
+  }
+}

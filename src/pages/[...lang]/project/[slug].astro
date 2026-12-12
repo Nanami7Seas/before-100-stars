@@ -1,0 +1,116 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-preact'
+import Shell from '../../../layouts/Shell.astro'
+import { entries, exhibit, sharedPathCounts } from '../../../lib/collection'
+import { pathTo, languagePages, projectPath, github } from '../../../lib/paths'
+import { categories, common, date, local, number } from '../../../lib/words'
+import { projectPosters } from '../../../lib/poster'
+import { reference } from '../../../lib/museum'
+import { Disk } from '../../../components/Art'
+import { Machine } from '../../../components/Machine'
+import { Growth } from '../../../components/Growth'
+import { Share } from '../../../components/Share'
+import Record from '../../../components/Record.astro'
+import Contemporary from '../../../components/Contemporary.astro'
+import type { Lang } from '../../../lib/schema'
+import '../../../styles/project.css'
+
+export function getStaticPaths() {
+  return languagePages().flatMap(({ params, props }) =>
+    entries.map(({ slug }, index) => ({
+      params: { ...params, slug },
+      props: { ...props, index },
+    })),
+  )
+}
+interface Props {
+  lang: Lang
+  index: number
+}
+const { lang, index } = Astro.props
+const t = local(lang)
+const project = exhibit(entries[index])
+const match = entries.find((x) => x.slug === project.matchedTo || x.matchedTo === project.slug)
+const next = entries[(index + 1) % entries.length]
+const { name, repo, stars, current, category, slug, article } = project
+const posters = projectPosters(lang, project)
+const overlaps = sharedPathCounts(project)
+const events = article.events.map(({ date, text, source }) => ({
+  date,
+  text: text[lang],
+  url: reference(project, lang, source).url,
+}))
+const route = 'project/' + slug + '/'
+const title =
+  name + t(' at ', ' · ') + number(stars.stars) + t(stars.stars === 1 ? ' star' : ' stars', ' 颗星时')
+---
+
+<Shell
+  lang={lang}
+  page="museum"
+  route={route}
+  title={title}
+  description={article.hook[lang]}
+  image={slug}
+>
+  <div class="wrap exhibit">
+    <div class="crumb">
+      <a href={pathTo(lang, '?show=all#collection')} class="inline">
+        <ArrowLeft size={16} />
+        {t('Collection', '全部馆藏')}
+      </a>
+      <span class="kicker">
+        {t('Exhibit', '藏品')} {String(index + 1).padStart(3, '0')} / {categories[category][lang]}
+      </span>
+      <div class="crumb-tools">
+        <a href={github(repo)} class="inline" target="_blank" rel="noopener noreferrer">
+          GitHub <ArrowUpRight size={15} />
+        </a>
+        <Share lang={lang} slug={slug} filename={slug} {...posters} overlaps={overlaps} client:load />
+      </div>
+    </div>
+    <div class="project-head">
+      <Disk slug={slug} />
+      <div class="project-copy">
+        <h1>{name}</h1>
+        <p>{article.hook[lang]}</p>
+      </div>
+      <div class="project-counts">
+        <div>
+          <span class="kicker">{date(lang, stars.at, 'month')}</span>
+          <strong>
+            <Star class="star" size={21} aria-label={common.stars[lang]} />
+            {number(stars.stars)}
+          </strong>
+        </div>
+        <ArrowRight size={25} strokeWidth={1.5} aria-hidden="true" />
+        <div>
+          <span class="kicker">{date(lang, current.capturedAt, 'month')}</span>
+          <strong>
+            <Star class="star" size={21} aria-label={common.stars[lang]} />
+            {number(current.stars)}
+          </strong>
+        </div>
+      </div>
+    </div>
+    <Machine project={project} lang={lang} overlaps={overlaps} client:load />
+    <section id="growth" class="exhibit-room" aria-label={t('Growth', '增长记录')}>
+      <Growth lang={lang} archive={stars} events={events} client:visible />
+      {match && <Contemporary lang={lang} project={project} other={exhibit(match)} />}
+    </section>
+    <Record project={project} lang={lang} />
+    <div class="next-room">
+      <a href={pathTo(lang, 'explore/')} class="link-button">
+        {t('Explore another repository', '探索其他仓库')} <ArrowUpRight size={16} />
+      </a>
+      <a class="next-project" href={projectPath(lang, next.slug)}>
+        <Disk slug={next.slug} />
+        <span>
+          <span class="kicker">{t('Next exhibit', '下一件展品')}</span>
+          <b>{next.name}</b>
+        </span>
+        <ArrowRight size={23} />
+      </a>
+    </div>
+  </div>
+</Shell>

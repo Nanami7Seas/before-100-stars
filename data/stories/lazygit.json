@@ -1,0 +1,108 @@
+{
+  "slug": "lazygit",
+  "hook": {
+    "en": "At 27 stars, lazygit could squash commits. Its author was still on his first Go project.",
+    "zh": "27 颗星时，lazygit 已经能合并提交了。这还是作者的第一个 Go 项目。"
+  },
+  "headline": {
+    "en": "The email after Show HN",
+    "zh": "发完 Show HN 之后的那封邮件"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "An early pitch asked whether you were tired of typing Git commands but too stubborn to switch to a desktop app. In fourteen files, Jesse Duffield had built a terminal interface for staging changes, handling conflicts and browsing diffs. Near the bottom he mentioned this was his first project in Go.",
+        "zh": "早期介绍问读者，敲 Git 命令敲烦了，又倔得不肯换桌面应用？Jesse Duffield 用十四个文件做出了能暂存改动、处理冲突、查看差异的终端界面。直到末尾他才提到，这是他第一次用 Go 做项目。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "In his five-year retrospective, Duffield recalled earlier attempts to get the word out that went largely unnoticed. After posting to Hacker News he had already forgotten about it by the afternoon. Then an email arrived asking which license covered the code.",
+        "zh": "五周年时，Duffield 回忆，此前几次分享几乎无人问津。发到 Hacker News 以后，到了下午他已经把这事忘了。直到收到一封邮件，有人想知道这些代码用了什么许可证。"
+      },
+      "source": "five"
+    },
+    {
+      "text": {
+        "en": "There was a more serious lesson in the install guide. Duffield later wrote that a missing character in an alias example could overwrite a reader’s shell configuration. Leave the historical commands in the archive. The mistake became the opening of his essay marking a million downloads.",
+        "zh": "安装指南里还有一堂更严肃的课。Duffield 后来写道，设置别名的示例少了一个字符，可能覆盖读者的终端配置。这里的历史命令请勿照着执行。这次失误后来成了他纪念百万次下载那篇文章的开头。"
+      },
+      "source": "million"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-08-05",
+      "text": {
+        "en": "A Show HN post sparks a discussion about keyboard shortcuts and Git interfaces.",
+        "zh": "一条 Show HN 帖子引发了对快捷键和 Git 界面的讨论。"
+      },
+      "source": "hn"
+    },
+    {
+      "date": "2023-08-05",
+      "text": {
+        "en": "Duffield looks back on the project’s first five years.",
+        "zh": "Duffield 回顾项目的前五年。"
+      },
+      "source": "five"
+    },
+    {
+      "date": "2025-02-01",
+      "text": {
+        "en": "The author reports a million downloads and revisits early mistakes.",
+        "zh": "作者宣布下载量突破百万，也重提早期的失误。"
+      },
+      "source": "million"
+    }
+  ],
+  "then": [
+    {
+      "en": "Stage files",
+      "zh": "暂存文件"
+    },
+    {
+      "en": "Resolve merge conflicts",
+      "zh": "处理合并冲突"
+    },
+    {
+      "en": "Squash or rename commits",
+      "zh": "合并提交或修改提交说明"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Stage individual lines",
+      "zh": "逐行暂存"
+    },
+    {
+      "en": "Create Git worktrees",
+      "zh": "创建 Git 工作树"
+    },
+    {
+      "en": "Undo selected commit and branch actions",
+      "zh": "撤销部分提交与分支操作"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Try the installation guide on a clean account. The first thing a stranger runs may be a line you wrote in passing after finishing the app.",
+    "zh": "用一个干净的账户走一遍安装流程。陌生人运行的第一行命令，可能恰好是你写完应用后随手添上的那行。"
+  },
+  "sources": {
+    "hn": {
+      "title": "Show HN: I made a tool that made me faster at Git",
+      "url": "https://news.ycombinator.com/item?id=17689014"
+    },
+    "five": {
+      "title": "Lazygit Turns 5",
+      "url": "https://jesseduffield.com/Lazygit-5-Years-On/"
+    },
+    "million": {
+      "title": "1 million Lazygit downloads, one embarrassment at a time",
+      "url": "https://jesseduffield.com/Embarrassment/"
+    }
+  }
+}

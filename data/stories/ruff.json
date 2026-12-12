@@ -1,0 +1,112 @@
+{
+  "slug": "ruff",
+  "hook": {
+    "en": "At 94 stars, Ruff’s entire list of check codes fit on ten lines.",
+    "zh": "94 颗星时，Ruff 的检查规则编号只占十行。"
+  },
+  "headline": {
+    "en": "Ten checks and a crash warning",
+    "zh": "十条规则和一则崩溃警告"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Open src/checks.rs and you can take in Ruff’s whole vocabulary at once. Ten codes cover mistakes like importing a name you never use, writing a line that’s too long or putting a return statement outside a function.",
+        "zh": "打开 src/checks.rs，Ruff 能报哪些错，一眼就能看完。十个编号里，有的管导入后没用到的名字，有的管过长的行，还有的管写在函数外的 return。"
+      },
+      "source": "checks"
+    },
+    {
+      "text": {
+        "en": "The README led with a speed chart for checking CPython. Just below it came a warning that the prototype might crash on your code. Even at this size, it could watch a directory and skip unchanged files on the next run.",
+        "zh": "README 一开头就是检查 CPython 的速度对比图。往下几行，作者提醒读者，这个原型遇到你的代码可能会崩溃。即便规模这么小，它已经能监听文件变化，再次运行时跳过没改过的文件。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The current README counts over 900 built-in rules and lists automatic fixes. That old unused-import check is a nice place to see the difference. Ruff can now remove the offending import for you.",
+        "zh": "最新快照的 README 列出了 900 多条内置规则，还介绍了自动修复。拿当年那条未使用的导入来说，现在 Ruff 可以直接替你删掉它。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-08-30",
+      "text": {
+        "en": "Charlie Marsh publishes his case for faster Python tooling.",
+        "zh": "Charlie Marsh 撰文探讨怎样让 Python 开发工具跑得更快。"
+      },
+      "source": "launch"
+    },
+    {
+      "date": "2023-10-24",
+      "text": {
+        "en": "Ruff’s formatter enters beta, sharing a parser with the linter.",
+        "zh": "Ruff 格式化工具进入测试阶段，与检查工具共用解析器。"
+      },
+      "source": "format"
+    },
+    {
+      "date": "2024-05-22",
+      "text": {
+        "en": "The native Rust language server enters beta in 0.4.5.",
+        "zh": "0.4.5 版中的 Rust 原生语言服务器进入测试阶段。"
+      },
+      "source": "server"
+    }
+  ],
+  "then": [
+    {
+      "en": "Python 3.10 syntax",
+      "zh": "Python 3.10 语法"
+    },
+    {
+      "en": "Watch mode",
+      "zh": "监听文件变化"
+    },
+    {
+      "en": "Cache for unchanged files",
+      "zh": "缓存未改动文件的结果"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Over 900 built-in rules",
+      "zh": "900 多条内置规则"
+    },
+    {
+      "en": "Automatic fixes",
+      "zh": "自动修复"
+    },
+    {
+      "en": "Python code formatting",
+      "zh": "Python 代码格式化"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "The most useful line under a performance chart might be the warning. It tells a prospective user what the benchmark couldn’t test.",
+    "zh": "性能图下最值得读的，也许就是那行警告。它告诉想试用的人，这张图还没测到什么。"
+  },
+  "sources": {
+    "checks": {
+      "title": "Ruff · src/checks.rs at 94 stars",
+      "url": "https://github.com/astral-sh/ruff/blob/1e67ce229fa70a268b7d1ca42a9cc3588941fa17/src/checks.rs#L8-L20"
+    },
+    "launch": {
+      "title": "Charlie Marsh · Python tooling could be much, much faster",
+      "url": "https://notes.crmarsh.com/python-tooling-could-be-much-much-faster"
+    },
+    "format": {
+      "title": "Astral · The Ruff Formatter",
+      "url": "https://astral.sh/blog/the-ruff-formatter"
+    },
+    "server": {
+      "title": "Astral · The Ruff Language Server",
+      "url": "https://astral.sh/blog/ruff-v0.4.5"
+    }
+  }
+}

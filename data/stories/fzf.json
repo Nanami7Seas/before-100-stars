@@ -1,0 +1,112 @@
+{
+  "slug": "fzf",
+  "hook": {
+    "en": "At 87 stars, fzf needed Ruby. Its Go rewrite was almost a year away.",
+    "zh": "87 颗星时，fzf 得装好 Ruby 才能跑。离用 Go 重写还有将近一年。"
+  },
+  "headline": {
+    "en": "A new engine for the same keystrokes",
+    "zh": "换了语言，留下了快捷键"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "A command you ran last week has slipped your mind. Press Ctrl-R, type the part you remember and choose a match. That shortcut was already in the 2014 README. The entire repository at this point held ten files, and the finder needed Ruby to run.",
+        "zh": "上周敲过的一条命令想不起来了。按 Ctrl-R，输入还记得的几个字，挑出那条命令。2014 年的 README 里已经有了这个快捷键。当时整个仓库只有十个文件，运行搜索工具还得安装 Ruby。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "In January 2015 a commit titled “Rewrite fzf in Go” landed in the project’s history. The next steps show how carefully the transition happened.",
+        "zh": "2015 年 1 月，提交记录里出现了「Rewrite fzf in Go」。接下来的改动透露了这次迁移里一个体贴的小细节。"
+      },
+      "source": "rewrite"
+    },
+    {
+      "text": {
+        "en": "If downloading the new binary failed, the installer could still fall back to the Ruby version. For a while, both implementations had a job.",
+        "zh": "如果新的二进制文件下载失败，安装脚本还会退回 Ruby 版。在一段时间里，两种实现都派得上用场。"
+      },
+      "source": "fallback"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-01-03",
+      "text": {
+        "en": "The Go rewrite is committed on January 3 UTC, January 4 in the commit’s local time.",
+        "zh": "Go 重写版的提交时间为 UTC 1 月 3 日，按提交记录的当地时区已是 1 月 4 日。"
+      },
+      "source": "rewrite"
+    },
+    {
+      "date": "2015-01-12",
+      "text": {
+        "en": "The project merges the rewrite in pull request #116.",
+        "zh": "项目通过第 116 号 PR 合入重写版。"
+      },
+      "source": "merge"
+    },
+    {
+      "date": "2024-03-13",
+      "text": {
+        "en": "Version 0.48.0 bundles shell integration scripts inside the executable.",
+        "zh": "0.48.0 版将 shell 集成脚本打包进可执行文件。"
+      },
+      "source": "shell"
+    }
+  ],
+  "then": [
+    {
+      "en": "Search shell history with Ctrl-R",
+      "zh": "Ctrl-R 搜索命令历史"
+    },
+    {
+      "en": "Select several matches",
+      "zh": "多选匹配结果"
+    },
+    {
+      "en": "Vim integration",
+      "zh": "集成 Vim"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "One portable executable",
+      "zh": "单个可执行文件"
+    },
+    {
+      "en": "Preview text or images",
+      "zh": "预览文字或图像"
+    },
+    {
+      "en": "Programmable key bindings",
+      "zh": "可编程快捷键"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A rewrite can be a quiet upgrade. Someone searching their command history may care most about whether yesterday’s shortcut still works.",
+    "zh": "重写也可以悄无声息。对一个正在翻命令历史的人来说，最关心的也许只是昨天的快捷键今天还能不能用。"
+  },
+  "sources": {
+    "rewrite": {
+      "title": "Rewrite fzf in Go",
+      "url": "https://github.com/junegunn/fzf/commit/f3177305d5572b26f135fc045481358b4eb1bf69"
+    },
+    "fallback": {
+      "title": "Fall back to Ruby version when download failed",
+      "url": "https://github.com/junegunn/fzf/commit/0a6cb62169ebe1abb63aa5c70868df7c40441b1c"
+    },
+    "merge": {
+      "title": "Merge pull request #116",
+      "url": "https://github.com/junegunn/fzf/commit/209a6d36ad900468d54ce0c2d13fefed2c4c836e"
+    },
+    "shell": {
+      "title": "fzf 0.48.0",
+      "url": "https://github.com/junegunn/fzf/releases/tag/0.48.0"
+    }
+  }
+}

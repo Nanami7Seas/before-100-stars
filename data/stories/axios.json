@@ -1,0 +1,108 @@
+{
+  "slug": "axios",
+  "hook": {
+    "en": "In 2014, Axios asked for user 12345. The latest README still does.",
+    "zh": "2014 年，Axios 的示例在查询 12345 号用户。最新的 README 里，查的还是这个人。"
+  },
+  "headline": {
+    "en": "A little piece of Angular, on its own",
+    "zh": "从 Angular 里独立出来的小工具"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Buried under “Credits” is a miniature design brief. The author liked the $http service in AngularJS and wanted something similar that worked outside the framework. At 72 stars, Axios already made requests from both the browser and Node.js, with a shared Promise interface.",
+        "zh": "翻到 README 末尾的致谢，里面藏着一份简短的设计说明。作者喜欢 AngularJS 的 $http 服务，想在框架之外也能用上类似的东西。72 颗星时，Axios 已经能通过统一的 Promise 接口在浏览器和 Node.js 里发请求。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The browser list reached back to Internet Explorer 8. The installation instructions put Bower before npm. And the first example sent a request looking for a user with ID 12345, then printed the response inside a callback.",
+        "zh": "浏览器兼容列表一直写到 IE8。安装说明里，Bower 排在 npm 前面。第一个示例发请求查找 12345 号用户，然后在回调里打印结果。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "That user is still there. The current guide asks for the very same URL, now with await. Along the way the client learned to intercept requests, cancel work in flight and send requests through the Fetch API.",
+        "zh": "这个用户今天还在。新版指南请求的仍是同一个网址，写法变成了 await。这些年，客户端还学会了拦截请求、取消进行中的操作，以及通过 Fetch API 发送请求。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-12-08",
+      "text": {
+        "en": "Pull request #27 adds interceptor support.",
+        "zh": "第 27 号 PR 加入拦截器支持。"
+      },
+      "source": "intercept"
+    },
+    {
+      "date": "2022-10-04",
+      "text": {
+        "en": "Version 1.0.0 adds a way to clear all interceptors on an instance.",
+        "zh": "1.0.0 版提供了清空实例上全部拦截器的方法。"
+      },
+      "source": "one"
+    },
+    {
+      "date": "2024-05-19",
+      "text": {
+        "en": "Axios 1.7.0 introduces a Fetch adapter.",
+        "zh": "Axios 1.7.0 引入 Fetch 适配器。"
+      },
+      "source": "fetch"
+    }
+  ],
+  "then": [
+    {
+      "en": "Browser and Node requests",
+      "zh": "浏览器和 Node 请求"
+    },
+    {
+      "en": "Automatic JSON conversion",
+      "zh": "自动转换 JSON"
+    },
+    {
+      "en": "Promise-based responses",
+      "zh": "基于 Promise 的响应"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Request and response interceptors",
+      "zh": "请求和响应拦截器"
+    },
+    {
+      "en": "Cancellation with AbortController",
+      "zh": "用 AbortController 取消请求"
+    },
+    {
+      "en": "Fetch adapter",
+      "zh": "Fetch 适配器"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "If you reach for a framework just to use one of its helpers, you may have found a good boundary for a standalone library.",
+    "zh": "如果你引入一个框架只是为了其中一个小工具，或许已经找到了拆出一个独立库的好切口。"
+  },
+  "sources": {
+    "intercept": {
+      "title": "Merge pull request #27: Adding support for interceptors",
+      "url": "https://github.com/axios/axios/commit/b9fb9fec49b1f63bd5ed166eea6bd84df8db5209"
+    },
+    "one": {
+      "title": "Axios 1.0.0 changelog",
+      "url": "https://github.com/axios/axios/blob/26fd9fd43a0c8690341a4254abcd60649c27e9c2/CHANGELOG.md#L1975-L1989"
+    },
+    "fetch": {
+      "title": "Axios 1.7.0 changelog",
+      "url": "https://github.com/axios/axios/blob/26fd9fd43a0c8690341a4254abcd60649c27e9c2/CHANGELOG.md#L1203-L1207"
+    }
+  }
+}

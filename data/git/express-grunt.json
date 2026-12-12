@@ -1,0 +1,160 @@
+{
+  "repo": "eunjae-lee/node-express-grunt-boilerplate",
+  "defaultBranch": "master",
+  "capturedAt": "2026-12-12T04:40:53.401Z",
+  "snapshots": [
+    {
+      "id": "first",
+      "sha": "664ca748005448277e6abcbb53b39a604826cc08",
+      "committedAt": "2013-11-18T05:19:54.000Z",
+      "subject": "Initial commit",
+      "files": 1,
+      "tree": [
+        "README.md"
+      ],
+      "lines": 0,
+      "sourceFiles": 0,
+      "languages": {},
+      "commits": 1,
+      "contributors": 1,
+      "readme": {
+        "path": "README.md",
+        "blob": "84d2b6f95afbb1414e3813e13cebdee121b34134",
+        "bytes": 172
+      }
+    },
+    {
+      "id": "early",
+      "sha": "2ced9aa3785ff0b42f26f0d4c07e52d1eb51800e",
+      "committedAt": "2014-01-27T05:20:22.000Z",
+      "subject": "pm launches process with appname from config",
+      "files": 30,
+      "tree": [
+        ".gitignore",
+        "Gruntfile.coffee",
+        "README.md",
+        "app.coffee",
+        "assets/coffeescripts/index.coffee",
+        "assets/less/app.less",
+        "assets/less/index.less",
+        "assets/vendor/bootstrap-3.0.0/config.json",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap-theme.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap-theme.min.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap.min.css",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.eot",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.svg",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.ttf",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.woff",
+        "assets/vendor/bootstrap-3.0.0/js/bootstrap.js",
+        "assets/vendor/bootstrap-3.0.0/js/bootstrap.min.js",
+        "assets/vendor/javascripts/jquery-1.10.2.min.js",
+        "assets/vendor/javascripts/jquery-2.0.3.min.js",
+        "assets/vendor/javascripts/jquery-2.0.3.min.map",
+        "assets/vendor/stylesheets/normalize.css",
+        "config.sample.coffee",
+        "package.json",
+        "public/.gitkeep",
+        "routes/routes.coffee",
+        "tmp/.gitkeep",
+        "views/index.jade",
+        "views/layout.jade",
+        "views/login.jade"
+      ],
+      "lines": 186,
+      "sourceFiles": 5,
+      "languages": {
+        "CoffeeScript": 186
+      },
+      "commits": 57,
+      "contributors": 4,
+      "manifest": {
+        "path": "package.json",
+        "name": "appname",
+        "version": "0.0.1",
+        "dependencies": 5
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "620eb53a83d61d350584537b5a5f67d2a923adaf",
+        "bytes": 4480
+      },
+      "code": {
+        "path": "app.coffee",
+        "blob": "666cf87e398432edbf7d2974313295ae0fbdbe26",
+        "bytes": 1049
+      }
+    },
+    {
+      "id": "now",
+      "sha": "c0f5820db07a78db762c522f249401f2066ad801",
+      "committedAt": "2018-06-23T04:40:01.000Z",
+      "subject": "Update README.md",
+      "files": 37,
+      "tree": [
+        ".gitignore",
+        "Gruntfile.coffee",
+        "README.md",
+        "app.coffee",
+        "assets/coffeescripts/index.coffee",
+        "assets/less/app.less",
+        "assets/less/index.less",
+        "assets/vendor/bootstrap-3.0.0/config.json",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap-theme.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap-theme.min.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap.css",
+        "assets/vendor/bootstrap-3.0.0/css/bootstrap.min.css",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.eot",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.svg",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.ttf",
+        "assets/vendor/bootstrap-3.0.0/fonts/glyphicons-halflings-regular.woff",
+        "assets/vendor/bootstrap-3.0.0/js/bootstrap.js",
+        "assets/vendor/bootstrap-3.0.0/js/bootstrap.min.js",
+        "assets/vendor/javascripts/jquery-1.10.2.min.js",
+        "assets/vendor/javascripts/jquery-2.0.3.min.js",
+        "assets/vendor/javascripts/jquery-2.0.3.min.map",
+        "assets/vendor/stylesheets/normalize.css",
+        "check.coffee",
+        "config.sample.coffee",
+        "gulpfile.coffee",
+        "gulpfile.js",
+        "log/.gitkeep",
+        "logger.coffee",
+        "package.json",
+        "public/.gitkeep",
+        "routes/main.coffee",
+        "routes/users.coffee",
+        "src/init.coffee",
+        "tmp/.gitkeep",
+        "views/index.jade",
+        "views/layout.jade",
+        "views/login.jade"
+      ],
+      "lines": 282,
+      "sourceFiles": 11,
+      "languages": {
+        "CoffeeScript": 280,
+        "JavaScript": 2
+      },
+      "commits": 80,
+      "contributors": 5,
+      "manifest": {
+        "path": "package.json",
+        "name": "appname",
+        "version": "0.0.1",
+        "dependencies": 13
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "e14edea5cd6434bc6d4406014ffa8342c0701809",
+        "bytes": 5420
+      },
+      "code": {
+        "path": "app.coffee",
+        "blob": "85a7abe3ac2b2d39bb6fdfdde9f1baf29ee1a5f8",
+        "bytes": 589
+      }
+    }
+  ],
+  "notices": {}
+}

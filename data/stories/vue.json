@@ -1,0 +1,108 @@
+{
+  "slug": "vue",
+  "hook": {
+    "en": "Vue’s homepage had no code sample. The site drew 10,245 unique visits on day one.",
+    "zh": "Vue 发布时，首页连一段示例代码都没有，官网首日却有 10,245 次独立访问。"
+  },
+  "headline": {
+    "en": "The missing example",
+    "zh": "首页上少了一个示例"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "At 21 stars, Vue had instructions for running browser tests and a note on getting Internet Explorer 9 to cooperate. One thing you could do with it was bind a plain JavaScript object to a piece of HTML so either side could update the other.",
+        "zh": "只有 21 颗星时，Vue 已经写好了浏览器测试说明，还专门交代怎样兼容 IE9。只要把普通 JavaScript 对象和一段 HTML 绑在一起，改动任一方就能更新另一方。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "On a Sunday evening, Evan You finished the docs and posted the site to Hacker News, EchoJS and Reddit. His launch diary records 10,245 unique visits to the site on day one, 1,880 to GitHub and a gain of 181 stars. The homepage had no code sample. The examples page offered three text links.",
+        "zh": "周日晚上，尤雨溪写完文档，把网站发到了 Hacker News、EchoJS 和 Reddit。他在首发日记里记下了第一天的数字。官网有 10,245 次独立访问，GitHub 仓库有 1,880 次，新增 181 颗星。那时首页没有示例代码，示例页只放了三个文字链接。"
+      },
+      "source": "launch"
+    },
+    {
+      "text": {
+        "en": "Follow this particular repository to the end and you find a signpost. The Vue 2 README sends new work to vuejs/core, the home of Vue 3. The two repositories have separate histories and star counts.",
+        "zh": "沿着这个仓库看到最后，迎接你的是一块路牌。Vue 2 的 README 把读者指向 Vue 3 所在的 vuejs/core。两个仓库的历史和星数分开计算。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-02-02",
+      "text": {
+        "en": "Evan You posts the project on three developer forums after finishing the docs.",
+        "zh": "尤雨溪完成文档后，把项目发到三个开发者社区。"
+      },
+      "source": "launch"
+    },
+    {
+      "date": "2022-07-01",
+      "text": {
+        "en": "Vue 2.7 backports the Composition API and script setup from Vue 3.",
+        "zh": "Vue 2.7 从 Vue 3 移植了组合式 API 和 script setup。"
+      },
+      "source": "naruto"
+    },
+    {
+      "date": "2023-12-31",
+      "text": {
+        "en": "Official support ends for Vue 2. Its final release is 2.7.16.",
+        "zh": "Vue 2 结束官方维护，最终版本为 2.7.16。"
+      },
+      "source": "eol"
+    }
+  ],
+  "then": [
+    {
+      "en": "Two-way binding to plain objects",
+      "zh": "普通对象双向绑定"
+    },
+    {
+      "en": "Browser tests with Grunt",
+      "zh": "通过 Grunt 运行浏览器测试"
+    },
+    {
+      "en": "IE9 support with a polyfill",
+      "zh": "引入补丁后支持 IE9"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Composition API in Vue 2.7",
+      "zh": "Vue 2.7 的组合式 API"
+    },
+    {
+      "en": "Single-file component script setup",
+      "zh": "单文件组件的 script setup"
+    },
+    {
+      "en": "CSS v-bind in component styles",
+      "zh": "在组件样式中使用 CSS v-bind"
+    }
+  ],
+  "nowSource": "naruto",
+  "note": {
+    "en": "Nearly half of visitors who went beyond the homepage headed straight to the examples, according to the launch diary. Try making that second click unnecessary.",
+    "zh": "据首发日记记载，在继续浏览网站的访客中，近一半下一步就点开了示例。不妨直接把示例放在首页，替他们省下这一次点击。"
+  },
+  "sources": {
+    "launch": {
+      "title": "First Week of Launching Vue.js",
+      "url": "https://blog.evanyou.me/2014/02/11/first-week-of-launching-an-oss-project/"
+    },
+    "naruto": {
+      "title": "Vue 2.7 “Naruto” Released",
+      "url": "https://blog.vuejs.org/posts/vue-2-7-naruto"
+    },
+    "eol": {
+      "title": "Vue 2 Has Reached End of Life",
+      "url": "https://v2.vuejs.org/eol/"
+    }
+  }
+}

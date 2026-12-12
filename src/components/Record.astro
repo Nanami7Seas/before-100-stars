@@ -1,0 +1,307 @@
+---
+import { ArrowUpRight, ChartColumn, Download, FileCheck, GitCommitHorizontal } from 'lucide-preact'
+import { common, local, date, number, timestamp } from '../lib/words'
+import { base, github, commitLink, pathTo, viewFile } from '../lib/paths'
+import { observation, reference, stageTitle, type Exhibit } from '../lib/museum'
+import type { Lang } from '../lib/schema'
+import JuneReading from './JuneReading.astro'
+interface Props {
+  project: Exhibit
+  lang: Lang
+}
+const { project, lang } = Astro.props
+const { article, repo, stars, current, git } = project
+const t = local(lang)
+const months = new Map(stars.growth.monthly)
+const citations = [
+  ...new Set([
+    'early',
+    ...article.story.map((x) => x.source),
+    ...article.events.map((x) => x.source),
+    article.thenSource,
+    article.nowSource,
+    'latest',
+  ]),
+]
+const source = (key: string) => reference(project, lang, key)
+const num = (key: string) => citations.indexOf(key) + 1
+const features = [
+  { label: common.then[lang], text: article.then, key: article.thenSource },
+  { label: common.today[lang], text: article.now, key: article.nowSource },
+]
+---
+
+<section id="story" class="story-room exhibit-room">
+  <article>
+    <div class="eyebrow">{t('Behind the stars', '星数背后的故事')}</div>
+    <h2>{article.headline[lang]}</h2>
+    {article.story.map((part) => (
+      <p>
+        {part.text[lang]}
+        <sup>
+          <a
+            target="_blank"
+            href={source(part.source).url}
+            title={source(part.source).title}
+            rel="noopener noreferrer"
+            aria-label={'[' + num(part.source) + '] ' + source(part.source).title}
+          >
+            [{num(part.source)}]
+          </a>
+        </sup>
+      </p>
+    ))}
+    <div class="takeaway">
+      <div class="kicker">{t('Curator’s note', '策展人手记')}</div>
+      <p>{article.note[lang]}</p>
+    </div>
+  </article>
+  <aside>
+    <h3>{t('Turning points', '历史节点')}</h3>
+    <ol class="timeline">
+      {article.events.map((item) => {
+        const month = item.date.slice(0, 7)
+        const total = months.get(month)
+        return (
+          <li>
+            <time datetime={item.date}>{date(lang, item.date)}</time>
+            <a
+              href={source(item.source).url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={source(item.source).title}
+            >
+              {item.text[lang]} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            {total !== undefined && (
+              <a class="month-jump" href={'?month=' + month + '#growth'}>
+                <ChartColumn size={14} aria-hidden="true" />
+                {number(total)}
+                {t(
+                  total === 1 ? ' star event that month' : ' star events that month',
+                  ' 次当月加星记录',
+                )}
+              </a>
+            )}
+          </li>
+        )
+      })}
+    </ol>
+    <p class="fine-print">
+      {t(
+        'Events provide context. A spike alone cannot tell us its cause.',
+        '历史事件提供背景，时间接近并不能证明增长原因。',
+      )}
+    </p>
+  </aside>
+</section>
+<section class="feature-comparison" aria-label={t('Features then and now', '功能的演变')}>
+  {features.map((section) => (
+    <div>
+      <a
+        class="inline"
+        href={source(section.key).url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={source(section.key).title}
+      >
+        {section.label} <ArrowUpRight size={16} />
+      </a>
+      <ul>
+        {section.text.map((item) => (
+          <li>{item[lang]}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+{(project.slug === 'react' || project.slug === 'vue') && <JuneReading lang={lang} slug={project.slug} />}
+<section id="sources" class="sources-room exhibit-room">
+  <div class="sources-title">
+    <div>
+      <div class="eyebrow">
+        <FileCheck size={17} />
+        {t('Evidence file', '原始记录')}
+      </div>
+      <h2>{common.sources[lang]}</h2>
+    </div>
+    <a href={base + 'records/' + project.slug + '.json'} class="button small" download>
+      <Download size={16} />
+      {t('Download evidence', '下载证据')} · JSON
+    </a>
+  </div>
+  <p class="sources-intro">
+    {t(
+      'The original events and current repository share GitHub ID ',
+      '历史事件与当前仓库的 GitHub ID 均为 ',
+    )}
+    <strong class="mono">{stars.repoId}</strong>
+    {t(
+      '. Each archival event includes a revision. We capture the latest Git head and star count separately.',
+      '。每条历史事件都附有当时的提交。最新 Git 版本与星数分别采集。',
+    )}
+  </p>
+  <p class="aliases">
+    {t('Names in the archive', '档案曾用名')}{' '}
+    <span class="mono">{stars.growth.aliases.join(' · ')}</span>
+  </p>
+  <div class="evidence-list">
+    {git.snapshots.map((s) => {
+      const witness = observation(stars, s.id)
+      const now = s.id === 'now'
+      const balance = witness?.stars ?? (now ? current.stars : null)
+      return (
+        <details id={'proof-' + s.id}>
+          <summary>
+            <span>{stageTitle(lang, project, s)}</span>
+            <span class="proof-date">
+              {date(lang, witness?.at ?? (now ? current.capturedAt : s.committedAt))}
+            </span>
+            <span>{balance === null ? t('Git only', '仅 Git 记录') : '★ ' + number(balance)}</span>
+            <span class="mono">
+              <GitCommitHorizontal size={16} /> {s.sha.slice(0, 7)}
+            </span>
+          </summary>
+          <dl class="source-fields">
+            {witness && (
+              <>
+                <dt>{t('GitHub event', 'GitHub 事件')}</dt>
+                <dd>
+                  {witness.repo} · {witness.event} {witness.eventId}
+                  {witness.pr && (
+                    <a
+                      class="underline"
+                      href={github(repo) + '/pull/' + witness.pr}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      PR #{witness.pr}
+                    </a>
+                  )}
+                </dd>
+                <dt>{t('Observed', '观测时间')}</dt>
+                <dd>{timestamp(witness.at)}</dd>
+                <dt>{t('Original field', '原始字段')}</dt>
+                <dd>
+                  <code>
+                    {witness.field} = {witness.stars}
+                  </code>
+                </dd>
+                <dt>GH Archive</dt>
+                <dd>
+                  <a class="underline" href={witness.archive} download>
+                    {witness.archive.split('/').pop()}
+                  </a>{' '}
+                  · {t('line', '行号')} {witness.line} {t('(large gzip file)', '（大体积压缩包）')}
+                </dd>
+                <dt>SHA-256</dt>
+                <dd>
+                  <code>{witness.sha256}</code>
+                </dd>
+              </>
+            )}
+            {now && (
+              <>
+                <dt>{t('Star count', '星数')}</dt>
+                <dd>
+                  <a
+                    class="underline"
+                    href={'https://api.github.com/repos/' + repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub REST API
+                  </a>{' '}
+                  · {timestamp(current.capturedAt)} · <code>stargazers_count = {current.stars}</code>
+                </dd>
+                <dt>{t('Git capture', 'Git 采集')}</dt>
+                <dd>
+                  {timestamp(git.capturedAt)} · {git.defaultBranch}
+                </dd>
+              </>
+            )}
+            {s.tag && (
+              <>
+                <dt>{t('Release tag', '发布标签')}</dt>
+                <dd>
+                  <a
+                    class="underline"
+                    href={github(repo) + '/tree/' + encodeURIComponent(s.tag)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {s.tag}
+                  </a>
+                </dd>
+              </>
+            )}
+            <dt>{t('Commit', '提交')}</dt>
+            <dd>
+              <a
+                class="underline"
+                href={commitLink(repo, s.sha)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.sha}
+              </a>{' '}
+              · {timestamp(s.committedAt)}
+            </dd>
+            <dt>{t('Files', '文件')}</dt>
+            <dd class="row">
+              <a
+                class="underline"
+                href={viewFile(repo, s.sha)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {common.tree[lang]}
+              </a>
+              {[s.readme, s.code, s.manifest, s.license].map(
+                (file) =>
+                  file && (
+                    <a
+                      class="underline"
+                      href={viewFile(repo, s.sha, file.path)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {file.path}
+                    </a>
+                  ),
+              )}
+            </dd>
+            {s.license && (
+              <>
+                <dt>{t('License & notices', '许可和声明')}</dt>
+                <dd>
+                  <details class="legal">
+                    <summary>{t('Read the preserved notice', '查看原始声明')}</summary>
+                    <pre>{git.notices[s.license.notice]}</pre>
+                  </details>
+                </dd>
+              </>
+            )}
+          </dl>
+        </details>
+      )
+    })}
+  </div>
+  <ol class="citations">
+    {citations.map((key) => (
+      <li>
+        <a href={source(key).url} target="_blank" rel="noopener noreferrer">
+          {source(key).title} <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </li>
+    ))}
+  </ol>
+  <div class="sources-foot">
+    <a href={pathTo(lang, 'methodology/')} class="inline">
+      {t('How we reconstruct history', '了解历史重建方法')} <ArrowUpRight size={15} />
+    </a>
+    <a href={pathTo(lang, 'methodology/#corrections')} class="inline">
+      {t('Report a correction', '提交史料纠错')} <ArrowUpRight size={15} />
+    </a>
+  </div>
+</section>

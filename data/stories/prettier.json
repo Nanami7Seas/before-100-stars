@@ -1,0 +1,108 @@
+{
+  "slug": "prettier",
+  "hook": {
+    "en": "At 42 stars, Prettier had 6 files in src/ and 1,783 in tests/.",
+    "zh": "42 颗星时，Prettier 的 src/ 里有 6 个文件，tests/ 里有 1,783 个。"
+  },
+  "headline": {
+    "en": "One argument too many",
+    "zh": "一行写不下的函数调用"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "James Long wanted to try JSX. There was a snag. Emacs, the editor he trusted to indent his code, kept letting him down with JSX. Reason’s refmt gave him the idea of letting a separate program lay out the whole file.",
+        "zh": "James Long 想试试 JSX，却卡在了缩进上。平时用 Emacs 写代码，他从不用手动对齐，换到 JSX 就没这么省心了。Reason 的 refmt 给了他灵感，何不交给独立程序去排整份文件？"
+      },
+      "source": "launch"
+    },
+    {
+      "text": {
+        "en": "The beta README squeezed a joke into a long function call. Its last argument was isThereSeriouslyAnotherOne(). As the call outgrew the line, Prettier put each argument on its own line. Contributors could inspect the result on an entire test suite borrowed from Flow.",
+        "zh": "测试版的 README 把包袱埋进了一次超长的函数调用，最后一个参数名叫 isThereSeriouslyAnotherOne()，意思是「居然还有一个？」。一行写不下，Prettier 就让每个参数各占一行。贡献者可以用从 Flow 搬来的整套测试检查排版效果。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "By April 2017, Long listed React and Jest among the projects using Prettier. In announcing version 1.0, he wrote about a doubt he’d had at the outset. Could a program reliably produce code that was both valid and pleasant to read?",
+        "zh": "2017 年 4 月，Long 列出的用户中已包括 React 和 Jest。宣布发布 1.0 时，他提起最初的一个疑问。交给程序排版，能保证每次输出的代码既正确又好读吗？"
+      },
+      "source": "one"
+    }
+  ],
+  "events": [
+    {
+      "date": "2017-01-10",
+      "text": {
+        "en": "The launch demo wraps code at 60 characters.",
+        "zh": "发布演示把每行的目标宽度设为 60 个字符。"
+      },
+      "source": "launch"
+    },
+    {
+      "date": "2017-04-13",
+      "text": {
+        "en": "Long declares version 1.0 ready for production use.",
+        "zh": "Long 宣布 1.0 版已可用于生产环境。"
+      },
+      "source": "one"
+    },
+    {
+      "date": "2017-11-07",
+      "text": {
+        "en": "Version 1.8 adds Markdown support.",
+        "zh": "1.8 版支持了 Markdown。"
+      },
+      "source": "markdown"
+    }
+  ],
+  "then": [
+    {
+      "en": "JavaScript formatting",
+      "zh": "JavaScript 排版"
+    },
+    {
+      "en": "A choice of Flow or Babylon parsers",
+      "zh": "可选 Flow 或 Babylon 解析器"
+    },
+    {
+      "en": "80-column default print width",
+      "zh": "默认行宽 80 个字符"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "JavaScript and TypeScript",
+      "zh": "JavaScript 和 TypeScript"
+    },
+    {
+      "en": "Stylesheets and HTML",
+      "zh": "样式表和 HTML"
+    },
+    {
+      "en": "Markdown, YAML and GraphQL",
+      "zh": "Markdown、YAML 和 GraphQL"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A formatter makes thousands of tiny decisions on your behalf. The test directory lets you see those decisions before you trust it with your own files.",
+    "zh": "格式化工具替你做了成千上万个小决定。把自己的文件交给它之前，先翻翻测试目录，就能看看它怎么选。"
+  },
+  "sources": {
+    "launch": {
+      "title": "James Long · A Prettier JavaScript Formatter",
+      "url": "https://archive.jlongster.com/A-Prettier-Formatter"
+    },
+    "one": {
+      "title": "James Long · Releasing Prettier 1.0",
+      "url": "https://archive.jlongster.com/prettier-1.0"
+    },
+    "markdown": {
+      "title": "Prettier 1.8 · Markdown Support",
+      "url": "https://prettier.io/blog/2017/11/07/1.8.0"
+    }
+  }
+}

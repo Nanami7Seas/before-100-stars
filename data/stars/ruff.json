@@ -1,0 +1,206 @@
+{
+  "repoId": 523043277,
+  "repo": "charliermarsh/ruff",
+  "at": "2022-08-31T08:02:35.000Z",
+  "sha": "1e67ce229fa70a268b7d1ca42a9cc3588941fa17",
+  "stars": 94,
+  "description": "An extremely fast Python linter, written in Rust.",
+  "branch": "main",
+  "event": "PullRequestEvent",
+  "eventId": "23735843084",
+  "pr": 53,
+  "archive": "https://data.gharchive.org/2022-08-31-8.json.gz",
+  "line": 7839,
+  "sha256": "fe6ecd469c1b15945e95ba2be344af5cb9c54425f0f320051e8a0a0d4a5cb46a",
+  "field": "payload.pull_request.base.repo.stargazers_count",
+  "growth": {
+    "aliases": [
+      "charliermarsh/ruff",
+      "astral-sh/ruff"
+    ],
+    "through": "2025-05-01T00:00:00.000Z",
+    "first": "2022-08-30T18:47:46.000Z",
+    "next30": [
+      563,
+      488,
+      172,
+      64,
+      74,
+      38,
+      61,
+      56,
+      27,
+      20,
+      32,
+      23,
+      40,
+      15,
+      16,
+      17,
+      10,
+      12,
+      27,
+      13,
+      6,
+      6,
+      7,
+      13,
+      4,
+      3,
+      9,
+      3,
+      12,
+      16
+    ],
+    "eligible": true,
+    "monthly": [
+      [
+        "2022-08",
+        444
+      ],
+      [
+        "2022-09",
+        1520
+      ],
+      [
+        "2022-10",
+        437
+      ],
+      [
+        "2022-11",
+        995
+      ],
+      [
+        "2022-12",
+        1622
+      ],
+      [
+        "2023-01",
+        2232
+      ],
+      [
+        "2023-02",
+        1829
+      ],
+      [
+        "2023-03",
+        1761
+      ],
+      [
+        "2023-04",
+        2513
+      ],
+      [
+        "2023-05",
+        998
+      ],
+      [
+        "2023-06",
+        757
+      ],
+      [
+        "2023-07",
+        604
+      ],
+      [
+        "2023-08",
+        741
+      ],
+      [
+        "2023-09",
+        655
+      ],
+      [
+        "2023-10",
+        1438
+      ],
+      [
+        "2023-11",
+        1325
+      ],
+      [
+        "2023-12",
+        912
+      ],
+      [
+        "2024-01",
+        810
+      ],
+      [
+        "2024-02",
+        1822
+      ],
+      [
+        "2024-03",
+        1192
+      ],
+      [
+        "2024-04",
+        1091
+      ],
+      [
+        "2024-05",
+        872
+      ],
+      [
+        "2024-06",
+        941
+      ],
+      [
+        "2024-07",
+        1004
+      ],
+      [
+        "2024-08",
+        1031
+      ],
+      [
+        "2024-09",
+        911
+      ],
+      [
+        "2024-10",
+        942
+      ],
+      [
+        "2024-11",
+        923
+      ],
+      [
+        "2024-12",
+        909
+      ],
+      [
+        "2025-01",
+        1019
+      ],
+      [
+        "2025-02",
+        1018
+      ],
+      [
+        "2025-03",
+        1083
+      ],
+      [
+        "2025-04",
+        810
+      ]
+    ],
+    "milestones": [
+      [
+        100,
+        "2022-08-31T08:45:09.000Z"
+      ],
+      [
+        1000,
+        "2022-09-01T21:01:01.000Z"
+      ],
+      [
+        10000,
+        "2023-03-12T22:24:31.000Z"
+      ]
+    ],
+    "query": "https://play.clickhouse.com/?user=play&query=SELECT+arraySort%28groupArray%28toUInt32%28created_at%29%29%29+AS+events+FROM+%28SELECT+DISTINCT+actor_login%2Ccreated_at+FROM+github_events+WHERE+event_type%3D%27WatchEvent%27+AND+action%3D%27started%27+AND+repo_name+IN+%28%27charliermarsh%2Fruff%27%2C%27astral-sh%2Fruff%27%29+AND+created_at%3E%3D1660065464+AND+created_at%3C1746057600%29+FORMAT+JSONEachRow"
+  }
+}

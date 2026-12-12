@@ -1,0 +1,108 @@
+{
+  "slug": "nanogpt",
+  "hook": {
+    "en": "nanoGPT began with six files and a message that read “first very bad commit”.",
+    "zh": "nanoGPT 的起点是六个文件。提交说明只有四个词，「first very bad commit」。"
+  },
+  "headline": {
+    "en": "The first very bad commit",
+    "zh": "那条「糟透了」的首次提交"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The first commit really is titled “first very bad commit”. There are six files. Two are READMEs. The other four prepare the data, define a model, train it and sample what it writes. You can follow the experiment just by reading their names.",
+        "zh": "项目首条提交的原文真是「first very bad commit」。六个文件里有两份 README，另外四份负责准备数据、定义模型、训练模型和采样生成文本。只看文件名，就能顺着整个实验走一遍。"
+      },
+      "source": "first"
+    },
+    {
+      "text": {
+        "en": "By 29 stars, the README explained why Andrej Karpathy was starting over. He felt his previous project, minGPT, had grown too complicated to change comfortably. Reproducing GPT-2 on OpenWebText was still on his to-do list. The repository already included scripts for measuring how far he had to go.",
+        "zh": "到 29 颗星时，Andrej Karpathy 在 README 里解释了重写的原因。此前的 minGPT 已经复杂到他不太愿意再动。在 OpenWebText 上复现 GPT-2 当时仍是一条待办事项，仓库里却已经备好了衡量差距的脚本。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The later quick start sets a rather different challenge. Give a small model Shakespeare and see what it produces one character at a time, even on a laptop. A November 2025 note at the top marks nanoGPT deprecated and points readers to nanochat.",
+        "zh": "后来的入门示例换了个挑战。给一个小模型读莎士比亚，看它逐字写出什么，哪怕只有笔记本也能试。2025 年 11 月，作者在页首注明 nanoGPT 已弃用，并将读者引向 nanochat。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2022-12-29",
+      "text": {
+        "en": "A commit adds distributed training across multiple GPUs.",
+        "zh": "一次提交加入多张 GPU 分布式训练。"
+      },
+      "source": "multi"
+    },
+    {
+      "date": "2023-01-11",
+      "text": {
+        "en": "A new dataset and configuration teach a model to generate Shakespeare character by character.",
+        "zh": "新增数据集和训练配置，用莎士比亚的作品训练字符级语言模型。"
+      },
+      "source": "shakespeare"
+    },
+    {
+      "date": "2025-11-12",
+      "text": {
+        "en": "The README directs new readers to nanochat and keeps this repository for posterity.",
+        "zh": "README 引导新读者转向 nanochat，同时保留旧仓库供查阅。"
+      },
+      "source": "latest"
+    }
+  ],
+  "then": [
+    {
+      "en": "Prepare OpenWebText data",
+      "zh": "准备 OpenWebText 数据"
+    },
+    {
+      "en": "Train on several GPUs",
+      "zh": "多 GPU 训练"
+    },
+    {
+      "en": "Resume from a checkpoint",
+      "zh": "从检查点继续训练"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Character-level Shakespeare example",
+      "zh": "莎士比亚字符级示例"
+    },
+    {
+      "en": "CPU-only quick start",
+      "zh": "仅用 CPU 也能入门"
+    },
+    {
+      "en": "Fine-tuning configuration",
+      "zh": "微调配置"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A reader can understand a research project before its headline experiment succeeds. Put the measurement script next to the goal.",
+    "zh": "即使核心实验还没有成功，读者也能看懂一个研究项目。不妨把衡量进度的脚本和目标放在一起。"
+  },
+  "sources": {
+    "first": {
+      "title": "First commit, six files",
+      "url": "https://github.com/karpathy/nanoGPT/commit/fe8042867ca499aef1df0d6c2606aabae3124b26"
+    },
+    "multi": {
+      "title": "Add support for distributed training",
+      "url": "https://github.com/karpathy/nanoGPT/commit/dea15072526871e2726b1b893a3018ba46f0a199"
+    },
+    "shakespeare": {
+      "title": "Add character-level language models",
+      "url": "https://github.com/karpathy/nanoGPT/commit/d17350a31de464457cc7213f6c99ad2aea2cb04f"
+    }
+  }
+}

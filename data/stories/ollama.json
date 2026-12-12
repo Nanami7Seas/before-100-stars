@@ -1,0 +1,108 @@
+{
+  "slug": "ollama",
+  "hook": {
+    "en": "At 12 stars, Ollama offered one Mac download. Windows was “coming soon.”",
+    "zh": "12 颗星时，Ollama 只放出了一个 Mac 下载链接。Windows 还在「即将推出」那一栏。"
+  },
+  "headline": {
+    "en": "A model name or a filename?",
+    "zh": "模型名，还是文件名？"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The quick start at 12 stars asked for three words, “ollama run orca”. Scroll further down and the alternative was a local file with a name like vicuna-7b-v1.3.ggmlv3.q4_1.bin. Either way, the work happened behind a server written in Go and powered by llama.cpp.",
+        "zh": "只有 12 颗星时，快速入门只需输入三个词「ollama run orca」。往下翻，另一种方式是提供一个叫 vicuna-7b-v1.3.ggmlv3.q4_1.bin 的本地文件。两条路径背后，都是用 Go 编写、由 llama.cpp 驱动的服务。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "One example asked why the sky is blue. Another wanted an email for the boss. The installer list was shorter than the prompt list. Apple Silicon Macs had a download, while Intel Macs and Windows were still on the way. There were also instructions for building from source.",
+        "zh": "一个示例问天空为什么是蓝的，另一个请模型给老板写封邮件。安装包的选择比提示词少得多。搭载 Apple 芯片的 Mac 有下载链接，Intel Mac 和 Windows 还在计划中。想自己编译也有说明。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The current README has distinct sections for macOS, Windows, Linux and Docker. The original idea still fits on one line. The rest of the page now shows how to build that interaction into other applications.",
+        "zh": "今天的 README 为 macOS、Windows、Linux 和 Docker 分别开了章节。最初那个操作仍然能写在一行里，页面上还多了把这套交互接入其他应用的方法。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2024-01-23",
+      "text": {
+        "en": "The project releases its first Python and JavaScript libraries.",
+        "zh": "项目发布第一版 Python 和 JavaScript 库。"
+      },
+      "source": "libraries"
+    },
+    {
+      "date": "2024-02-15",
+      "text": {
+        "en": "A native Windows preview arrives with GPU acceleration.",
+        "zh": "原生 Windows 预览版上线，支持 GPU 加速。"
+      },
+      "source": "windows"
+    },
+    {
+      "date": "2024-07-25",
+      "text": {
+        "en": "Supported models can request calls to external tools.",
+        "zh": "部分模型开始支持请求调用外部工具。"
+      },
+      "source": "tools"
+    }
+  ],
+  "then": [
+    {
+      "en": "Download and switch models",
+      "zh": "下载并切换模型"
+    },
+    {
+      "en": "Load a local model file",
+      "zh": "加载本地模型文件"
+    },
+    {
+      "en": "REST requests to a Go server",
+      "zh": "用 REST 请求调用 Go 服务"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Windows and Linux installers",
+      "zh": "Windows 和 Linux 安装程序"
+    },
+    {
+      "en": "Python and JavaScript clients",
+      "zh": "Python 与 JavaScript 客户端"
+    },
+    {
+      "en": "Integrations with coding tools",
+      "zh": "接入编程工具"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Read the quick start next to the advanced section. The difference between a memorable name and a long filename is a small measure of what this tool does for you.",
+    "zh": "把快速入门和进阶说明并排放。一个好记的名字和一串冗长文件名之间的差距，就是这个工具替用户省掉的一点麻烦。"
+  },
+  "sources": {
+    "libraries": {
+      "title": "Python & JavaScript Libraries",
+      "url": "https://ollama.com/blog/python-javascript-libraries"
+    },
+    "windows": {
+      "title": "Windows preview",
+      "url": "https://ollama.com/blog/windows-preview"
+    },
+    "tools": {
+      "title": "Tool support",
+      "url": "https://ollama.com/blog/tool-support"
+    }
+  }
+}

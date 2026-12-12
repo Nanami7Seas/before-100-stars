@@ -1,0 +1,50 @@
+---
+import Shell from '../layouts/Shell.astro'
+import { base, pathTo } from '../lib/paths'
+---
+
+<Shell
+  lang="en"
+  page="missing"
+  noindex
+  route=""
+  title="Missing exhibit · 档案未找到"
+  description="Return to the museum to find a project."
+>
+  <section class="not-found dots">
+    <div class="wrap">
+      <img src={base + 'mark.svg'} width="82" height="60" alt="" />
+      <p class="kicker">404</p>
+      <h1 class="page-title">Missing exhibit.</h1>
+      <p class="lead" lang="zh-CN">
+        这个地址没有对应的展品。
+      </p>
+      <div class="row">
+        <a class="button solid" href={pathTo('en')}>
+          Back to the museum
+        </a>
+        <a class="button" lang="zh-CN" href={pathTo('zh')}>
+          返回博物馆
+        </a>
+      </div>
+    </div>
+  </section>
+</Shell>
+<style>
+  .not-found {
+    min-height: calc(100svh - 232px);
+    text-align: center;
+    display: grid;
+    align-items: center;
+    padding: 75px 0;
+  }
+  .kicker {
+    color: var(--accent);
+    font: 28px var(--pixel);
+    margin: 12px auto 26px;
+  }
+  .row {
+    justify-content: center;
+    margin-top: 36px;
+  }
+</style>

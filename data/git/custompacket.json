@@ -1,0 +1,203 @@
+{
+  "repo": "if-Team/CustomPacket",
+  "defaultBranch": "master",
+  "capturedAt": "2026-12-12T04:40:59.582Z",
+  "snapshots": [
+    {
+      "id": "first",
+      "sha": "b37dba69cade2c6b747b1ed9814e18491e6bb3c7",
+      "committedAt": "2014-11-17T11:49:44.000Z",
+      "subject": "Initial commit",
+      "files": 2,
+      "tree": [
+        "LICENSE",
+        "README.md"
+      ],
+      "lines": 0,
+      "sourceFiles": 0,
+      "languages": {},
+      "commits": 1,
+      "contributors": 1,
+      "readme": {
+        "path": "README.md",
+        "blob": "ad415d8d6ba5bf482e04a6f0bd9f64ce67aa4d7d",
+        "bytes": 26,
+        "text": "CustomPacket\n============\n"
+      },
+      "license": {
+        "path": "LICENSE",
+        "notice": "23e965dfe8ea581216215797fedb7b43b45e54358f0b26d3fb92f0684c51d845"
+      }
+    },
+    {
+      "id": "early",
+      "sha": "7ab4d5dce33b8b9ef784277f99427977835c1b50",
+      "committedAt": "2014-11-28T17:13:56.000Z",
+      "subject": "Server also echo \"response message\"",
+      "files": 21,
+      "tree": [
+        ".gitignore",
+        "CustomPacket.js",
+        "LICENSE",
+        "README.md",
+        "example/README.md",
+        "example/plugin.yml",
+        "example/src/ifteam/CustomPacket_EX/CustomPacket_EX.php",
+        "plugin/plugin.yml",
+        "plugin/src/ifteam/CustomPacket/CPBase.php",
+        "plugin/src/ifteam/CustomPacket/CustomSocket.php",
+        "plugin/src/ifteam/CustomPacket/EnableModPE.php",
+        "plugin/src/ifteam/CustomPacket/Event/CustomPacketEvent.php",
+        "plugin/src/ifteam/CustomPacket/Event/ReceivePacketEvent.php",
+        "plugin/src/ifteam/CustomPacket/Event/SendPacketEvent.php",
+        "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "plugin/src/ifteam/CustomPacket/ModPEProtocol.php",
+        "plugin/src/ifteam/CustomPacket/Packet/CustomEncodedPacket.php",
+        "plugin/src/ifteam/CustomPacket/Packet/CustomJSONPacket.php",
+        "plugin/src/ifteam/CustomPacket/Packet/CustomPacket.php",
+        "plugin/src/ifteam/CustomPacket/Packet/CustomRawPacket.php",
+        "test/CustomPacket.test.js"
+      ],
+      "lines": 661,
+      "sourceFiles": 13,
+      "languages": {
+        "PHP": 588,
+        "JavaScript": 73
+      },
+      "commits": 57,
+      "contributors": 4,
+      "readme": {
+        "path": "README.md",
+        "blob": "b60c9fb545a5134ff00246a0934629bb14cad6f5",
+        "bytes": 956,
+        "text": "#CustomPacket\n\nA library which enables communication between ModPE clients and PocketMine servers\n\nThis project has not been completely worked. **THIS PLUGINS AND SCRIPTS ARE NOT FOR DAILY USE AND CONTAINS SO MANY BUGS!**\nIf you have any opinion about this project(or want to make pull request), we'll appreciate that :)\n~~also for some English grammatical errors~~\n\nThis project is under the terms of MIT License. See LICENSE text file in this directory.\n\n이 프로젝트는 아직 개발 중입니다. **이 플러그인과 스크립트는 실제 적용이 불가능하며 상당히 많은 버그들을 포함하고 있습니다!**\n프로젝트에 대한 의견/아이디어가 있거나, Pull request를 작성하신다면 기쁘게 받아들이겠습니다 :)\n\n이 프로젝트는 MIT 라이선스 하에서 개발/배포됩니다. LICENSE 파일에서 전문을 참고해 주세요.\n\n![alt text](http://i.imgur.com/zB5OQA3.png \"Logo Title Text 1\")\n\n\n"
+      },
+      "code": {
+        "path": "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "blob": "617b370051a754da09ba919f8e2c7d9e87004f8e",
+        "bytes": 3629,
+        "text": "<?php\n\nnamespace ifteam\\CustomPacket;\n\nuse pocketmine\\plugin\\PluginBase;\nuse pocketmine\\utils\\Config;\nuse pocketmine\\event\\Listener;\nuse pocketmine\\Server;\nuse ifteam\\CustomPacket\\event\\ReceivePacketEvent;\nuse ifteam\\CustomPacket\\event\\SendPacketEvent;\nuse ifteam\\CustomPacket\\Packet\\CustomPacket;\nuse pocketmine\\scheduler\\CallbackTask;\n\nclass MainLoader extends PluginBase implements Listener {\n\n    /** @var CustomSocket */\n    private $socket;\n    private $option;\n    private $socketManager;\n\t\n\tpublic $stream = null;\n    \n    private static $instance = null;\n    \n    public function onEnable() {\n    \tif(self::$instance == null)\n    \t\tself::$instance = $this;\n        $defaultOption = [\n            \"interface\" => \"0.0.0.0\",\n            \"port\" => 19131\n        ];\n        $this->option = (new Config($this->getDataFolder() . \"SocketOption.yml\", Config::YAML, $defaultOption))->getAll();\n        $this->socket = new CustomSocket($this, $this->option[\"interface\"], $this->option[\"port\"]);\n\t\t//$this->socketManager = new SocketManager($this->socket, $this);\n        $this->getServer()->getPluginManager()->registerEvents($this, $this);\n    }\n    public function onDisable(){\n        $this->socket->close();\n    }\n    \n    /** @return CustomPacket */\n    /*\n\tpublic static function getInstance(){\n    \treturn self::$instance;\n    }\n\t*/\n   \n    /** @return int */\n    public function getDefaultPort() {\n        return $this->option[\"port\"];\n    }\n\n    /**\n     * ReceivePacket and callEvent ReceivePacketEvent\n     * or ReceiveJSONPacketEvent (is_numeric check)\n     *\n     * @param int|string $data            \n     * @param int $ip            \n     * @param int $port            \n     *\n     */\n    public function receivePacket($data, $ip, $port) {\n        if(is_numeric($data)){\n            $event = new ReceivePacketEvent($data, $ip, $port);\n            $this->getServer()->getPluginManager()->callEvent($event);\n        }else{\n            $event = new ReceiveJSONPacketEvent(JSON_Decode($data), $ip, $port);\n            $this->getServer()->getPluginManager()->callEvent($event);\n        }\n    }\n    /**\n     * SendPacket and callEvent SendPacketEvent\n     * or SendJSONPacketEvent (is_numeric check)\n     *\n     * @param int|string $packet\n     * @param string $ip            \n     * @param int $port            \n     *\n     */\n    public static function sendPacket($packet, $ip, $port) {\n        if(is_numeric($packet)){\n            $event = new SendPacketEvent($packet, $ip, $port);\n            $this->getServer ()->getPluginManager ()->callEvent ($event);\n            if(!$event->isCancelled()){\n                $packet = $event->getPacket();\n                $this->socket->writePacket($packet, $ip, $port);\n            }\n        }else{\n            $event = new SendJSONPacketEvent($this, $packet, $ip, $port);\n            $this->getServer()->getPluginManager()->callEvent($event);\n            if(!$event->isCancelled()){\n                $packet = JSON_Encode($event->getPacket());\n                $this->socket->writePacket($packet, $ip, $port);\n            }\n",
+        "truncated": true
+      },
+      "license": {
+        "path": "LICENSE",
+        "notice": "23e965dfe8ea581216215797fedb7b43b45e54358f0b26d3fb92f0684c51d845"
+      }
+    },
+    {
+      "id": "release",
+      "tag": "Alpha_v1.0",
+      "sha": "291c3528166091a15f29d8718fd8a736408ec8c7",
+      "committedAt": "2014-12-27T10:38:24.000Z",
+      "subject": "Alpha v1.0",
+      "files": 18,
+      "tree": [
+        ".gitignore",
+        "CustomPacket.js",
+        "LICENSE",
+        "README.md",
+        "example/README.md",
+        "example/plugin.yml",
+        "example/src/ifteam/CustomPacket_EX/CustomPacket_EX.php",
+        "plugin/plugin.yml",
+        "plugin/src/ifteam/CustomPacket/CustomSocket.php",
+        "plugin/src/ifteam/CustomPacket/DataPacket.php",
+        "plugin/src/ifteam/CustomPacket/Info.php",
+        "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "plugin/src/ifteam/CustomPacket/SocketInterface.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketPreReceiveEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketReceiveEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketSendEvent.php",
+        "test/CustomPacket.test.js"
+      ],
+      "lines": 338,
+      "sourceFiles": 10,
+      "languages": {
+        "PHP": 266,
+        "JavaScript": 72
+      },
+      "commits": 84,
+      "contributors": 5,
+      "readme": {
+        "path": "README.md",
+        "blob": "cbf0e9ce003e54d36638e929d4909e8d52d25e15",
+        "bytes": 953,
+        "text": "#CustomPacket\n\nA library which enables communication between ModPE clients and PocketMine servers\n\nThis project has not been completely worked. **THIS PLUGINS AND SCRIPTS ARE NOT FOR DAILY USE AND CONTAINS SO MANY BUGS!**\nIf you have any opinion about this project(or want to make pull request), we'll appreciate that :)\n~~also for some English grammatical errors~~\n\nThis project is under the terms of MIT License. See LICENSE text file in this directory.\n\n이 프로젝트는 아직 개발 중입니다. **이 플러그인과 스크립트는 실제 적용이 불가능하며 상당히 많은 버그들을 포함하고 있습니다!**\n프로젝트에 대한 의견/아이디어가 있거나, Pull request를 작성하신다면 기쁘게 받아들이겠습니다 :)\n\n이 프로젝트는 MIT 라이선스 하에서 개발/배포됩니다. LICENSE 파일에서 전문을 참고해 주세요.\n\n![alt text](http://i.imgur.com/zB5OQA3.png \"Logo Title Text 1\")"
+      },
+      "code": {
+        "path": "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "blob": "ff0d0d15cf978e36f5241115162bd84a8a3fbd0b",
+        "bytes": 1254,
+        "text": "<?\n\nnamespace ifteam\\CustomPacket;\n\nuse pocketmine\\plugin\\PluginBase;\nuse pocketmine\\Server;\nuse pocketmine\\scheduler\\CallbackTask;\nuse ifteam\\CustomPacket\\event\\CustomPacketReceiveEvent;\nuse pocketmine\\event\\Listener; //Test code\n\nclass MainLoader extends PluginBase implements Listener{\n    \n    private $interface;\n    \n    public function onEnable(){\n        $this->interface = new SocketInterface(Server::getInstance());\n        $this->getServer()->getScheduler()->scheduleRepeatingTask(new CallbackTask(array($this->interface, \"process\")), 1);\n        $this->getServer()->getLogger()->info(\"[CustomPacket] Registered CustomSocket tick schedule.\");\n        $this->getServer()->getPluginManager()->registerEvents($this, $this);\n    }\n    \n    public function test_onRecv(CustomPacketReceiveEvent $ev){\n        $this->getServer()->getLogger()->notice(\"Sample event message\");\n        $ev->getPacket()->printDump();\n        $pk = new DataPacket($ev->getPacket()->address, $ev->getPacket()->port, $ev->getPacket()->data.\" SENDING BACK!\");\n        $this->getServer()->getPluginManager()->getPlugin(\"CustomPacket\")->sendPacket($pk);\n    }\n    \n    public function sendPacket(DataPacket $packet){\n        $this->interface->sendPacket($packet);\n    }\n    \n}"
+      },
+      "license": {
+        "path": "LICENSE",
+        "notice": "23e965dfe8ea581216215797fedb7b43b45e54358f0b26d3fb92f0684c51d845"
+      }
+    },
+    {
+      "id": "now",
+      "sha": "b3603f3b672af9168ff498f713c83138d44980e1",
+      "committedAt": "2018-02-19T09:14:02.000Z",
+      "subject": "fix #22",
+      "files": 26,
+      "tree": [
+        ".gitignore",
+        "LICENSE",
+        "ModPE/CustomPacket.js",
+        "README.md",
+        "example/ModPE/CustomPacket-EX.js",
+        "example/README.md",
+        "example/plugin/plugin.yml",
+        "example/plugin/src/ifteam/CustomPacket_EX/Main.php",
+        "plugin/CustomPacket-release.phar",
+        "plugin/plugin.yml",
+        "plugin/resources/config.yml",
+        "plugin/src/ifteam/CustomPacket/CPAPI.php",
+        "plugin/src/ifteam/CustomPacket/CustomPacketTask.php",
+        "plugin/src/ifteam/CustomPacket/CustomSocket.php",
+        "plugin/src/ifteam/CustomPacket/DataPacket.php",
+        "plugin/src/ifteam/CustomPacket/Info.php",
+        "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "plugin/src/ifteam/CustomPacket/SocketInterface.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketPreReceiveEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketReceiveEvent.php",
+        "plugin/src/ifteam/CustomPacket/event/CustomPacketSendEvent.php",
+        "plugin/src/ifteam/CustomPacket/template/Base64Packet.php",
+        "plugin/src/ifteam/CustomPacket/template/EnumPacket.php",
+        "plugin/src/ifteam/CustomPacket/template/InvalidPacket.php",
+        "test/CustomPacket.test.js"
+      ],
+      "lines": 570,
+      "sourceFiles": 15,
+      "languages": {
+        "PHP": 411,
+        "JavaScript": 159
+      },
+      "commits": 114,
+      "contributors": 7,
+      "readme": {
+        "path": "README.md",
+        "blob": "68f97cd0eb3490f36293100f422a90a7e686e964",
+        "bytes": 410,
+        "text": "#CustomPacket\n\nA library which enables communication between MCPE clients and PocketMine servers\n\nThis project is EXPERIMENTAL. There aren't any SECURITY PROTECTION code now. Could eat your cat.\nPlease send PRs if you contribute your code.\n\nThis project is under the terms of Apache License 2.0. See LICENSE text file in project root directory.\n\n![alt text](http://i.imgur.com/zB5OQA3.png \"Logo Title Text 1\")\n"
+      },
+      "code": {
+        "path": "plugin/src/ifteam/CustomPacket/MainLoader.php",
+        "blob": "34f2b530847364f0c35d9c4bb83370bc52abdf47",
+        "bytes": 1526,
+        "text": "<?php\n\nnamespace ifteam\\CustomPacket;\n\nuse pocketmine\\plugin\\PluginBase;\nuse pocketmine\\event\\Listener;\nuse pocketmine\\command\\CommandSender;\nuse pocketmine\\command\\Command;\n\nclass MainLoader extends PluginBase implements Listener {\n\t/** @var SocketInterface */\n\tprivate static $interface = null;\n\n\tpublic function onEnable(){\n\t\t@mkdir($this->getDataFolder());\n\t\t$this->saveDefaultConfig();\n\n\t\tself::$interface = new SocketInterface($this->getServer(), $this->getConfig()->get(\"port\", 19131));\n\n\t\t$this->getServer()->getScheduler()->scheduleRepeatingTask(new CustomPacketTask($this), 1);\n\t\t$this->getLogger()->info(\"Registered CustomSocket tick schedule.\");\n\t}\n\n\tpublic function onDisable(){\n\t\tforeach(CPAPI::getHaltTasks() as $task) $task[0]($task[1]);\n\t}\n\n\tpublic function onCommand(CommandSender $sender,Command $command, $label, Array $args){\n\t\tif(!$sender->isOp()){\n\t\t\treturn false;\n\t\t}\n\n\t\tif(!isset($args[0]) or !is_numeric($args[0])){\n\t\t\t$sender->sendMessage(\"[CustomPacket] type : /custompacket <port>\");\n\t\t\treturn true;\n\t\t}\n\n\t\t$this->getConfig()->set(\"port\", intval($args[0]));\n\t\t$this->getConfig()->save();\n\n\t\tself::$interface->shutdown();\n\t\tself::$interface = new SocketInterface($this->getServer(), $this->getConfig()->get(\"port\", 19131));\n\n\t\t$sender->sendMessage(\"[CustomPacket] Settings have been applied successfully\");\n\t\treturn true;\n\t}\n\n\tpublic function update(){\n\t\tself::$interface->process();\n\t}\n\n\t/**\n\t * @return SocketInterface\n\t */\n\tpublic static function getInterface(){\n\t\treturn self::$interface;\n\t}\n}\n"
+      },
+      "license": {
+        "path": "LICENSE",
+        "notice": "aabcccca3745e236cd6afb5a425940b2db3ca1dfdf7a9ec95cf2f277aef2b677"
+      }
+    }
+  ],
+  "notices": {
+    "23e965dfe8ea581216215797fedb7b43b45e54358f0b26d3fb92f0684c51d845": "LICENSE\n\nThe MIT License (MIT)\n\nCopyright (c) 2014 if(Team);\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n",
+    "aabcccca3745e236cd6afb5a425940b2db3ca1dfdf7a9ec95cf2f277aef2b677": "LICENSE\n\nApache License\r\n                           Version 2.0, January 2004\r\n                        http://www.apache.org/licenses/\r\n\r\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\r\n\r\n   1. Definitions.\r\n\r\n      \"License\" shall mean the terms and conditions for use, reproduction,\r\n      and distribution as defined by Sections 1 through 9 of this document.\r\n\r\n      \"Licensor\" shall mean the copyright owner or entity authorized by\r\n      the copyright owner that is granting the License.\r\n\r\n      \"Legal Entity\" shall mean the union of the acting entity and all\r\n      other entities that control, are controlled by, or are under common\r\n      control with that entity. For the purposes of this definition,\r\n      \"control\" means (i) the power, direct or indirect, to cause the\r\n      direction or management of such entity, whether by contract or\r\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\r\n      outstanding shares, or (iii) beneficial ownership of such entity.\r\n\r\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\r\n      exercising permissions granted by this License.\r\n\r\n      \"Source\" form shall mean the preferred form for making modifications,\r\n      including but not limited to software source code, documentation\r\n      source, and configuration files.\r\n\r\n      \"Object\" form shall mean any form resulting from mechanical\r\n      transformation or translation of a Source form, including but\r\n      not limited to compiled object code, generated documentation,\r\n      and conversions to other media types.\r\n\r\n      \"Work\" shall mean the work of authorship, whether in Source or\r\n      Object form, made available under the License, as indicated by a\r\n      copyright notice that is included in or attached to the work\r\n      (an example is provided in the Appendix below).\r\n\r\n      \"Derivative Works\" shall mean any work, whether in Source or Object\r\n      form, that is based on (or derived from) the Work and for which the\r\n      editorial revisions, annotations, elaborations, or other modifications\r\n      represent, as a whole, an original work of authorship. For the purposes\r\n      of this License, Derivative Works shall not include works that remain\r\n      separable from, or merely link (or bind by name) to the interfaces of,\r\n      the Work and Derivative Works thereof.\r\n\r\n      \"Contribution\" shall mean any work of authorship, including\r\n      the original version of the Work and any modifications or additions\r\n      to that Work or Derivative Works thereof, that is intentionally\r\n      submitted to Licensor for inclusion in the Work by the copyright owner\r\n      or by an individual or Legal Entity authorized to submit on behalf of\r\n      the copyright owner. For the purposes of this definition, \"submitted\"\r\n      means any form of electronic, verbal, or written communication sent\r\n      to the Licensor or its representatives, including but not limited to\r\n      communication on electronic mailing lists, source code control systems,\r\n      and issue tracking systems that are managed by, or on behalf of, the\r\n      Licensor for the purpose of discussing and improving the Work, but\r\n      excluding communication that is conspicuously marked or otherwise\r\n      designated in writing by the copyright owner as \"Not a Contribution.\"\r\n\r\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\r\n      on behalf of whom a Contribution has been received by Licensor and\r\n      subsequently incorporated within the Work.\r\n\r\n   2. Grant of Copyright License. Subject to the terms and conditions of\r\n      this License, each Contributor hereby grants to You a perpetual,\r\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\r\n      copyright license to reproduce, prepare Derivative Works of,\r\n      publicly display, publicly perform, sublicense, and distribute the\r\n      Work and such Derivative Works in Source or Object form.\r\n\r\n   3. Grant of Patent License. Subject to the terms and conditions of\r\n      this License, each Contributor hereby grants to You a perpetual,\r\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\r\n      (except as stated in this section) patent license to make, have made,\r\n      use, offer to sell, sell, import, and otherwise transfer the Work,\r\n      where such license applies only to those patent claims licensable\r\n      by such Contributor that are necessarily infringed by their\r\n      Contribution(s) alone or by combination of their Contribution(s)\r\n      with the Work to which such Contribution(s) was submitted. If You\r\n      institute patent litigation against any entity (including a\r\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\r\n      or a Contribution incorporated within the Work constitutes direct\r\n      or contributory patent infringement, then any patent licenses\r\n      granted to You under this License for that Work shall terminate\r\n      as of the date such litigation is filed.\r\n\r\n   4. Redistribution. You may reproduce and distribute copies of the\r\n      Work or Derivative Works thereof in any medium, with or without\r\n      modifications, and in Source or Object form, provided that You\r\n      meet the following conditions:\r\n\r\n      (a) You must give any other recipients of the Work or\r\n          Derivative Works a copy of this License; and\r\n\r\n      (b) You must cause any modified files to carry prominent notices\r\n          stating that You changed the files; and\r\n\r\n      (c) You must retain, in the Source form of any Derivative Works\r\n          that You distribute, all copyright, patent, trademark, and\r\n          attribution notices from the Source form of the Work,\r\n          excluding those notices that do not pertain to any part of\r\n          the Derivative Works; and\r\n\r\n      (d) If the Work includes a \"NOTICE\" text file as part of its\r\n          distribution, then any Derivative Works that You distribute must\r\n          include a readable copy of the attribution notices contained\r\n          within such NOTICE file, excluding those notices that do not\r\n          pertain to any part of the Derivative Works, in at least one\r\n          of the following places: within a NOTICE text file distributed\r\n          as part of the Derivative Works; within the Source form or\r\n          documentation, if provided along with the Derivative Works; or,\r\n          within a display generated by the Derivative Works, if and\r\n          wherever such third-party notices normally appear. The contents\r\n          of the NOTICE file are for informational purposes only and\r\n          do not modify the License. You may add Your own attribution\r\n          notices within Derivative Works that You distribute, alongside\r\n          or as an addendum to the NOTICE text from the Work, provided\r\n          that such additional attribution notices cannot be construed\r\n          as modifying the License.\r\n\r\n      You may add Your own copyright statement to Your modifications and\r\n      may provide additional or different license terms and conditions\r\n      for use, reproduction, or distribution of Your modifications, or\r\n      for any such Derivative Works as a whole, provided Your use,\r\n      reproduction, and distribution of the Work otherwise complies with\r\n      the conditions stated in this License.\r\n\r\n   5. Submission of Contributions. Unless You explicitly state otherwise,\r\n      any Contribution intentionally submitted for inclusion in the Work\r\n      by You to the Licensor shall be under the terms and conditions of\r\n      this License, without any additional terms or conditions.\r\n      Notwithstanding the above, nothing herein shall supersede or modify\r\n      the terms of any separate license agreement you may have executed\r\n      with Licensor regarding such Contributions.\r\n\r\n   6. Trademarks. This License does not grant permission to use the trade\r\n      names, trademarks, service marks, or product names of the Licensor,\r\n      except as required for reasonable and customary use in describing the\r\n      origin of the Work and reproducing the content of the NOTICE file.\r\n\r\n   7. Disclaimer of Warranty. Unless required by applicable law or\r\n      agreed to in writing, Licensor provides the Work (and each\r\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\r\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\r\n      implied, including, without limitation, any warranties or conditions\r\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\r\n      PARTICULAR PURPOSE. You are solely responsible for determining the\r\n      appropriateness of using or redistributing the Work and assume any\r\n      risks associated with Your exercise of permissions under this License.\r\n\r\n   8. Limitation of Liability. In no event and under no legal theory,\r\n      whether in tort (including negligence), contract, or otherwise,\r\n      unless required by applicable law (such as deliberate and grossly\r\n      negligent acts) or agreed to in writing, shall any Contributor be\r\n      liable to You for damages, including any direct, indirect, special,\r\n      incidental, or consequential damages of any character arising as a\r\n      result of this License or out of the use or inability to use the\r\n      Work (including but not limited to damages for loss of goodwill,\r\n      work stoppage, computer failure or malfunction, or any and all\r\n      other commercial damages or losses), even if such Contributor\r\n      has been advised of the possibility of such damages.\r\n\r\n   9. Accepting Warranty or Additional Liability. While redistributing\r\n      the Work or Derivative Works thereof, You may choose to offer,\r\n      and charge a fee for, acceptance of support, warranty, indemnity,\r\n      or other liability obligations and/or rights consistent with this\r\n      License. However, in accepting such obligations, You may act only\r\n      on Your own behalf and on Your sole responsibility, not on behalf\r\n      of any other Contributor, and only if You agree to indemnify,\r\n      defend, and hold each Contributor harmless for any liability\r\n      incurred by, or claims asserted against, such Contributor by reason\r\n      of your accepting any such warranty or additional liability.\r\n\r\n   END OF TERMS AND CONDITIONS"
+  }
+}

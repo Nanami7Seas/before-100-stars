@@ -1,0 +1,108 @@
+{
+  "slug": "mermaid",
+  "hook": {
+    "en": "GitHub’s 2022 launch post drew the same four arrows as Mermaid’s four-star README.",
+    "zh": "GitHub 在 2022 年官宣支持 Mermaid 时，画的正是它 4 颗星时 README 里的那四支箭头。"
+  },
+  "headline": {
+    "en": "Four arrows, seven years apart",
+    "zh": "隔了七年，还是那四支箭头"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "A points to B and C. Both point to D. That’s the first diagram in the four-star README. The author wanted a way to explain code without opening a separate drawing tool like Visio. Four lines of text describe every arrow.",
+        "zh": "A 指向 B 和 C，它们再一起指向 D。这就是项目只有 4 颗星时，README 里的第一张图。作者想解释代码，又不想另外打开 Visio 这样的绘图工具。四行文字，就把四支箭头说清楚了。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "There was still some assembly required. The guide asked you to load a JavaScript file, put the definition in a special HTML element and let the script replace it with an SVG diagram.",
+        "zh": "当时还需要自己动手组装。指南让读者先加载 JavaScript 文件，再把图表定义放进带有特定标记的 HTML 元素，由脚本把它替换成 SVG 图形。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "In February 2022, GitHub announced that Markdown could render Mermaid diagrams directly from a fenced code block. Look at the example in that announcement. Same letters, same four arrows, even the same order.",
+        "zh": "2022 年 2 月，GitHub 宣布，Markdown 里的代码块可以直接渲染 Mermaid 图表了。再看那篇公告里的例子，字母相同，四支箭头相同，连书写顺序也相同。"
+      },
+      "source": "github"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-12-16",
+      "text": {
+        "en": "Loops enter the grammar for sequence diagrams.",
+        "zh": "时序图语法开始支持循环。"
+      },
+      "source": "loops"
+    },
+    {
+      "date": "2022-02-14",
+      "text": {
+        "en": "GitHub announces inline Mermaid diagrams in Markdown.",
+        "zh": "GitHub 宣布支持在 Markdown 中内嵌 Mermaid 图表。"
+      },
+      "source": "github"
+    },
+    {
+      "date": "2023-02-21",
+      "text": {
+        "en": "Version 10 switches the package to ES modules.",
+        "zh": "第 10 版将软件包切换为 ES 模块。"
+      },
+      "source": "ten"
+    }
+  ],
+  "then": [
+    {
+      "en": "Text to SVG flowcharts",
+      "zh": "将文字转为 SVG 流程图"
+    },
+    {
+      "en": "Labels and colors on links",
+      "zh": "自定义连线文字与颜色"
+    },
+    {
+      "en": "Clickable nodes",
+      "zh": "可点击的节点"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Sequence and Gantt diagrams",
+      "zh": "时序图与甘特图"
+    },
+    {
+      "en": "Git graphs and mind maps",
+      "zh": "Git 关系图与思维导图"
+    },
+    {
+      "en": "Live editor in the browser",
+      "zh": "浏览器实时编辑器"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A good example gives readers something small enough to remember. Here, four arrows explain an entire way of writing documentation.",
+    "zh": "一个好示例最好小到读者能记住。这里的四支箭头，就讲明白了整套写文档的方法。"
+  },
+  "sources": {
+    "loops": {
+      "title": "Add loops to the sequence diagram grammar",
+      "url": "https://github.com/mermaid-js/mermaid/commit/a1e415686c810269435ec8a28242287a7001568c"
+    },
+    "github": {
+      "title": "Include diagrams in your Markdown files with Mermaid",
+      "url": "https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/"
+    },
+    "ten": {
+      "title": "Mermaid v10.0.0",
+      "url": "https://github.com/mermaid-js/mermaid/releases/tag/v10.0.0"
+    }
+  }
+}

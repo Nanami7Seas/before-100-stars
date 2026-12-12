@@ -1,0 +1,487 @@
+.lookup-banner {
+  text-align: center;
+  padding: clamp(35px, 5vw, 70px) 0 clamp(25px, 3.5vw, 50px);
+  border-bottom: 1px solid var(--rule);
+}
+.lookup-banner .eyebrow {
+  justify-content: center;
+  margin-bottom: 26px;
+}
+.lookup-banner h1 {
+  font-size: clamp(48px, 6vw, 88px);
+}
+.lookup-banner .lead {
+  margin: 12px auto 0;
+  max-width: 650px;
+}
+.scanner {
+  margin: 30px auto 18px;
+  padding: 9px;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  display: flex;
+  gap: 14px;
+  max-width: 750px;
+  box-shadow: 0 4px 0 var(--ink);
+  align-items: center;
+}
+.scan-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: 14px;
+  gap: 14px;
+}
+.scan-field svg {
+  color: var(--muted);
+}
+.scan-field input {
+  width: 100%;
+  background: none;
+  font: 16px/1.5 var(--code);
+  border: 0;
+  padding: 10px 0;
+}
+.scan-field input::placeholder {
+  color: var(--muted);
+}
+.scanner .button {
+  min-width: 132px;
+}
+.scan-format {
+  font-size: 14px;
+  color: var(--body);
+}
+.scan-format button {
+  margin-left: 12px;
+  padding: 4px 0;
+  font: 13px var(--code);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 4px;
+}
+.scan-format button:hover,
+.revision-path:hover,
+.file-paths a:hover {
+  color: var(--accent);
+}
+.scan-status {
+  max-width: 700px;
+  margin: auto;
+}
+.scan-privacy,
+.lookup-known p {
+  max-width: 610px;
+  margin: 9px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.lookup-known button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+  padding-block: 6px;
+}
+.online-report {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 40px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 16px;
+}
+.online-tools,
+.online-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.online-tools {
+  gap: 16px;
+  justify-content: space-between;
+  background: var(--soft);
+  border-inline-start: 3px solid var(--cool);
+  padding: 16px 20px;
+}
+.online-tools > div[role='status'] {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+.online-tools .kicker {
+  color: var(--cool);
+}
+.lookup-time,
+.lookup-evidence,
+.lookup-inventory p {
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lookup-evidence {
+  margin: 12px 0 32px;
+}
+.online-tools p:not(.kicker) {
+  margin-top: 6px;
+}
+.online-tools .lookup-progress {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.online-tools .lookup-progress bdi {
+  font-family: var(--code);
+}
+.lookup-progress,
+.lookup-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: var(--body);
+}
+.scan-status p {
+  justify-content: center;
+}
+.lookup-warning {
+  color: var(--accent);
+}
+.lookup-progress::before {
+  content: '';
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--cool);
+  border-radius: 50%;
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+.lookup-body {
+  max-width: 1080px;
+  margin-block: 36px 90px;
+}
+.lookup-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  margin-bottom: 24px;
+}
+.lookup-info span {
+  font-size: 13px;
+  color: var(--accent);
+}
+.lookup-info h2 {
+  font-size: 27px;
+  margin: 14px 0 10px;
+}
+.lookup-info p,
+.lookup-body > .inline,
+.lookup-history,
+.survivors p,
+.report .prose {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.report {
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.report-heading,
+.revision-bar,
+.revision h4 {
+  justify-content: space-between;
+}
+.report h2 {
+  font-size: clamp(30px, 4.3vw, 54px);
+  margin-top: 10px;
+  max-width: 100%;
+}
+.report-heading .inline {
+  text-decoration: none;
+  gap: 14px;
+  max-width: 100%;
+}
+.report-heading > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.report .lead {
+  margin-block: 15px;
+}
+.report-curated {
+  color: var(--cool);
+  margin-top: 18px;
+  font-weight: 600;
+}
+.lookup-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 34px 0 0;
+  padding: 25px 0;
+  border-block: 1px solid var(--rule);
+  gap: 20px;
+}
+.lookup-metrics dd {
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  margin-top: 6px;
+}
+.lookup-inventory {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(34px, 6vw, 80px);
+  margin-bottom: 15px;
+}
+.inventory-row {
+  display: grid;
+  grid-template-columns: 5em minmax(1em, 1fr) 8em;
+  align-items: center;
+  gap: 8px;
+  color: var(--body);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.inventory-row strong {
+  text-align: end;
+  font: 15px var(--code);
+  color: var(--ink);
+}
+.inventory-track {
+  background: var(--soft);
+  height: 9px;
+}
+.inventory-track i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+}
+.inventory-row:last-child i {
+  background: var(--cool);
+}
+.survivors {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.survivors svg {
+  color: var(--accent);
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.survivors p {
+  margin-top: 4px;
+}
+.revision-bar {
+  margin: 36px 0 10px;
+}
+.revision-bar h3 {
+  font: 550 clamp(32px, 3vw, 42px) var(--serif);
+}
+.revision-bar .row {
+  gap: 6px;
+}
+.revision-bar [aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.lookup-history {
+  margin: 20px 0;
+}
+.revisions {
+  display: grid;
+  margin: 20px 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.revisions.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.revision {
+  background: var(--sheet);
+  border-radius: var(--radius);
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+.revision h4 {
+  background: var(--soft);
+  font-size: 17px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  gap: 5px;
+}
+.revision h4 .mono {
+  font-weight: 400;
+  font-size: 13px;
+}
+.revision-id {
+  padding: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.revision-id p {
+  height: 3em;
+  overflow: auto;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.revision-id .row,
+.revision-note {
+  color: var(--body);
+  font-size: 14px;
+}
+.revision-id .row a:last-child {
+  margin-left: auto;
+}
+.revision-path,
+.revision-filter {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px;
+  font: 13px/1.5 var(--code);
+  align-items: center;
+  height: 48px;
+  border-bottom: 1px solid var(--rule);
+}
+.revision-note {
+  padding: 20px;
+}
+.revision-filter input {
+  flex: 1;
+  background: none;
+  padding: 4px;
+  border: 0;
+}
+.revision pre,
+.file-paths {
+  font: 13px/1.68 var(--code);
+  padding: 20px;
+  height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overscroll-behavior: contain;
+}
+.revision pre:focus-visible,
+.file-paths:focus-visible {
+  outline-offset: -3px;
+}
+.file-paths a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+@media (max-width: 780px) {
+  .lookup-info,
+  .inventory-grid,
+  .revisions.pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lookup-info > div {
+    padding-left: 46px;
+    position: relative;
+  }
+  .lookup-info span {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .lookup-info h2 {
+    margin-top: 0;
+  }
+  .lookup-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lookup-body {
+    margin-block: 38px 60px;
+  }
+}
+@media (max-width: 600px) {
+  .online-tools {
+    padding: 14px 12px;
+  }
+  .online-actions {
+    width: 100%;
+  }
+  .online-actions .button {
+    flex: auto;
+    min-height: 42px;
+  }
+  .inventory-row {
+    font-size: 13px;
+    grid-template-columns: 4em minmax(1em, 1fr) 7.5em;
+  }
+  .inventory-row strong {
+    font-size: 14px;
+  }
+  .lookup-metrics {
+    gap: 14px;
+  }
+  .revision-bar .button.small {
+    padding-inline: 10px;
+    min-height: 42px;
+  }
+  .lookup-banner .lead {
+    max-width: 350px;
+  }
+  .scanner {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    padding: 10px;
+    margin-top: 25px;
+  }
+  .scan-field {
+    padding-inline-start: 8px;
+    gap: 8px;
+  }
+  .scan-field input {
+    font-size: 16px;
+  }
+  .scan-field input::placeholder {
+    font-size: 13px;
+  }
+  .scan-format {
+    font-size: 13px;
+  }
+  .scan-format button {
+    font-size: 12px;
+    margin-inline: 5px;
+  }
+  .report-heading .inline {
+    gap: 4px;
+  }
+  .revision-filter input {
+    font-size: 16px;
+  }
+  .revision h4 {
+    font-size: 16px;
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+  .revision h4 .mono {
+    font-size: 12px;
+  }
+  .revision-id,
+  .file-paths,
+  .revision pre {
+    padding: 15px;
+  }
+}

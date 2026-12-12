@@ -1,0 +1,227 @@
+{
+  "repo": "Polymer/vscode-plugin",
+  "defaultBranch": "master",
+  "capturedAt": "2026-12-12T04:40:55.001Z",
+  "snapshots": [
+    {
+      "id": "first",
+      "sha": "6e2fb03b7a3333f1f4da8641bba698a972df5d8a",
+      "committedAt": "2015-11-16T13:16:27.000Z",
+      "subject": "Initial commit",
+      "files": 1,
+      "tree": [
+        "README.md"
+      ],
+      "lines": 0,
+      "sourceFiles": 0,
+      "languages": {},
+      "commits": 1,
+      "contributors": 1,
+      "readme": {
+        "path": "README.md",
+        "blob": "c42344b9be6a5e46d148e6e9b4ef7efdde38bcfa",
+        "bytes": 80
+      }
+    },
+    {
+      "id": "early",
+      "sha": "57e6b6b34b0b2c7b6321ad79781ca42ca432a81f",
+      "committedAt": "2016-10-25T15:13:16.000Z",
+      "subject": "v0.1.1",
+      "files": 32,
+      "tree": [
+        "License.txt",
+        "README.md",
+        "client/.gitignore",
+        "client/.vscode/launch.json",
+        "client/.vscode/settings.json",
+        "client/.vscode/tasks.json",
+        "client/.vscodeignore",
+        "client/License.txt",
+        "client/README.md",
+        "client/ThirdPartyNotices.txt",
+        "client/example_project/behavior.html",
+        "client/example_project/bower.json",
+        "client/example_project/element.html",
+        "client/example_project/index.html",
+        "client/example_project/vanilla.js",
+        "client/package.json",
+        "client/src/extension.ts",
+        "client/test/extension.test.ts",
+        "client/test/index.ts",
+        "client/tsconfig.json",
+        "server/.clang-format",
+        "server/.gitignore",
+        "server/.vscode/launch.json",
+        "server/.vscode/settings.json",
+        "server/.vscode/tasks.json",
+        "server/License.txt",
+        "server/README.md",
+        "server/ThirdPartyNotices.txt",
+        "server/package.json",
+        "server/src/server.ts",
+        "server/tsconfig.json",
+        "server/tslint.json"
+      ],
+      "lines": 290,
+      "sourceFiles": 2,
+      "languages": {
+        "TypeScript": 290
+      },
+      "commits": 59,
+      "contributors": 8,
+      "manifest": {
+        "path": "client/package.json",
+        "name": "polymer-ide",
+        "version": "0.1.1",
+        "description": "Provides linting, autocompletion, and more for web components.",
+        "dependencies": 1
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "e988c58eae5dcc05571e16a6192aa9573d4e995a",
+        "bytes": 1617,
+        "text": "# Polymer IDE\n\nUnlocks all of the power of the [Polymer Analyzer] in [VS Code]. See the [Polymer Editor Service] for more info, including links to plugins for other editors.\n\nFeatures:\n\n * typeahead completions for imported elements, with documentation\n * typeahead completions for element attributes, with documentation\n * inline errors (squiggle underlines)\n * jump to definition support for custom elements and attributes\n\n## Installing\n\nIn quick open (ctrl/cmd + P), run this command: `ext install polymer-ide`, or see it in the marketplace [here](https://marketplace.visualstudio.com/items?itemName=polymer.polymer-ide).\n\n### Try it out on a simple example project\n\n    git clone git@github.com:Polymer/vscode-plugin.git\n    cd vscode-plugin/client/example_project\n    bower install\n    code ./\n\n## Developing\n\nLanguage server plugins to vscode are split across two separate projects, the language server and the plugin proper. For full docs, see this [page](https://code.visualstudio.com/docs/extensions/example-language-server). The tl;dr is:\n\n    cd client\n    npm install\n    code .\n    cd ../server\n    npm install\n    code .\n\nThen in the `server` vscode window run the `build` task, which will automatically build the server on each change (or run `npm run watch` in the server directory). Then in the `client` vscode window, just press F5 to start a debug instance of vscode with the local version of the plugin running.\n\n\n[Polymer Analyzer]: https://github.com/Polymer/polymer-analyzer\n[polymer editor service]: https://github.com/Polymer/polymer-editor-service\n[VS Code]: https://code.visualstudio.com/\n"
+      },
+      "code": {
+        "path": "client/src/extension.ts",
+        "blob": "a79a44850684cccb91a82bbd0d07732b20d29fda",
+        "bytes": 2165,
+        "text": "/* --------------------------------------------------------------------------------------------\r\n * Copyright (c) Microsoft Corporation. All rights reserved.\r\n * Licensed under the MIT License. See License.txt in the project root for\r\n * license information.\r\n * ------------------------------------------------------------------------------------------\r\n */\r\n'use strict';\r\n\r\nimport * as path from 'path';\r\n\r\nimport {workspace, Disposable, ExtensionContext} from 'vscode';\r\nimport {LanguageClient, LanguageClientOptions, SettingMonitor, ServerOptions, TransportKind} from 'vscode-languageclient';\r\n\r\nexport function activate(context: ExtensionContext) {\r\n  // The server is implemented in node\r\n  let serverModule = context.asAbsolutePath(path.join('server', 'server.js'));\r\n  // The debug options for the server\r\n  let debugOptions = {execArgv: ['--nolazy', '--debug=6004']};\r\n\r\n  // If the extension is launched in debug mode then the debug server options\r\n  // are used\r\n  // Otherwise the run options are used\r\n  let serverOptions: ServerOptions = {\r\n    run: {module: serverModule, transport: TransportKind.ipc},\r\n    debug: {\r\n      module: serverModule,\r\n      transport: TransportKind.ipc,\r\n      options: debugOptions\r\n    }\r\n  }\r\n\r\n  // Options to control the language client\r\n  let clientOptions: LanguageClientOptions = {\r\n    // Register the server for plain text documents\r\n    documentSelector: ['plaintext', 'html', 'javascript'],\r\n    synchronize: {\r\n      // Synchronize the setting section 'polymerVscodePlugin' to the server\r\n      configurationSection: 'polymerVscodePlugin',\r\n      // Notify the server about file changes to '.clientrc files contain in the\r\n      // workspace\r\n      fileEvents: workspace.createFileSystemWatcher('**/.clientrc')\r\n    }\r\n  }\r\n\r\n  // Create the language client and start the client.\r\n  let disposable = new LanguageClient(\r\n                       'polymerVscodePlugin', serverOptions, clientOptions)\r\n                       .start();\r\n\r\n  // Push the disposable to the context's subscriptions so that the\r\n  // client can be deactivated on extension deactivation\r\n  context.subscriptions.push(disposable);\r\n}\r\n"
+      },
+      "license": {
+        "path": "License.txt",
+        "notice": "4cbc7ad8602a296e6749415e13897d2fe778fd810aa6c2043cd54dbe429b7fff"
+      }
+    },
+    {
+      "id": "release",
+      "tag": "v0.5.0",
+      "sha": "2d60bfc541d87470ae590fc59c08b5704f8b5e80",
+      "committedAt": "2017-04-25T17:54:21.000Z",
+      "subject": "v0.5.0",
+      "files": 22,
+      "tree": [
+        ".github/PULL_REQUEST_TEMPLATE",
+        ".gitignore",
+        ".vscode/launch.json",
+        ".vscode/settings.json",
+        ".vscode/tasks.json",
+        ".vscodeignore",
+        "CHANGELOG.md",
+        "License.txt",
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "example_project/behavior.html",
+        "example_project/bower.json",
+        "example_project/element.html",
+        "example_project/index.html",
+        "example_project/polymer.json",
+        "example_project/vanilla.js",
+        "package.json",
+        "polymer.png",
+        "src/extension.ts",
+        "test/extension.test.ts",
+        "test/index.ts",
+        "tsconfig.json"
+      ],
+      "lines": 46,
+      "sourceFiles": 1,
+      "languages": {
+        "TypeScript": 46
+      },
+      "commits": 91,
+      "contributors": 10,
+      "manifest": {
+        "path": "package.json",
+        "name": "polymer-ide",
+        "version": "0.5.0",
+        "description": "Provides linting, autocompletion, and more for web components.",
+        "dependencies": 3
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "e2b9ca704aab660ae89d607abe1324c6f3a547d6",
+        "bytes": 1323,
+        "text": "# Polymer IDE\n\nUnlocks all of the power of the [Polymer Analyzer] in [VS Code]. See the [Polymer Editor Service] for more info, including links to plugins for other editors.\n\nFeatures:\n\n * typeahead completions for imported elements, with documentation\n * typeahead completions for element attributes, with documentation\n * inline errors (squiggle underlines)\n * jump to definition support for custom elements and attributes\n\n## Installing\n\nIn quick open (ctrl/cmd + P), run this command: `ext install polymer-ide`, or see it in the marketplace [here](https://marketplace.visualstudio.com/items?itemName=polymer.polymer-ide).\n\n### Try it out on a simple example project\n\n    git clone git@github.com:Polymer/vscode-plugin.git\n    cd vscode-plugin/example_project\n    bower install\n    code ./\n\n## Developing\n\n> Node: Most of the vscode plugin's logic exists in the [Polymer Editor Service], so most changes will involve modifying that and using `npm link polymer-editor-service` in this package.\n\nTo develop:\n\n    npm install\n    code .\n\nThen just press F5 to start a debug instance of vscode with the local version of the plugin running.\n\n\n[Polymer Analyzer]: https://github.com/Polymer/polymer-analyzer\n[polymer editor service]: https://github.com/Polymer/polymer-editor-service\n[VS Code]: https://code.visualstudio.com/\n"
+      },
+      "code": {
+        "path": "src/extension.ts",
+        "blob": "df4dcb4a90c5c7db564a4273af17eea9d12f5803",
+        "bytes": 2239,
+        "text": "/* --------------------------------------------------------------------------------------------\r\n * Copyright (c) Microsoft Corporation. All rights reserved.\r\n * Licensed under the MIT License. See License.txt in the project root for\r\n * license information.\r\n * ------------------------------------------------------------------------------------------\r\n */\r\n'use strict';\r\n\r\nimport * as path from 'path';\r\n\r\nimport {workspace, Disposable, ExtensionContext} from 'vscode';\r\nimport {LanguageClient, LanguageClientOptions, SettingMonitor, ServerOptions, TransportKind} from 'vscode-languageclient';\r\n\r\nexport function activate(context: ExtensionContext) {\r\n  // The server is pulled in from npm, and can be found in our node_modules dir.\r\n  let serverModule = context.asAbsolutePath(path.join('node_modules','polymer-editor-service', 'lib', 'polymer-language-server.js'));\r\n  // The debug options for the server\r\n  let debugOptions = {execArgv: ['--nolazy', '--debug=6004']};\r\n\r\n  // If the extension is launched in debug mode then the debug server options\r\n  // are used.\r\n  // Otherwise the run options are used.\r\n  let serverOptions: ServerOptions = {\r\n    run: {module: serverModule, transport: TransportKind.stdio},\r\n    debug: {\r\n      module: serverModule,\r\n      transport: TransportKind.stdio,\r\n      options: debugOptions\r\n    }\r\n  }\r\n\r\n  // Options to control the language client\r\n  let clientOptions: LanguageClientOptions = {\r\n    // Register the server for the appropriate file types.\r\n    documentSelector: ['html', 'javascript'],\r\n    synchronize: {\r\n      // Synchronize the setting section 'polymer-ide' to the server\r\n      configurationSection: 'polymer-ide',\r\n      // Notify the server about file changes to '.clientrc files contain in the\r\n      // workspace\r\n      fileEvents: workspace.createFileSystemWatcher('**/.clientrc')\r\n    }\r\n  };\r\n\r\n  // Create the language client and start the client.\r\n  let disposable = new LanguageClient(\r\n                       'polymer-ide', serverOptions, clientOptions)\r\n                       .start();\r\n\r\n  // Push the disposable to the context's subscriptions so that the\r\n  // client can be deactivated on extension deactivation\r\n  context.subscriptions.push(disposable);\r\n}\r\n"
+      },
+      "license": {
+        "path": "License.txt",
+        "notice": "9ccd37d61a1d10b35e6ea4002271036237994d1ccaf5390a672e0beab8b31f08"
+      }
+    },
+    {
+      "id": "now",
+      "sha": "3d5e8811a84490225cd2a6f0c629c9926de74350",
+      "committedAt": "2018-06-07T21:18:31.000Z",
+      "subject": "Create CODEOWNERS (#88)",
+      "files": 24,
+      "tree": [
+        ".github/CODEOWNERS",
+        ".github/PULL_REQUEST_TEMPLATE",
+        ".gitignore",
+        ".vscode/launch.json",
+        ".vscode/settings.json",
+        ".vscode/tasks.json",
+        ".vscodeignore",
+        "CHANGELOG.md",
+        "License.txt",
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "example_project/behavior.html",
+        "example_project/bower.json",
+        "example_project/element.html",
+        "example_project/index.html",
+        "example_project/polymer.json",
+        "example_project/vanilla.js",
+        "package-lock.json",
+        "package.json",
+        "polymer.png",
+        "src/extension.ts",
+        "test/extension.test.ts",
+        "test/index.ts",
+        "tsconfig.json"
+      ],
+      "lines": 48,
+      "sourceFiles": 1,
+      "languages": {
+        "TypeScript": 48
+      },
+      "commits": 97,
+      "contributors": 12,
+      "manifest": {
+        "path": "package.json",
+        "name": "polymer-ide",
+        "version": "0.6.0",
+        "description": "Provides linting, autocompletion, and more for web components.",
+        "dependencies": 3
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "1dd330eaabed4d370574aa0351fe1090eb22c206",
+        "bytes": 1442,
+        "text": "# Polymer IDE\n\nUnlocks all of the power of the [Polymer Analyzer] in [VS Code]. See the [Polymer Editor Service] for more info, including links to plugins for other editors.\n\nFeatures:\n\n * typeahead completions for imported elements, with documentation\n * typeahead completions for element attributes, with documentation\n * inline errors (squiggle underlines)\n * jump to definition support for custom elements and attributes\n\n## Installing\n\nIn quick open (ctrl/cmd + P), run this command: `ext install polymer-ide`, or see it in the marketplace [here](https://marketplace.visualstudio.com/items?itemName=polymer.polymer-ide).\n\n### Try it out on a simple example project\n\n    git clone https://github.com/Polymer/vscode-plugin.git\n    cd vscode-plugin/example_project\n    bower install\n    code ./\n\n## Developing\n\nWant to contribute to the polymer vscode plugin itself? Great!\n\n> Note: Most of the vscode plugin's logic exists in the [Polymer Editor Service], so most changes will involve modifying that and using `npm link polymer-editor-service` in this package.\n\nLaunching a debug version of the vscode plugin is very simple:\n\n    npm install\n    code .\n\nThen just press F5 to start a debug instance of vscode with the local version of the plugin running.\n\n\n[Polymer Analyzer]: https://github.com/Polymer/polymer-analyzer\n[polymer editor service]: https://github.com/Polymer/polymer-editor-service\n[VS Code]: https://code.visualstudio.com/\n"
+      },
+      "code": {
+        "path": "src/extension.ts",
+        "blob": "947f677bddf4214df4130decd46203e615c3ef5b",
+        "bytes": 2450,
+        "text": "/* --------------------------------------------------------------------------------------------\r\n * Copyright (c) Microsoft Corporation. All rights reserved.\r\n * Licensed under the MIT License. See License.txt in the project root for\r\n * license information.\r\n * ------------------------------------------------------------------------------------------\r\n */\r\n'use strict';\r\n\r\nimport * as path from 'path';\r\n\r\nimport {workspace, Disposable, ExtensionContext, commands, WorkspaceEdit, TextEdit, Uri, Range, Position} from 'vscode';\r\nimport {LanguageClient, LanguageClientOptions, SettingMonitor, ServerOptions, TransportKind, WorkspaceEdit as WorkspaceEditRaw, TextEdit as TextEditRaw, WillSaveTextDocumentWaitUntilRequest, Range as RangeRaw} from 'vscode-languageclient';\r\n\r\nexport function activate(context: ExtensionContext) {\r\n  // The server is pulled in from npm, and can be found in our node_modules dir.\r\n  let serverModule = context.asAbsolutePath(path.join(\r\n      'node_modules', 'polymer-editor-service', 'lib',\r\n      'polymer-language-server.js'));\r\n  // The debug options for the server\r\n  let debugOptions = {execArgv: ['--nolazy', '--debug=6004']};\r\n\r\n  // If the extension is launched in debug mode then the debug server options\r\n  // are used.\r\n  // Otherwise the run options are used.\r\n  let serverOptions: ServerOptions = {\r\n    run: {module: serverModule, transport: TransportKind.stdio},\r\n    debug: {\r\n      module: serverModule,\r\n      transport: TransportKind.stdio,\r\n      options: debugOptions\r\n    }\r\n  };\r\n\r\n  // Options to control the language client\r\n  let clientOptions: LanguageClientOptions = {\r\n    // Register the server for the appropriate file types.\r\n    documentSelector: ['html', 'javascript', 'css', 'json'],\r\n    synchronize: {\r\n      // Synchronize the setting section 'polymer-ide' to the server\r\n      configurationSection: 'polymer-ide',\r\n      // Notify the server about changes to any files in the workspace\r\n      fileEvents: workspace.createFileSystemWatcher('**')\r\n    },\r\n  };\r\n\r\n  // Create the language client and start the client.\r\n  const languageClient =\r\n      new LanguageClient('polymer-ide', serverOptions, clientOptions);\r\n  const disposable = languageClient.start();\r\n  context.subscriptions.push(disposable);\r\n\r\n  // Push the disposable to the context's subscriptions so that the\r\n  // client can be deactivated on extension deactivation\r\n  context.subscriptions.push(disposable);\r\n}\r\n"
+      },
+      "license": {
+        "path": "License.txt",
+        "notice": "9ccd37d61a1d10b35e6ea4002271036237994d1ccaf5390a672e0beab8b31f08"
+      }
+    }
+  ],
+  "notices": {
+    "4cbc7ad8602a296e6749415e13897d2fe778fd810aa6c2043cd54dbe429b7fff": "License.txt\n\nCopyright (c) Microsoft Corporation\r\n\r\nAll rights reserved.\r\n\r\nMIT License\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files\r\n(the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,\r\npublish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do\r\nso, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\r\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE\r\nFOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\r\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\r\n\r\n\r\nCopyright (c) 2016 The Polymer Project Authors. All rights reserved.\r\nThis code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt\r\nThe complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt\r\nCode distributed by Google as part of the polymer project is also\r\nsubject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt\r\n\n\nclient/ThirdPartyNotices.txt\n\nTHIRD-PARTY SOFTWARE NOTICES AND INFORMATION\r\nFor Microsoft vscode-languageserver-node-example\r\n \r\nThis project incorporates material from the project(s) listed below (collectively, “Third Party Code”).\r\nMicrosoft is not the original author of the Third Party Code.  The original copyright notice and license \r\nunder which Microsoft received such Third Party Code are set out below. This Third Party Code is licensed \r\nto you under their original license terms set forth below.  Microsoft reserves all other rights not expressly \r\ngranted, whether by implication, estoppel or otherwise.\r\n \r\n1.       DefinitelyTyped version 0.0.1 (https://github.com/borisyankov/DefinitelyTyped)\r\n \r\nThis project is licensed under the MIT license.\r\nCopyrights are respective of each contributor listed at the beginning of each definition file.\r\n \r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n \r\nThe above copyright notice and this permission notice shall be included in\r\nall copies or substantial portions of the Software.\r\n \r\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\r\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\r\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\r\nTHE SOFTWARE.\n\nhttps://github.com/Polymer/polymer.github.io/blob/77e2f9b445d82eb182ead6951a4079aaaf473183/LICENSE.txt\n\n// Copyright (c) 2014 The Polymer Authors. All rights reserved.\n//\n// Redistribution and use in source and binary forms, with or without\n// modification, are permitted provided that the following conditions are\n// met:\n//\n//    * Redistributions of source code must retain the above copyright\n// notice, this list of conditions and the following disclaimer.\n//    * Redistributions in binary form must reproduce the above\n// copyright notice, this list of conditions and the following disclaimer\n// in the documentation and/or other materials provided with the\n// distribution.\n//    * Neither the name of Google Inc. nor the names of its\n// contributors may be used to endorse or promote products derived from\n// this software without specific prior written permission.\n//\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n// \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nAdditional IP rights grant: https://github.com/Polymer/polymer.github.io/blob/77e2f9b445d82eb182ead6951a4079aaaf473183/PATENTS.txt",
+    "9ccd37d61a1d10b35e6ea4002271036237994d1ccaf5390a672e0beab8b31f08": "License.txt\n\nCopyright (c) Microsoft Corporation\r\n\r\nAll rights reserved.\r\n\r\nMIT License\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files\r\n(the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,\r\npublish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do\r\nso, subject to the following conditions:\r\n\r\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\r\n\r\nTHE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\r\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE\r\nFOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\r\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\r\n\r\n\r\nCopyright (c) 2016 The Polymer Project Authors. All rights reserved.\r\nThis code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt\r\nThe complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt\r\nCode distributed by Google as part of the polymer project is also\r\nsubject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt\r\n\n\nThirdPartyNotices.txt\n\nTHIRD-PARTY SOFTWARE NOTICES AND INFORMATION\r\nFor Microsoft vscode-languageserver-node-example\r\n \r\nThis project incorporates material from the project(s) listed below (collectively, “Third Party Code”).\r\nMicrosoft is not the original author of the Third Party Code.  The original copyright notice and license \r\nunder which Microsoft received such Third Party Code are set out below. This Third Party Code is licensed \r\nto you under their original license terms set forth below.  Microsoft reserves all other rights not expressly \r\ngranted, whether by implication, estoppel or otherwise.\r\n \r\n1.       DefinitelyTyped version 0.0.1 (https://github.com/borisyankov/DefinitelyTyped)\r\n \r\nThis project is licensed under the MIT license.\r\nCopyrights are respective of each contributor listed at the beginning of each definition file.\r\n \r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n \r\nThe above copyright notice and this permission notice shall be included in\r\nall copies or substantial portions of the Software.\r\n \r\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\r\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\r\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\r\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\r\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\r\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\r\nTHE SOFTWARE.\n\nhttps://github.com/Polymer/polymer.github.io/blob/77e2f9b445d82eb182ead6951a4079aaaf473183/LICENSE.txt\n\n// Copyright (c) 2014 The Polymer Authors. All rights reserved.\n//\n// Redistribution and use in source and binary forms, with or without\n// modification, are permitted provided that the following conditions are\n// met:\n//\n//    * Redistributions of source code must retain the above copyright\n// notice, this list of conditions and the following disclaimer.\n//    * Redistributions in binary form must reproduce the above\n// copyright notice, this list of conditions and the following disclaimer\n// in the documentation and/or other materials provided with the\n// distribution.\n//    * Neither the name of Google Inc. nor the names of its\n// contributors may be used to endorse or promote products derived from\n// this software without specific prior written permission.\n//\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n// \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\nAdditional IP rights grant: https://github.com/Polymer/polymer.github.io/blob/77e2f9b445d82eb182ead6951a4079aaaf473183/PATENTS.txt"
+  }
+}

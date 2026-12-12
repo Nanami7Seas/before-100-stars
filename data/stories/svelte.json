@@ -1,0 +1,108 @@
+{
+  "slug": "svelte",
+  "hook": {
+    "en": "The README said “Coming soon...” The test folder already held 208 files.",
+    "zh": "README 只写了「Coming soon...」，测试目录里却已经有 208 个文件。"
+  },
+  "headline": {
+    "en": "Two words and a compiler",
+    "zh": "两个词，外加一整个编译器"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "At 45 stars, the commit message read “argh i have no idea what im doing”. The README offered a heading, a blank line, then “Coming soon...” Open the tree and count. Of 273 files, 54 sit under compiler/ and 208 under test/. Even the humble checkbox has its own examples.",
+        "zh": "45 颗星时，提交说明的大意是「啊，我都不知道自己在干什么」。README 只有一个标题、一个空行，接着是「Coming soon...」。展开目录一数，273 个文件里，54 个在 compiler/ 下，208 个在 test/ 下。连小小的复选框都有专门的测试样例。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "A fuller introduction already existed elsewhere. Two days before this snapshot, Rich Harris had published a question. How much of a UI framework could disappear if a compiler worked out what JavaScript each page needed before it reached the browser?",
+        "zh": "完整的介绍其实已经写在了别处。就在这份快照的两天前，Rich Harris 发文提出一个问题。如果由编译器提前算好每个页面需要哪些 JavaScript，浏览器还需要加载多少框架代码？"
+      },
+      "source": "proposal"
+    },
+    {
+      "text": {
+        "en": "Eight years later, the compiler was still there, but some of the work had moved. Svelte 5 introduced runes to mark reactive state explicitly. A change to one property could now be tracked more precisely than a change to the entire object.",
+        "zh": "八年后，编译器依然在，分工有了变化。Svelte 5 引入 runes，让开发者明确标记响应式状态。现在可以把变化追踪到单个属性，无需把整个对象都当成发生了变化。"
+      },
+      "source": "five"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-11-26",
+      "text": {
+        "en": "Rich Harris lays out the case for compiling user interfaces ahead of time.",
+        "zh": "Rich Harris 发文解释为什么可以提前编译界面。"
+      },
+      "source": "proposal"
+    },
+    {
+      "date": "2019-04-22",
+      "text": {
+        "en": "Svelte 3 lets ordinary assignments trigger interface updates.",
+        "zh": "Svelte 3 让普通赋值语句就能触发界面更新。"
+      },
+      "source": "three"
+    },
+    {
+      "date": "2024-10-22",
+      "text": {
+        "en": "The team explains the move to runes and fine-grained updates in Svelte 5.",
+        "zh": "团队介绍 Svelte 5 中的 runes 和细粒度更新。"
+      },
+      "source": "five"
+    }
+  ],
+  "then": [
+    {
+      "en": "HTML parsing",
+      "zh": "解析 HTML"
+    },
+    {
+      "en": "Conditional and loop blocks",
+      "zh": "条件块和循环块"
+    },
+    {
+      "en": "Form field bindings",
+      "zh": "表单字段绑定"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Reactive state with runes",
+      "zh": "用 runes 声明响应式状态"
+    },
+    {
+      "en": "Fine-grained property updates",
+      "zh": "细粒度属性更新"
+    },
+    {
+      "en": "Reusable reactive logic in modules",
+      "zh": "在模块中复用响应式逻辑"
+    }
+  ],
+  "nowSource": "five",
+  "note": {
+    "en": "A short README can hide a long list of decisions. When the docs run out, try browsing the names of the test cases.",
+    "zh": "简短的 README 背后可能已经做了很多取舍。文档读完了，不妨翻翻测试用例的名字。"
+  },
+  "sources": {
+    "proposal": {
+      "title": "Frameworks without the framework",
+      "url": "https://svelte.dev/blog/frameworks-without-the-framework"
+    },
+    "three": {
+      "title": "Svelte 3: Rethinking reactivity",
+      "url": "https://svelte.dev/blog/svelte-3-rethinking-reactivity"
+    },
+    "five": {
+      "title": "Svelte 5 is alive",
+      "url": "https://svelte.dev/blog/svelte-5-is-alive"
+    }
+  }
+}

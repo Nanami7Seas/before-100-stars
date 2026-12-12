@@ -1,0 +1,124 @@
+{
+  "slug": "vscode-plugin",
+  "hook": {
+    "en": "Polymer IDE went from 32 files to 24. Its four advertised features stayed word for word.",
+    "zh": "Polymer IDE 从 32 个文件变成 24 个，README 里那四项功能却一字未改。"
+  },
+  "headline": {
+    "en": "Where did the language server go?",
+    "zh": "语言服务器去了哪里？"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "At 25 stars, the instructions for working on Polymer IDE asked you to open two editor windows. In one, you built the language server. In the other, you pressed F5 to try the extension. A single underline beneath a mistake involved two projects talking to each other.",
+        "zh": "25 颗星时，想给 Polymer IDE 改代码，指南让你先开两个编辑器窗口。在一个窗口里构建语言服务器，在另一个窗口按 F5 试用扩展。错误下面的一道波浪线，背后是两个项目在对话。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Thirteen days after this snapshot, a commit recorded where the server had gone. The Polymer Editor Service now housed it. The extension could use that service as a dependency.",
+        "zh": "这份快照的 13 天后，一条提交说明交代了服务器的去向。它搬到了 Polymer Editor Service，编辑器扩展可以直接把这个服务当作依赖。"
+      },
+      "source": "move"
+    },
+    {
+      "text": {
+        "en": "The latest snapshot has eight fewer files than the early one. Compare the four bullets under Features in both READMEs. They still promise the same completions, error markings and jumps to definitions. The development guide, on the other hand, now fits the work into one window.",
+        "zh": "最新快照比早期少了八个文件。对照两版 README 的四条功能说明，补全、标记错误、跳转到定义，连措辞都一样。开发指南就变了，现在只需开一个窗口。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-11-16",
+      "text": {
+        "en": "The first README in this history describes a sample Node language server.",
+        "zh": "这段历史里的第一份 README 介绍了用 Node 编写的语言服务器示例。"
+      },
+      "source": "root"
+    },
+    {
+      "date": "2016-11-07",
+      "text": {
+        "en": "The server moves out to the Polymer Editor Service.",
+        "zh": "语言服务器移至 Polymer Editor Service。"
+      },
+      "source": "move"
+    },
+    {
+      "date": "2017-04-10",
+      "text": {
+        "en": "A setting lets the extension analyze the whole package.",
+        "zh": "新增一个选项，可以分析整个包。"
+      },
+      "source": "package"
+    },
+    {
+      "date": "2017-11-22",
+      "text": {
+        "en": "The extension adds automatic fixes for eligible warnings on save.",
+        "zh": "扩展开始支持保存时自动修复可以处理的警告。"
+      },
+      "source": "fix"
+    }
+  ],
+  "then": [
+    {
+      "en": "Complete custom elements and attributes",
+      "zh": "补全自定义元素和属性"
+    },
+    {
+      "en": "Underline errors in place",
+      "zh": "用波浪线标错"
+    },
+    {
+      "en": "Jump to a definition",
+      "zh": "跳转到定义"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Optional whole-package analysis",
+      "zh": "可选的整包分析"
+    },
+    {
+      "en": "Automatic fixes on save",
+      "zh": "保存时自动修复"
+    },
+    {
+      "en": "A command to apply all available fixes",
+      "zh": "一条命令应用所有可用的修复"
+    }
+  ],
+  "nowSource": "settings",
+  "note": {
+    "en": "A shrinking file count can mean that work has moved somewhere else. Before drawing a conclusion about complexity, follow the dependencies.",
+    "zh": "文件少了，有时是因为代码搬了家。判断复杂度之前，不妨顺着依赖关系再走一步。"
+  },
+  "sources": {
+    "root": {
+      "title": "Polymer IDE · Language server example",
+      "url": "https://github.com/Polymer/vscode-plugin/commit/6e2fb03b7a3333f1f4da8641bba698a972df5d8a"
+    },
+    "move": {
+      "title": "Polymer IDE · Server moved to polymer-editor-service",
+      "url": "https://github.com/Polymer/vscode-plugin/commit/760969eaa370012a724b1a893052efb6dcde0484"
+    },
+    "package": {
+      "title": "Polymer IDE · Whole-package analysis",
+      "url": "https://github.com/Polymer/vscode-plugin/commit/95cdfb0b2c64ccd515a80d908f264934824cef01"
+    },
+    "fix": {
+      "title": "Polymer IDE · Automatic fixes on save",
+      "url": "https://github.com/Polymer/vscode-plugin/commit/dd4e192edb20f8a4c8e9c5cbe1f45427544ce524"
+    },
+    "settings": {
+      "title": "Polymer IDE · Extension settings and commands",
+      "url": "https://github.com/Polymer/vscode-plugin/blob/3d5e8811a84490225cd2a6f0c629c9926de74350/package.json"
+    }
+  }
+}

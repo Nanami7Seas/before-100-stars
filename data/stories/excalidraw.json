@@ -1,0 +1,120 @@
+{
+  "slug": "excalidraw",
+  "hook": {
+    "en": "A developer needed a diagram for his blog. Two weeks later, 26 people had contributed code.",
+    "zh": "本想给博客画张图，两周后已有 26 人为这个工具贡献了代码。"
+  },
+  "headline": {
+    "en": "The diagram that delayed a blog post",
+    "zh": "为了写一篇博客，先做了块白板"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Christopher Chedeau wanted to illustrate a blog post. On New Year’s Day 2020, while putting off some performance reviews, he started building a tool for drawing diagrams that looked like someone had made them by hand.",
+        "zh": "Christopher Chedeau 想给一篇博客配张图。2020 年元旦，他正拖着不想写绩效评语，干脆动手做起了绘图工具，好让图表看起来像亲手画的。"
+      },
+      "source": "diary"
+    },
+    {
+      "text": {
+        "en": "At 50 stars the README offered two unusually short routes into the project. One link opened a whiteboard. Another opened the source in a browser editor where you could change the code and send a pull request. The drawing stack got two credits, React and Rough.js.",
+        "zh": "50 颗星时，README 给了读者两条捷径。点一个链接就能画图，点另一个就能在浏览器里改源码、提 PR。绘图工具那一节只列了两个项目，React 和 Rough.js。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Chedeau posted progress videos and kept a list of small jobs people could pick up. On January 15 he reported 26 code contributors and roughly 1,500 stars. He could finally go back and draw that illustration.",
+        "zh": "Chedeau 陆续分享进度视频，还列出别人随时能接手的小任务。1 月 15 日，他写道，已有 26 人贡献了代码，仓库拿到约 1,500 颗星。他终于可以回去画那张配图了。"
+      },
+      "source": "diary"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-01-01",
+      "text": {
+        "en": "An early demo draws boxes and arrows with uneven, hand-drawn edges.",
+        "zh": "早期演示已经能画出带手绘笔触的方框和箭头。"
+      },
+      "source": "journeys"
+    },
+    {
+      "date": "2020-01-03",
+      "text": {
+        "en": "The tool gets its name, colors and PNG export.",
+        "zh": "工具有了正式名字，也能选颜色、导出 PNG 了。"
+      },
+      "source": "journeys"
+    },
+    {
+      "date": "2020-03-21",
+      "text": {
+        "en": "The team describes how readers can share a drawing with an encrypted link.",
+        "zh": "团队介绍怎样通过链接分享经过加密的图画。"
+      },
+      "source": "sharing"
+    },
+    {
+      "date": "2021-01-01",
+      "text": {
+        "en": "The first anniversary review documents the addition of live collaboration.",
+        "zh": "一周年回顾记录了实时协作功能的诞生。"
+      },
+      "source": "year"
+    }
+  ],
+  "then": [
+    {
+      "en": "Sketch boxes and arrows",
+      "zh": "画方框和箭头"
+    },
+    {
+      "en": "Move objects on the canvas",
+      "zh": "在画布上移动对象"
+    },
+    {
+      "en": "Export a PNG",
+      "zh": "导出 PNG"
+    }
+  ],
+  "thenSource": "journeys",
+  "now": [
+    {
+      "en": "Live collaboration on the web",
+      "zh": "在线实时协作"
+    },
+    {
+      "en": "Embed the editor in an app",
+      "zh": "把编辑器嵌入应用"
+    },
+    {
+      "en": "Turn Mermaid text into editable shapes",
+      "zh": "把 Mermaid 文本转换成可编辑图形"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "The invitation to contribute was almost as immediate as the invitation to draw. How close is the first edit to the first click in your project?",
+    "zh": "开始贡献几乎和开始画图一样方便。你的项目从第一次点击到第一次改动，需要几步？"
+  },
+  "sources": {
+    "diary": {
+      "title": "Reflections on Excalidraw",
+      "url": "https://plus.excalidraw.com/blog/reflections-on-excalidraw"
+    },
+    "journeys": {
+      "title": "Excalidraw and Fugu: Improving Core User Journeys",
+      "url": "https://plus.excalidraw.com/blog/excalidraw-and-fugu"
+    },
+    "sharing": {
+      "title": "End-to-End Encryption in the Browser",
+      "url": "https://plus.excalidraw.com/blog/end-to-end-encryption"
+    },
+    "year": {
+      "title": "One Year of Excalidraw",
+      "url": "https://plus.excalidraw.com/blog/one-year-of-excalidraw"
+    }
+  }
+}

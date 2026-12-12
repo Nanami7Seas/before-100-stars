@@ -1,0 +1,108 @@
+{
+  "slug": "express-grunt",
+  "hook": {
+    "en": "Below a notice that maintenance has ended, the README teaches you how to get updates.",
+    "zh": "README 顶部写着停止维护，往下翻却还有一节专门教你如何获取更新。"
+  },
+  "headline": {
+    "en": "What happens after you fork a starter kit?",
+    "zh": "把脚手架复制走以后呢？"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The first commit contains one file. In a few lines its README names the ingredients for a new Express app, including CoffeeScript, Jade and a build tool called Grunt. A developer could take that combination and start a project of their own.",
+        "zh": "首次提交只有一个文件。短短几行 README 就列出了搭建 Express 应用的配方，其中包括 CoffeeScript、Jade 和构建工具 Grunt。这套搭配就是未来项目的起点。"
+      },
+      "source": "root"
+    },
+    {
+      "text": {
+        "en": "At 26 stars, the kit gave every file a destination. Drop a stylesheet written in Less into the assets folder and the build would put both ordinary and minified CSS in the public directory. There was even a separate task for squeezing images.",
+        "zh": "26 颗星时，这套脚手架已经为各类文件安排好去处。把 Less 样式表放进资源目录，构建后就能在公开目录找到普通版和压缩版 CSS。连图片压缩都有单独的任务。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "What if the kit kept changing after you copied it? The later README suggested setting aside a branch called boilerplate. You could bring updates into that branch and merge them into your own work. Above those instructions sits a notice that the repository is no longer maintained.",
+        "zh": "复制走的脚手架如果又有了更新呢？后来的 README 建议留出一个叫 boilerplate 的分支，把上游更新拉到这里，再合进自己的代码。如今，这段指南上方有一行字，说明仓库已经停止维护。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-11-18",
+      "text": {
+        "en": "A short README introduces the starter project.",
+        "zh": "一份简短的 README 介绍了这套项目模板。"
+      },
+      "source": "root"
+    },
+    {
+      "date": "2014-10-23",
+      "text": {
+        "en": "A commit updates the kit to Express 4 and introduces Winston logging.",
+        "zh": "一次提交将模板升级到 Express 4，并加入 Winston 日志。"
+      },
+      "source": "logs"
+    },
+    {
+      "date": "2018-06-23",
+      "text": {
+        "en": "The last captured revision shows a maintenance notice at the top of the README.",
+        "zh": "馆藏最新提交的 README 顶部写着停止维护的提示。"
+      },
+      "source": "notice"
+    }
+  ],
+  "then": [
+    {
+      "en": "CoffeeScript and Less builds",
+      "zh": "编译 CoffeeScript 和 Less"
+    },
+    {
+      "en": "Image compression",
+      "zh": "压缩图片"
+    },
+    {
+      "en": "Process management with PM2",
+      "zh": "用 PM2 管理进程"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Express 4 and Winston logging",
+      "zh": "Express 4 与 Winston 日志"
+    },
+    {
+      "en": "A branch for upstream updates",
+      "zh": "用独立分支跟进上游更新"
+    },
+    {
+      "en": "Marked as unmaintained",
+      "zh": "已标注停止维护"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A starter kit has two audiences. One wants a working app this afternoon. The other comes back six months later hoping to carry the fixes across.",
+    "zh": "项目模板有两种读者。一个希望今天下午就能把应用跑起来，另一个半年后回来，想把这段时间积累的修复带走。"
+  },
+  "sources": {
+    "root": {
+      "title": "Express Grunt · Initial README",
+      "url": "https://github.com/eunjae-lee/node-express-grunt-boilerplate/commit/664ca748005448277e6abcbb53b39a604826cc08"
+    },
+    "logs": {
+      "title": "Express Grunt · Express 4 and Winston",
+      "url": "https://github.com/eunjae-lee/node-express-grunt-boilerplate/commit/496873753daf13f672a5e0ab0c0019109a247333"
+    },
+    "notice": {
+      "title": "Express Grunt · README maintenance notice",
+      "url": "https://github.com/eunjae-lee/node-express-grunt-boilerplate/commit/c0f5820db07a78db762c522f249401f2066ad801"
+    }
+  }
+}

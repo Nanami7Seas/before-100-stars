@@ -1,0 +1,112 @@
+{
+  "slug": "hugo",
+  "hook": {
+    "en": "The first site Hugo built was its creator’s own blog. He was learning Go and CSS3.",
+    "zh": "Hugo 生成的第一个网站是作者自己的博客。当时他想学 Go 和 CSS3。"
+  },
+  "headline": {
+    "en": "A blog post older than the first commit",
+    "zh": "写在首次提交之前的博客"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "On June 17, 2013, Steve Francia introduced a new version of his personal website. His old content had survived two publishing engines, gathering badly rendered HTML and awkwardly cropped thumbnails along the way. The static generators he tried took minutes to rebuild it.",
+        "zh": "2013 年 6 月 17 日，Steve Francia 介绍了自己的新版个人网站。内容先后经历两套发布系统，积累了一堆渲染出错的 HTML 和裁切不当的缩略图。他试过的静态网站生成器，要花几分钟才能重建整个站点。"
+      },
+      "source": "launch"
+    },
+    {
+      "text": {
+        "en": "By August, Hugo’s README gave a rule of thumb for the tool he built. Francia estimated that it took about one millisecond to process each piece of content. The download was a standalone executable that could run without a global installation.",
+        "zh": "到了 8 月，Hugo 的 README 给出了一个很具体的估算。按作者当时的说法，处理每份内容约需一毫秒。下载到手的是独立可执行文件，无需全局安装就能运行。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "In a 2022 redesign, Francia identified the June announcement as the first post ever published with Hugo. He had set out to learn Go and CSS3. The same experiment also produced a CSS framework he called Zombie, which he recalled nobody used again.",
+        "zh": "2022 年再次改版时，Francia 说，当年 6 月那篇公告就是用 Hugo 发布的第一篇文章。他起初想学的是 Go 和 CSS3。这次实验还产出了一个叫 Zombie 的 CSS 框架，据他回忆，再没人用过它。"
+      },
+      "source": "return"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-06-17",
+      "text": {
+        "en": "Francia describes how he built his blog while preparing Hugo for release.",
+        "zh": "Francia 介绍了用 Hugo 重建博客的过程，当时工具还在准备发布。"
+      },
+      "source": "launch"
+    },
+    {
+      "date": "2017-04-10",
+      "text": {
+        "en": "Hugo 0.20 adds custom output formats, including support for building JSON search indexes.",
+        "zh": "Hugo 0.20 加入自定义输出格式，可以生成 JSON 搜索索引。"
+      },
+      "source": "formats"
+    },
+    {
+      "date": "2019-07-25",
+      "text": {
+        "en": "Hugo 0.56.0 introduces Modules and Deploy.",
+        "zh": "Hugo 0.56.0 发布 Modules 与 Deploy。"
+      },
+      "source": "modules"
+    }
+  ],
+  "then": [
+    {
+      "en": "Markdown with front matter",
+      "zh": "支持带头部元数据的 Markdown"
+    },
+    {
+      "en": "HTML from templates",
+      "zh": "根据模板生成 HTML"
+    },
+    {
+      "en": "Standalone executable",
+      "zh": "独立可执行文件"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Embedded development server",
+      "zh": "内置开发服务器"
+    },
+    {
+      "en": "Asset processing pipelines",
+      "zh": "静态资源处理流程"
+    },
+    {
+      "en": "Share themes and translations through modules",
+      "zh": "通过模块共享主题和翻译"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "One website gave two tools a reason to exist. Only one found a wider audience, a useful reminder of all the experiments missing from any collection of popular projects.",
+    "zh": "同一个网站催生了两种工具，只有一个找到了更广的用户群。每一份热门项目名单之外，都还有这样的实验没被看见。"
+  },
+  "sources": {
+    "launch": {
+      "title": "Go Go Hugo blog",
+      "url": "https://spf13.com/p/go-go-hugo-blog/"
+    },
+    "return": {
+      "title": "The new spf13.com",
+      "url": "https://spf13.com/p/the-new-spf13.com/"
+    },
+    "formats": {
+      "title": "Hugo v0.20",
+      "url": "https://github.com/gohugoio/hugo/releases/tag/v0.20"
+    },
+    "modules": {
+      "title": "Hugo v0.56.0",
+      "url": "https://github.com/gohugoio/hugo/releases/tag/v0.56.0"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: Correct a historical record
+description: Show where a historical claim or measurement differs from its evidence.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: Please omit secrets, personal details and full event payloads. For sensitive material, see SECURITY.md.
+  - type: input
+    id: exhibit
+    attributes:
+      label: Exhibit or snapshot URL
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Which claim or number needs to change?
+      description: Quote the field and propose a correction, including both language versions if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary evidence
+      description: Link to an archive hour and line, a dated primary source, a fixed commit or an independent query. Include the UTC time and numeric repository ID if known.
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Other effects or uncertainty
+      description: Does this affect a chart, the 30-day coverage flag, a story, a historical name or the identity of a project?

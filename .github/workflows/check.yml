@@ -1,0 +1,34 @@
+name: Check the museum
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  SITE_URL: https://museum.example.test/before-100-stars/
+  REPOSITORY_URL: https://github.com/${{ github.repository }}
+jobs:
+  check:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - run: pnpm format:check
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm data:catalog --check
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: PW_BROWSER=chromium pnpm test:e2e
+      - run: PW_BROWSER=firefox pnpm test:e2e
+      - run: PW_BROWSER=webkit pnpm test:e2e
+      - run: pnpm test:tour

@@ -1,0 +1,108 @@
+{
+  "slug": "electron",
+  "hook": {
+    "en": "Electron began as Atom Shell. It outlived the editor it was built for.",
+    "zh": "Electron 原名 Atom Shell。它为 Atom 编辑器而生，却比编辑器走得更远。"
+  },
+  "headline": {
+    "en": "From Atom to Visual Studio Code",
+    "zh": "从 Atom 到 Visual Studio Code"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The May 2014 README names one application. It’s Atom, GitHub’s text editor. The project underneath it is still called Atom Shell, and the download list already covers Mac, Windows and Linux.",
+        "zh": "2014 年 5 月，README 只点名了一款应用，那就是 GitHub 的文本编辑器 Atom。支撑它的项目还叫 Atom Shell，下载列表已经涵盖 Mac、Windows 和 Linux。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The shell got Chromium and Node.js to work together so a web page could act like a desktop app. By the time the team renamed it Electron, other developers were building chat clients, database browsers and map editors with it.",
+        "zh": "这个外壳让 Chromium 和 Node.js 协同工作，把网页变成桌面应用。等到团队将它改名为 Electron，其他开发者已经用它做出了聊天客户端、数据库浏览器和地图编辑器。"
+      },
+      "source": "rename"
+    },
+    {
+      "text": {
+        "en": "Read the introduction again in the latest snapshot. The first sentence has barely changed, but a different editor now gets the name check. It’s Visual Studio Code.",
+        "zh": "再读今天的项目介绍，第一句话几乎原封不动，被点名的编辑器却换成了 Visual Studio Code。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-04-23",
+      "text": {
+        "en": "Atom Shell becomes Electron. The team highlights native notifications and automatic updates.",
+        "zh": "Atom Shell 更名为 Electron，团队介绍了原生通知和自动更新功能。"
+      },
+      "source": "rename"
+    },
+    {
+      "date": "2016-05-11",
+      "text": {
+        "en": "Electron 1.0 ships with an interactive app for exploring its APIs.",
+        "zh": "Electron 1.0 发布，附带一款能交互探索 API 的应用。"
+      },
+      "source": "one"
+    },
+    {
+      "date": "2022-12-15",
+      "text": {
+        "en": "GitHub retires the Atom editor that first used the shell.",
+        "zh": "GitHub 正式结束了对 Atom 编辑器的维护。"
+      },
+      "source": "sunset"
+    }
+  ],
+  "then": [
+    {
+      "en": "Desktop interfaces in HTML and CSS",
+      "zh": "用 HTML 和 CSS 编写桌面界面"
+    },
+    {
+      "en": "Chromium and Node.js together",
+      "zh": "结合 Chromium 与 Node.js"
+    },
+    {
+      "en": "Binaries for three desktop platforms",
+      "zh": "三个桌面平台的预编译包"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Install binaries through npm",
+      "zh": "用 npm 安装预编译包"
+    },
+    {
+      "en": "Apple Silicon and Intel Macs",
+      "zh": "支持 Apple 芯片和 Intel Mac"
+    },
+    {
+      "en": "ARM64 builds for Windows and Linux",
+      "zh": "Windows 和 Linux 的 ARM64 版本"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Look at the code underneath your main product. A piece that already works for a second application may deserve a name of its own.",
+    "zh": "翻翻产品底层的代码。如果某个部件已经能独立支撑第二款应用，也许该给它取个自己的名字了。"
+  },
+  "sources": {
+    "rename": {
+      "title": "Atom Shell is now Electron",
+      "url": "https://www.electronjs.org/blog/electron"
+    },
+    "one": {
+      "title": "Electron 1.0",
+      "url": "https://www.electronjs.org/blog/electron-1-0"
+    },
+    "sunset": {
+      "title": "Sunsetting Atom",
+      "url": "https://github.blog/news-insights/product-news/sunsetting-atom/"
+    }
+  }
+}

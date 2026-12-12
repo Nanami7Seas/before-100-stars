@@ -1,0 +1,120 @@
+{
+  "slug": "kubernetes",
+  "hook": {
+    "en": "“Kubernetes can run anywhere!” Step one was to enable Google Cloud billing.",
+    "zh": "Kubernetes 说「哪里都能跑！」入门指南第一步却是开通 Google Cloud 计费。"
+  },
+  "headline": {
+    "en": "How far was “anywhere”?",
+    "zh": "「哪里都能跑」有多远？"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Docker made a single container easier to run. What would decide where hundreds of them belonged? Engineers at Google had worked with large-scale systems such as Borg and Omega. In 2013, a small group began work on an open source answer.",
+        "zh": "Docker 让运行单个容器变得容易。可要是有几百个容器，该由谁来决定各自放在哪台机器上？Google 的工程师用过 Borg、Omega 等大规模系统。2013 年，一个小组开始探索开源的解法。"
+      },
+      "source": "history"
+    },
+    {
+      "text": {
+        "en": "At 95 stars, the README declared that Kubernetes could run anywhere. The very next line explained that the scripts were built around Google Compute Engine and invited readers to contribute instructions for other platforms. The example started two copies of Nginx with a shell script called cloudcfg.sh.",
+        "zh": "95 颗星时，README 说 Kubernetes 可以在任何地方运行。紧接着的一行坦言，脚本围绕 Google Compute Engine 编写，欢迎大家补充其他平台的操作说明。示例用一个名叫 cloudcfg.sh 的脚本启动了两份 Nginx。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Today, a newcomer can try the idea on a personal computer. The installation guide points to kind and minikube for local clusters, with kubectl to deploy applications and inspect what is running.",
+        "zh": "今天，新手可以在自己的电脑上验证这个想法。安装指南介绍了用 kind 和 minikube 创建本地集群的方法，还能通过 kubectl 部署应用、检查运行状态。"
+      },
+      "source": "tools"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-06-10",
+      "text": {
+        "en": "Eric Brewer announces the project at DockerCon.",
+        "zh": "Eric Brewer 在 DockerCon 上公布项目。"
+      },
+      "source": "history"
+    },
+    {
+      "date": "2015-07-21",
+      "text": {
+        "en": "Kubernetes 1.0 ships. Google announces plans to donate it to the new CNCF.",
+        "zh": "Kubernetes 发布 1.0，Google 宣布计划将其捐赠给新成立的 CNCF。"
+      },
+      "source": "history"
+    },
+    {
+      "date": "2017-12-15",
+      "text": {
+        "en": "Deployments and ReplicaSets reach stable status in version 1.9.",
+        "zh": "1.9 版将 Deployment 和 ReplicaSet 转为稳定 API。"
+      },
+      "source": "workloads"
+    },
+    {
+      "date": "2022-05-03",
+      "text": {
+        "en": "Version 1.24 removes the built-in Docker adapter, dockershim.",
+        "zh": "1.24 版移除内置的 Docker 适配层 dockershim。"
+      },
+      "source": "runtime"
+    }
+  ],
+  "then": [
+    {
+      "en": "Compute Engine setup script",
+      "zh": "Compute Engine 安装脚本"
+    },
+    {
+      "en": "Run two Nginx containers",
+      "zh": "启动两个 Nginx 容器"
+    },
+    {
+      "en": "Describe a task in JSON",
+      "zh": "用 JSON 描述任务"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Local clusters with kind",
+      "zh": "用 kind 创建本地集群"
+    },
+    {
+      "en": "Multi-node setups with minikube",
+      "zh": "用 minikube 配置多节点集群"
+    },
+    {
+      "en": "Deploy and inspect with kubectl",
+      "zh": "用 kubectl 部署和检查应用"
+    }
+  ],
+  "nowSource": "tools",
+  "note": {
+    "en": "The next sentence after a bold promise can be an excellent contribution guide. It tells readers what works, where the gaps are and how they can help.",
+    "zh": "大胆的目标后面，正适合写下最简短的贡献指南。告诉读者哪里已经跑通、哪里还缺人、他们能怎样帮忙。"
+  },
+  "sources": {
+    "history": {
+      "title": "10 Years of Kubernetes",
+      "url": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/"
+    },
+    "tools": {
+      "title": "Install Tools",
+      "url": "https://kubernetes.io/docs/tasks/tools/"
+    },
+    "workloads": {
+      "title": "Kubernetes 1.9: Apps Workloads GA and Expanded Ecosystem",
+      "url": "https://kubernetes.io/blog/2017/12/kubernetes-19-workloads-expanded-ecosystem/"
+    },
+    "runtime": {
+      "title": "Kubernetes 1.24: Stargazer",
+      "url": "https://kubernetes.io/blog/2022/05/03/kubernetes-1-24-release-announcement/"
+    }
+  }
+}

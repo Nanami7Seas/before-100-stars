@@ -1,0 +1,28 @@
+name: Suggest an exhibit
+description: Propose a repository or a surprising moment in its early history.
+title: "[Exhibit] "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Public GitHub repository
+      description: Include old names or a numeric ID if known.
+    validations:
+      required: true
+  - type: textarea
+    id: moment
+    attributes:
+      label: What should a visitor discover?
+      description: Link to a dated source, a particular file, or a version you remember.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Evidence below 100 stars
+      description: A GH Archive hour and line with a counter and default-branch SHA are ideal. An idea without evidence can remain a research lead.
+  - type: textarea
+    id: history
+    attributes:
+      label: Anything that could complicate the reconstruction?
+      description: Mention a transfer, old repository name, merged history, unusual license or missing archive, if known.

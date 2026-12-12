@@ -1,0 +1,112 @@
+{
+  "slug": "ripgrep",
+  "hook": {
+    "en": "At 13 stars, ripgrep had a 132-byte README and a second one full of benchmarks.",
+    "zh": "13 颗星时，ripgrep 有两份 README。一份只有 132 字节，另一份写满了跑分。"
+  },
+  "headline": {
+    "en": "Open the other README",
+    "zh": "打开另一份 README"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "README.md weighs just 132 bytes. It opens with “UNDER DEVELOPMENT” and promises to combine the ease of The Silver Searcher with the speed of grep. One filename away is README-NEW.md.",
+        "zh": "README.md 只有 132 字节。开头写着「开发中」，接下来是一个目标，把 The Silver Searcher 的易用性和 grep 的速度结合起来。紧挨着它的另一个文件叫 README-NEW.md。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "That second file contains a ready-made experiment. Search the Linux kernel tree for uppercase letters followed by _SUSPEND as a whole word. The author’s table records 450 matching lines for ripgrep and warns readers against drawing conclusions from a single benchmark.",
+        "zh": "第二份文件里藏着一个现成的实验。在 Linux 内核源码中搜索以 _SUSPEND 结尾、前面全是大写字母的词。作者的表格里，ripgrep 找到了 450 行。他还提醒读者，别凭一次跑分下结论。"
+      },
+      "source": "draft"
+    },
+    {
+      "text": {
+        "en": "The same search expression is still in the current README. Now the first table reports 536 matching lines. Before comparing the timings, notice that even the number of results changed.",
+        "zh": "今天的 README 还保留着同一个搜索表达式。现在第一张表写的是 536 行。想比较耗时之前，先留意一下，连命中行数都变了。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-09-23",
+      "text": {
+        "en": "Andrew Gallant publishes his comparisons and the details of the test setup.",
+        "zh": "Andrew Gallant 发表比较文章，详细交代测试条件。"
+      },
+      "source": "bench"
+    },
+    {
+      "date": "2018-09-07",
+      "text": {
+        "en": "Version 0.10.0 adds multiline search, PCRE2 support and JSON output.",
+        "zh": "0.10.0 版加入跨行搜索、PCRE2 支持与 JSON 输出。"
+      },
+      "source": "ten"
+    },
+    {
+      "date": "2023-11-26",
+      "text": {
+        "en": "Version 14 adds opt-in hyperlinks to search results.",
+        "zh": "14 版支持为搜索结果启用超链接。"
+      },
+      "source": "fourteen"
+    }
+  ],
+  "then": [
+    {
+      "en": "Recursive search",
+      "zh": "递归搜索"
+    },
+    {
+      "en": "Respect Git ignore rules",
+      "zh": "遵循 Git 忽略规则"
+    },
+    {
+      "en": "Filter by file type",
+      "zh": "按文件类型筛选"
+    }
+  ],
+  "thenSource": "draft",
+  "now": [
+    {
+      "en": "Search across line breaks",
+      "zh": "跨行搜索"
+    },
+    {
+      "en": "Machine-readable JSON",
+      "zh": "机器可读的 JSON 输出"
+    },
+    {
+      "en": "Optional PCRE2 engine",
+      "zh": "可选的 PCRE2 引擎"
+    }
+  ],
+  "nowSource": "ten",
+  "note": {
+    "en": "If you’re going to publish one performance number, publish the question and the expected answer next to it. Someone may try the experiment a decade later.",
+    "zh": "如果要公布一项性能数字，最好把问题和预期答案一并写出来。十年后，或许真的会有人重做这个实验。"
+  },
+  "sources": {
+    "draft": {
+      "title": "README-NEW.md at 13 stars",
+      "url": "https://github.com/BurntSushi/ripgrep/blob/d2f95f6e59aface5a0f3c41106f64d3b301ec9ef/README-NEW.md"
+    },
+    "bench": {
+      "title": "Andrew Gallant’s original ripgrep benchmarks",
+      "url": "https://burntsushi.net/ripgrep/"
+    },
+    "ten": {
+      "title": "ripgrep 0.10.0 changelog",
+      "url": "https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/CHANGELOG.md#L957-L965"
+    },
+    "fourteen": {
+      "title": "ripgrep 14.0.0",
+      "url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.0.0"
+    }
+  }
+}

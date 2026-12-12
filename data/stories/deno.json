@@ -1,0 +1,112 @@
+{
+  "slug": "deno",
+  "hook": {
+    "en": "At 83 stars, Deno paired Go with V8. The README called it “Segfaulty.”",
+    "zh": "83 颗星时，Deno 用 Go 搭配 V8。README 自评「Segfaulty.」，也就是容易出现段错误。"
+  },
+  "headline": {
+    "en": "A runtime changes its mind about npm",
+    "zh": "一个重新考虑 npm 的运行时"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The 2018 README promises a single executable. Getting one was another matter. Readers had to build it themselves, including a step the author reckoned might take half an hour. Their reward was a JavaScript runtime with TypeScript built in and a firm line on packages. “No package.json, no npm.”",
+        "zh": "2018 年的 README 说，整个运行时只要一个可执行文件。但要拿到它，读者得自己编译，光是其中一步，作者就估计要花半小时。编译完成后，你得到一个内置 TypeScript 的 JavaScript 运行时。它对包管理的态度也很鲜明。「No package.json, no npm.」"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Under the hood, Go and V8 each had their own garbage collector. In a later account, Ryan Dahl recalled concerns about how the two would interact. Deno moved to Rust, and the team built a library to talk directly to V8.",
+        "zh": "底层的 Go 和 V8 各有自己的垃圾回收器。Ryan Dahl 后来回忆，团队担心两套机制相互影响。Deno 转向了 Rust，团队还做了一个能直接与 V8 交互的库。"
+      },
+      "source": "rust"
+    },
+    {
+      "text": {
+        "en": "By version 2, a file Deno had set aside was a headline feature. You could bring in an existing package.json or import an npm package straight from a single script.",
+        "zh": "到了 2.0 版，当初决定舍弃的文件成了发布时的卖点。你既能沿用已有的 package.json，也能在单个脚本里直接导入 npm 包。"
+      },
+      "source": "two"
+    }
+  ],
+  "events": [
+    {
+      "date": "2020-05-13",
+      "text": {
+        "en": "Deno reaches 1.0 with explicit permissions for file and network access.",
+        "zh": "Deno 发布 1.0，默认需要授权才能访问文件和网络。"
+      },
+      "source": "one"
+    },
+    {
+      "date": "2022-11-14",
+      "text": {
+        "en": "Deno 1.28 stabilizes npm package imports.",
+        "zh": "Deno 1.28 将 npm 包导入功能转为稳定版。"
+      },
+      "source": "npm"
+    },
+    {
+      "date": "2024-10-09",
+      "text": {
+        "en": "Deno 2 supports npm workspaces and existing Node projects.",
+        "zh": "Deno 2 支持 npm 工作区和已有的 Node 项目。"
+      },
+      "source": "two"
+    }
+  ],
+  "then": [
+    {
+      "en": "V8 with a Go host",
+      "zh": "Go 承载 V8 引擎"
+    },
+    {
+      "en": "TypeScript 2.8 built in",
+      "zh": "内置 TypeScript 2.8"
+    },
+    {
+      "en": "Imports by URL",
+      "zh": "通过 URL 导入模块"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Node and npm compatibility",
+      "zh": "兼容 Node 和 npm"
+    },
+    {
+      "en": "Native package.json support",
+      "zh": "原生支持 package.json"
+    },
+    {
+      "en": "Workspaces and monorepos",
+      "zh": "支持工作区和多包仓库"
+    }
+  ],
+  "nowSource": "two",
+  "note": {
+    "en": "A default and a requirement are different design choices. Leaving the manifest optional lets one tool serve both a five-line script and an existing codebase.",
+    "zh": "默认做法和硬性要求是两种不同的设计。允许用户省略依赖清单，同一个工具就可能既适合五行脚本，也能接手老项目。"
+  },
+  "sources": {
+    "rust": {
+      "title": "Announcing Stable V8 Bindings for Rust",
+      "url": "https://deno.com/blog/rusty-v8-stabilized"
+    },
+    "one": {
+      "title": "Deno 1.0",
+      "url": "https://deno.com/blog/v1"
+    },
+    "npm": {
+      "title": "Deno 1.28: Featuring 1.3 Million New Modules",
+      "url": "https://deno.com/blog/v1.28"
+    },
+    "two": {
+      "title": "Announcing Deno 2",
+      "url": "https://deno.com/blog/v2.0"
+    }
+  }
+}

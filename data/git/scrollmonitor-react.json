@@ -1,0 +1,187 @@
+{
+  "repo": "stutrek/scrollmonitor-react",
+  "defaultBranch": "master",
+  "capturedAt": "2026-12-12T04:40:58.110Z",
+  "snapshots": [
+    {
+      "id": "first",
+      "sha": "afed4559dfa1ba76cd4cf2c93228a05217ed4100",
+      "committedAt": "2016-11-01T19:53:14.000Z",
+      "subject": "initial commit",
+      "files": 8,
+      "tree": [
+        ".eslintrc.json",
+        ".gitignore",
+        "README.md",
+        "dist/index.js",
+        "dist/index.js.map",
+        "index.js",
+        "package.json",
+        "webpack.config.js"
+      ],
+      "lines": 81,
+      "sourceFiles": 2,
+      "languages": {
+        "JavaScript": 81
+      },
+      "commits": 1,
+      "contributors": 1,
+      "manifest": {
+        "path": "package.json",
+        "name": "react-scrollmonitor",
+        "version": "1.0.0",
+        "description": "React HOC for the scrollMonitor",
+        "dependencies": 3
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "ef172d466ef9749ffb54b34bc18fa2ae013820b8",
+        "bytes": 1210
+      },
+      "code": {
+        "path": "index.js",
+        "blob": "acd146db4e09b25832dc2aaf79ba21e4fba02854",
+        "bytes": 1652
+      }
+    },
+    {
+      "id": "early",
+      "sha": "5e4f51de84ce7338503757c97d3dd590557b3747",
+      "committedAt": "2016-12-21T15:52:16.000Z",
+      "subject": "Update README.md",
+      "files": 12,
+      "tree": [
+        ".eslintrc.json",
+        ".gitignore",
+        "README.md",
+        "dist/index.js",
+        "dist/index.js.map",
+        "index.js",
+        "package.json",
+        "test/README.md",
+        "test/index.html",
+        "test/index.js",
+        "test/package.json",
+        "test/webpack.config.js"
+      ],
+      "lines": 98,
+      "sourceFiles": 1,
+      "languages": {
+        "JavaScript": 98
+      },
+      "commits": 18,
+      "contributors": 3,
+      "manifest": {
+        "path": "package.json",
+        "name": "scrollmonitor-react",
+        "version": "2.0.2",
+        "description": "React HOC for the scrollMonitor",
+        "dependencies": 3
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "104d3c1d9adeb2d18d877322e1aa8f3918b86408",
+        "bytes": 3861
+      },
+      "code": {
+        "path": "index.js",
+        "blob": "0a510a362d830c092938851cb08bc28f868d9d3a",
+        "bytes": 2644
+      }
+    },
+    {
+      "id": "release",
+      "tag": "v2.1.0",
+      "sha": "1829419ac79053aa7cdfe166e963640c5f4ce4d6",
+      "committedAt": "2017-01-19T15:43:36.000Z",
+      "subject": "2.1.0",
+      "files": 13,
+      "tree": [
+        ".eslintrc.json",
+        ".gitignore",
+        "README.md",
+        "dist/index.js",
+        "dist/index.js.map",
+        "index.js",
+        "package.json",
+        "test/README.md",
+        "test/index.html",
+        "test/index.js",
+        "test/package.json",
+        "test/webpack.config.js",
+        "yarn.lock"
+      ],
+      "lines": 118,
+      "sourceFiles": 1,
+      "languages": {
+        "JavaScript": 118
+      },
+      "commits": 40,
+      "contributors": 5,
+      "manifest": {
+        "path": "package.json",
+        "name": "scrollmonitor-react",
+        "version": "2.1.0",
+        "description": "React HOC for the scrollMonitor",
+        "dependencies": 1
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "137cf242d65175520b1058d8abcc98bb14b37668",
+        "bytes": 4365
+      },
+      "code": {
+        "path": "index.js",
+        "blob": "3ddefee7a6e976998a5ee32c32a7629f00e5bc94",
+        "bytes": 3066
+      }
+    },
+    {
+      "id": "now",
+      "sha": "0c62668b2c301669e9576025918b9d1df34d71ac",
+      "committedAt": "2019-02-17T18:54:10.000Z",
+      "subject": "add hooks link to readme",
+      "files": 13,
+      "tree": [
+        ".eslintrc.json",
+        ".gitignore",
+        "README.md",
+        "dist/index.js",
+        "dist/index.js.map",
+        "index.js",
+        "package.json",
+        "test/README.md",
+        "test/index.html",
+        "test/index.js",
+        "test/package.json",
+        "test/webpack.config.js",
+        "yarn.lock"
+      ],
+      "lines": 150,
+      "sourceFiles": 1,
+      "languages": {
+        "JavaScript": 150
+      },
+      "commits": 77,
+      "contributors": 10,
+      "manifest": {
+        "path": "package.json",
+        "name": "scrollmonitor-react",
+        "version": "2.4.1",
+        "description": "React HOC for the scrollMonitor",
+        "dependencies": 3
+      },
+      "readme": {
+        "path": "README.md",
+        "blob": "1ea1fbbf2f6594cf163e7ce3299b530d54b23421",
+        "bytes": 4778
+      },
+      "code": {
+        "path": "index.js",
+        "blob": "85e9187ccc4caa1a1aec84d5e1fac4b5862d90f2",
+        "bytes": 4223
+      }
+    }
+  ],
+  "notices": {}
+}

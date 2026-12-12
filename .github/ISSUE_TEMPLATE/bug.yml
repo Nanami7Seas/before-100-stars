@@ -1,0 +1,23 @@
+name: Report a product bug
+description: Something broke while searching, comparing, sharing or collecting.
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, locale or collector version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include a public URL or command and the exact error. For a public repo lookup, mention whether it was a fresh request or a saved result. Remove private repository names, tokens, browser history and account information.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true

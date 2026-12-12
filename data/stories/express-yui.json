@@ -1,0 +1,132 @@
+{
+  "slug": "express-yui",
+  "hook": {
+    "en": "React and Express YUI each had one star. The two readings were 225 seconds apart.",
+    "zh": "React 和 Express YUI 各有一颗星。两条观测记录只相隔 225 秒。"
+  },
+  "headline": {
+    "en": "Two one-star projects, 225 seconds apart",
+    "zh": "相隔 225 秒的两颗星"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "On 29 May 2013, a pull request arrived at React. Three minutes and 45 seconds later another arrived at Yahoo’s Express YUI. Lines 893 and 1634 of the same archive file record one star apiece. Neither line tells us when the star was given.",
+        "zh": "2013 年 5 月 29 日，React 收到一个拉取请求。3 分 45 秒后，雅虎的 Express YUI 也收到一个。同一份档案的第 893 行和第 1634 行各记下一颗星。至于这两颗星分别是什么时候点亮的，两条记录都没有说。"
+      },
+      "source": "hour"
+    },
+    {
+      "text": {
+        "en": "Sending a web page to the browser left a question for the server. Which scripts should it load, and from where? Express YUI let the server choose settings for each request and pass them to a page template. A developer could switch on debugging or point the page at a CDN.",
+        "zh": "服务器每次把网页交给浏览器，都会碰到一个问题。页面该加载哪些脚本，又该从哪里加载？Express YUI 让服务器按请求选择配置，再交给页面模板。开发者可以打开调试选项，也可以让页面从 CDN 加载资源。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Jump to February 2015. A small edit put a deprecation notice above the title of the README. The guide to serving those scripts is still there, underneath the warning.",
+        "zh": "把时间拨到 2015 年 2 月。一次小改动在 README 的标题上方加了弃用提示。再往下翻，当年那份讲解如何分发脚本的指南依然在。"
+      },
+      "source": "retired"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-02-07",
+      "source": "package",
+      "text": {
+        "en": "A separate line of work begins with a YUI package extracted from Mojito.",
+        "zh": "另一条开发分支始于从 Mojito 拆出的 YUI 包。"
+      }
+    },
+    {
+      "date": "2013-02-22",
+      "source": "join",
+      "text": {
+        "en": "Two lines of history meet in a merge.",
+        "zh": "两条开发历史在一次合并中相遇。"
+      }
+    },
+    {
+      "date": "2013-05-29",
+      "text": {
+        "en": "Pull request #3 records one star on Yahoo’s repository.",
+        "zh": "雅虎仓库的第 3 号拉取请求事件记录了一颗星。"
+      },
+      "source": "hour"
+    },
+    {
+      "date": "2013-10-26",
+      "source": "one",
+      "text": {
+        "en": "A version bump marks 1.0.0.",
+        "zh": "项目版本更新到 1.0.0。"
+      }
+    },
+    {
+      "date": "2015-02-04",
+      "text": {
+        "en": "The README gains a deprecation notice.",
+        "zh": "README 加入弃用提示。"
+      },
+      "source": "retired"
+    }
+  ],
+  "then": [
+    {
+      "en": "Per-request script configuration",
+      "zh": "按请求配置脚本"
+    },
+    {
+      "en": "Debug and CDN settings",
+      "zh": "调试和 CDN 设置"
+    },
+    {
+      "en": "Serve static files from the app",
+      "zh": "从应用自身提供静态文件"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Deprecated by the maintainers",
+      "zh": "维护者已标为弃用"
+    },
+    {
+      "en": "Cache configuration after the first request",
+      "zh": "首次请求后缓存配置"
+    },
+    {
+      "en": "Expose app state to the browser",
+      "zh": "将应用状态传给浏览器"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Git can give one project two beginnings. Following first parents leads to an empty README dated February 22. A merged branch reaches back to February 7, with a JavaScript file already in place.",
+    "zh": "Git 里，一个项目可能有两个起点。沿着第一父提交回溯，会来到 2 月 22 日的空 README。换到合并进来的另一支，2 月 7 日就已有一个 JavaScript 文件。"
+  },
+  "sources": {
+    "hour": {
+      "title": "GH Archive · 29 May 2013 · lines 893 and 1634 (gzip, 3.7 MiB)",
+      "url": "https://data.gharchive.org/2013-05-29-14.json.gz"
+    },
+    "retired": {
+      "title": "Express YUI · Deprecation notice",
+      "url": "https://github.com/YahooArchive/express-yui/commit/6258b30322d4c3c263770dc485589828b08dbf61"
+    },
+    "package": {
+      "title": "Express YUI · Extracted Mojito package",
+      "url": "https://github.com/YahooArchive/express-yui/commit/d417a9ed3b6f6c2676585a3b7b75b3b2f42ce91d"
+    },
+    "join": {
+      "title": "Express YUI · February merge",
+      "url": "https://github.com/YahooArchive/express-yui/commit/c8ee7d7932f8b4a5bf24877588d2c8903d91127d"
+    },
+    "one": {
+      "title": "Express YUI · Version 1.0.0",
+      "url": "https://github.com/YahooArchive/express-yui/commit/0807c1fae37f04c2997c67f037d01653006dff66"
+    }
+  }
+}

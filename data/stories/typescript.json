@@ -1,0 +1,124 @@
+{
+  "slug": "typescript",
+  "hook": {
+    "en": "At 45 GitHub stars, TypeScript had already shipped version 1.0.",
+    "zh": "GitHub 上才 45 颗星，TypeScript 早已发过 1.0 版。"
+  },
+  "headline": {
+    "en": "Version 1.0 came first",
+    "zh": "先有 1.0，后有这个仓库"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Start the clock at the first GitHub star and you miss almost two years. TypeScript debuted on CodePlex in October 2012. By April 2014, developers could already install version 1.0 to add type checking to JavaScript projects.",
+        "zh": "从 GitHub 上的第一颗星开始算，会漏掉将近两年。TypeScript 在 2012 年 10 月就已亮相 CodePlex。到 2014 年 4 月，开发者已经可以安装 1.0，为 JavaScript 项目加入类型检查。"
+      },
+      "source": "origin"
+    },
+    {
+      "text": {
+        "en": "The move to GitHub coincided with a second compiler. Microsoft wanted to speed up compilation while keeping the old flags and producing almost identical output. The team asked people to try old bugs against the new code and refile any that survived.",
+        "zh": "迁往 GitHub 时，微软还公布了新编译器。目标是提高编译速度，同时保留旧选项，生成几乎一样的代码。团队请大家用新版再试一遍过去的缺陷，能复现的再提交到新的问题跟踪器。"
+      },
+      "source": "move"
+    },
+    {
+      "text": {
+        "en": "The build guide at 45 stars gives the compiler two jobs. You can build a fresh copy and run tests with it. If you trust the result, a command called jake LKG makes that copy the new “last known good” compiler.",
+        "zh": "45 颗星时，构建指南里有个有趣的细节。你可以构建一份新的编译器，用它跑测试。要是对结果有信心，运行 jake LKG，就能把它设成新的「最近一次确认可用」版本。"
+      },
+      "source": "early"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-04-02",
+      "text": {
+        "en": "Microsoft releases TypeScript 1.0 for Visual Studio and npm.",
+        "zh": "微软在 Visual Studio 和 npm 上发布 TypeScript 1.0。"
+      },
+      "source": "one"
+    },
+    {
+      "date": "2014-07-21",
+      "text": {
+        "en": "Microsoft announces the move to GitHub and a new compiler core.",
+        "zh": "微软宣布迁往 GitHub，同时公布新编译器内核。"
+      },
+      "source": "move"
+    },
+    {
+      "date": "2016-09-22",
+      "text": {
+        "en": "Version 2.0 adds strict null checks as an opt-in mode.",
+        "zh": "2.0 版加入可选的严格空值检查。"
+      },
+      "source": "two"
+    },
+    {
+      "date": "2026-07-08",
+      "text": {
+        "en": "TypeScript 7 ships a native compiler ported to Go.",
+        "zh": "TypeScript 7 发布用 Go 移植的原生编译器。"
+      },
+      "source": "native"
+    }
+  ],
+  "then": [
+    {
+      "en": "Optional types for JavaScript",
+      "zh": "JavaScript 可选类型"
+    },
+    {
+      "en": "Classes and modules",
+      "zh": "类与模块"
+    },
+    {
+      "en": "Build with Jake",
+      "zh": "用 Jake 构建"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Native compiler written in Go",
+      "zh": "用 Go 编写的原生编译器"
+    },
+    {
+      "en": "Shared-memory multithreading",
+      "zh": "共享内存多线程"
+    },
+    {
+      "en": "Distribution through npm",
+      "zh": "通过 npm 分发"
+    }
+  ],
+  "nowSource": "native",
+  "note": {
+    "en": "Before comparing two projects by their first month on GitHub, check where the work lived before that month began.",
+    "zh": "比较两个项目登陆 GitHub 的首月表现前，先查查它们在此之前在哪里开发。"
+  },
+  "sources": {
+    "origin": {
+      "title": "TypeScript 1.0 Released and Open for Contributions",
+      "url": "https://devblogs.microsoft.com/visualstudio/typescript-1-0-released-and-open-for-contributions/"
+    },
+    "one": {
+      "title": "Announcing TypeScript 1.0",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-1-0/"
+    },
+    "move": {
+      "title": "New Compiler and Moving to GitHub",
+      "url": "https://devblogs.microsoft.com/typescript/new-compiler-and-moving-to-github/"
+    },
+    "two": {
+      "title": "TypeScript 2.0 is now available!",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-2-0/"
+    },
+    "native": {
+      "title": "Announcing TypeScript 7.0",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+    }
+  }
+}

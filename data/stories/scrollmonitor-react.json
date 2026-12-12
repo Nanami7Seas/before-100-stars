@@ -1,0 +1,132 @@
+{
+  "slug": "scrollmonitor-react",
+  "hook": {
+    "en": "At 37 stars, the README showed a message designed to vanish before you could see it.",
+    "zh": "37 颗星时，README 里的示例藏了一句话。你刚要看到，它就会消失。"
+  },
+  "headline": {
+    "en": "The message nobody should see",
+    "zh": "一句本该没人看见的话"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Scroll down a page and a component enters view. The moment you could read it, its text changes. In the first example in this README, the text that disappears explains why you’ll never get to see it. Reading the source is part of the joke.",
+        "zh": "往下滚动页面，一个组件即将出现。就在你能读到它时，里面的文字换了。README 的第一个示例里，消失的那句话恰好在解释你为什么看不到它。得读源码，才能看懂这个笑话。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The wrapper gave a React component a few facts about its position. Was even a sliver of it visible? Was the whole thing on screen? Its parent could also ask to hear when a child entered or left the visible area.",
+        "zh": "给 React 组件套上一层包装，就能知道它的位置。有没有哪怕一小条露在屏幕里？是不是已经全部出现？父组件也能在子组件进入或离开可见区域时收到通知。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The later guide lets you delay tracking and decide when to start or stop it. A note above the example points to a separate implementation using React Hooks. The disappearing sentence is still there.",
+        "zh": "后来的指南允许你推迟追踪，自行决定何时开始和停止。示例上方多了一句话，指向另一个使用 React Hooks 的实现。当初那句会消失的话还在。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-11-01",
+      "text": {
+        "en": "Two pushes 89 seconds apart identify the same repository as react-scrollmonitor, then scrollmonitor-react.",
+        "zh": "相隔 89 秒的两条推送记录里，同一个仓库先叫 react-scrollmonitor，随后叫 scrollmonitor-react。"
+      },
+      "source": "hour"
+    },
+    {
+      "date": "2016-12-13",
+      "text": {
+        "en": "A change adds a scroll container component and a way to lock a watched position.",
+        "zh": "一次改动加入了滚动容器组件，并允许锁定被观察的位置。"
+      },
+      "source": "container"
+    },
+    {
+      "date": "2017-01-18",
+      "text": {
+        "en": "An autoStart property controls when a component starts watching.",
+        "zh": "新增 autoStart 属性，控制组件是否自动开始观察。"
+      },
+      "source": "start"
+    },
+    {
+      "date": "2018-03-26",
+      "text": {
+        "en": "A contribution adds support for changing offsets while the component runs.",
+        "zh": "一项贡献让组件在运行中也能改变偏移量。"
+      },
+      "source": "offset"
+    },
+    {
+      "date": "2019-02-17",
+      "text": {
+        "en": "The README links to a separate Hooks version.",
+        "zh": "README 新增链接，指向独立的 Hooks 版本。"
+      },
+      "source": "hooks"
+    }
+  ],
+  "then": [
+    {
+      "en": "Detect partial and full visibility",
+      "zh": "区分部分与完全可见"
+    },
+    {
+      "en": "Entry and exit callbacks",
+      "zh": "进入和离开时触发回调"
+    },
+    {
+      "en": "Track a fixed position",
+      "zh": "跟踪固定位置"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Defer tracking until needed",
+      "zh": "按需推迟追踪"
+    },
+    {
+      "en": "Start and stop watchers",
+      "zh": "启动和停止观察器"
+    },
+    {
+      "en": "Access the element and watcher through innerRef",
+      "zh": "通过 innerRef 访问元素和观察器"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A demo can test the very claim it makes. This one asks you to catch the sentence before it disappears.",
+    "zh": "一个示例可以顺手验证它自己的承诺。这个示例让人忍不住想，在那句话消失之前能不能抓住它？"
+  },
+  "sources": {
+    "container": {
+      "title": "ScrollMonitor-React · Container support and locking",
+      "url": "https://github.com/stutrek/scrollmonitor-react/commit/69f79ea551a1ef09e2eaf3d99439dd4fa7456024"
+    },
+    "start": {
+      "title": "ScrollMonitor-React · autoStart property",
+      "url": "https://github.com/stutrek/scrollmonitor-react/commit/00d5cf40ed47e8568c1ed34f119783f6b9bdd169"
+    },
+    "offset": {
+      "title": "ScrollMonitor-React · Dynamic offsets",
+      "url": "https://github.com/stutrek/scrollmonitor-react/commit/5d89ad8ad1030ce9152e69188887c7d072719b20"
+    },
+    "hooks": {
+      "title": "ScrollMonitor-React · Link to Hooks version",
+      "url": "https://github.com/stutrek/scrollmonitor-react/commit/0c62668b2c301669e9576025918b9d1df34d71ac"
+    },
+    "hour": {
+      "title": "GH Archive · 1 November 2016 · lines 47079 and 48390 (gzip, 19.5 MiB)",
+      "url": "https://data.gharchive.org/2016-11-01-19.json.gz"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "babel",
+  "hook": {
+    "en": "Babel started out as 6to5. In 2026, it dropped ES5 as the default target.",
+    "zh": "Babel 起初叫 6to5。到了 2026 年，它取消了 ES5 这个默认编译目标。"
+  },
+  "headline": {
+    "en": "When a name has an expiry date",
+    "zh": "一个会过期的名字"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "At 90 stars, the name was practically a manual. Feed 6to5 some ES6 JavaScript and it produced ES5 for older environments. Arrow functions, classes and template literals were on the menu. The README still listed generators under “To be implemented”.",
+        "zh": "90 颗星时，项目名几乎就是说明书。把 ES6 代码交给 6to5，它就能生成适用于旧环境的 ES5。箭头函数、类和模板字符串都在支持列表上，README 却把生成器列在了「待实现」一栏。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "What would happen when browsers caught up? In February 2015, James Kyle described a wider problem. Every tool from a linter to a code coverage reporter needed to understand new syntax. The team wanted to share the machinery and gave it a name that could outlast a pair of numbers.",
+        "zh": "等浏览器都跟上了怎么办？2015 年 2 月，James Kyle 提到一个更大的问题。从代码检查器到覆盖率工具，每一个都得看懂新语法。团队想把这套能力共享出来，于是给项目换了个不用跟着版本号走的名字。"
+      },
+      "source": "name"
+    },
+    {
+      "text": {
+        "en": "In 2026 the “5” finally lost its place as the default. Babel 8’s environment preset takes its cue from Browserslist, whose idea of a typical browser changes over time.",
+        "zh": "到了 2026 年，那个「5」终于从默认目标中退场。Babel 8 的环境预设开始采用 Browserslist 的默认查询，目标浏览器会随时间变化。"
+      },
+      "source": "eight"
+    }
+  ],
+  "events": [
+    {
+      "date": "2015-02-15",
+      "text": {
+        "en": "The team announces the move from 6to5 to Babel.",
+        "zh": "团队宣布 6to5 更名为 Babel。"
+      },
+      "source": "name"
+    },
+    {
+      "date": "2015-10-29",
+      "text": {
+        "en": "Babel 6 makes transformations opt-in through plugins.",
+        "zh": "Babel 6 将代码转换改为通过插件按需启用。"
+      },
+      "source": "six"
+    },
+    {
+      "date": "2026-06-16",
+      "text": {
+        "en": "Babel 8 changes the default target of preset-env and moves to ESM.",
+        "zh": "Babel 8 调整 preset-env 默认目标，并转向 ESM。"
+      },
+      "source": "eight"
+    }
+  ],
+  "then": [
+    {
+      "en": "Compile ES6 to ES5",
+      "zh": "将 ES6 编译为 ES5"
+    },
+    {
+      "en": "Source maps for debugging",
+      "zh": "提供调试用的源码映射"
+    },
+    {
+      "en": "Browserify integration",
+      "zh": "集成 Browserify"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Reusable plugin presets",
+      "zh": "可复用的插件预设"
+    },
+    {
+      "en": "TypeScript syntax support",
+      "zh": "支持 TypeScript 语法"
+    },
+    {
+      "en": "React JSX transforms",
+      "zh": "转换 React JSX"
+    }
+  ],
+  "nowSource": "presets",
+  "note": {
+    "en": "An extremely literal name helps someone find your first release. It can also tell you when the scope of your project has changed.",
+    "zh": "一个足够直白的名字能让人找到你的第一版。等这个名字不再贴切，也许正说明项目的边界已经变了。"
+  },
+  "sources": {
+    "name": {
+      "title": "Not Born to Die",
+      "url": "https://babeljs.io/blog/2015/02/15/not-born-to-die"
+    },
+    "six": {
+      "title": "6.0.0 Released",
+      "url": "https://babeljs.io/blog/2015/10/29/6.0.0/"
+    },
+    "eight": {
+      "title": "Releasing Babel 8 today",
+      "url": "https://babeljs.io/blog/2026/06/16/8.0.0"
+    },
+    "presets": {
+      "title": "Official Babel presets",
+      "url": "https://babeljs.io/docs/presets"
+    }
+  }
+}

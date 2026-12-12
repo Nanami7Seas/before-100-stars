@@ -1,0 +1,166 @@
+{
+  "repoId": 658928958,
+  "repo": "jmorganca/ollama",
+  "at": "2023-07-18T00:35:40.000Z",
+  "sha": "1f45f7bb524d098c5636d410ae42e938863c99f8",
+  "stars": 12,
+  "description": "A tool for running large language models",
+  "branch": "main",
+  "event": "PullRequestEvent",
+  "eventId": "30484818110",
+  "pr": 96,
+  "archive": "https://data.gharchive.org/2023-07-18-0.json.gz",
+  "line": 73508,
+  "sha256": "a9af31e82c37cc9f8500efa90b37add3912453af0428170cb2a8c5c47c7e0b23",
+  "field": "payload.pull_request.base.repo.stargazers_count",
+  "growth": {
+    "aliases": [
+      "jmorganca/ollama",
+      "ollama/ollama"
+    ],
+    "through": "2025-05-01T00:00:00.000Z",
+    "first": "2023-07-03T18:56:43.000Z",
+    "next30": [
+      69,
+      148,
+      294,
+      723,
+      697,
+      544,
+      435,
+      168,
+      126,
+      84,
+      80,
+      53,
+      54,
+      71,
+      67,
+      299,
+      246,
+      254,
+      127,
+      77,
+      93,
+      62,
+      87,
+      65,
+      56,
+      58,
+      43,
+      118,
+      57,
+      110
+    ],
+    "eligible": false,
+    "monthly": [
+      [
+        "2023-07",
+        3552
+      ],
+      [
+        "2023-08",
+        2990
+      ],
+      [
+        "2023-09",
+        1106
+      ],
+      [
+        "2023-10",
+        2872
+      ],
+      [
+        "2023-11",
+        8574
+      ],
+      [
+        "2023-12",
+        8823
+      ],
+      [
+        "2024-01",
+        5322
+      ],
+      [
+        "2024-02",
+        7970
+      ],
+      [
+        "2024-03",
+        8577
+      ],
+      [
+        "2024-04",
+        10258
+      ],
+      [
+        "2024-05",
+        7688
+      ],
+      [
+        "2024-06",
+        5642
+      ],
+      [
+        "2024-07",
+        6411
+      ],
+      [
+        "2024-08",
+        4694
+      ],
+      [
+        "2024-09",
+        4227
+      ],
+      [
+        "2024-10",
+        4132
+      ],
+      [
+        "2024-11",
+        4289
+      ],
+      [
+        "2024-12",
+        4865
+      ],
+      [
+        "2025-01",
+        10704
+      ],
+      [
+        "2025-02",
+        13226
+      ],
+      [
+        "2025-03",
+        5226
+      ],
+      [
+        "2025-04",
+        3571
+      ]
+    ],
+    "milestones": [
+      [
+        100,
+        "2023-07-19T02:23:01.000Z"
+      ],
+      [
+        1000,
+        "2023-07-21T14:02:19.000Z"
+      ],
+      [
+        10000,
+        "2023-10-24T03:33:09.000Z"
+      ],
+      [
+        100000,
+        "2024-12-17T16:33:21.000Z"
+      ]
+    ],
+    "query": "https://play.clickhouse.com/?user=play&query=SELECT+arraySort%28groupArray%28toUInt32%28created_at%29%29%29+AS+events+FROM+%28SELECT+DISTINCT+actor_login%2Ccreated_at+FROM+github_events+WHERE+event_type%3D%27WatchEvent%27+AND+action%3D%27started%27+AND+repo_name+IN+%28%27jmorganca%2Follama%27%2C%27ollama%2Follama%27%29+AND+created_at%3E%3D1687808372+AND+created_at%3C1746057600%29+FORMAT+JSONEachRow"
+  }
+}

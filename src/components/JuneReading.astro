@@ -1,0 +1,281 @@
+---
+import { ArrowUpRight, CalendarDays } from 'lucide-preact'
+import type { Lang } from '../lib/schema'
+import { exhibit, entries } from '../lib/collection'
+import { findSnapshot } from '../lib/museum'
+import { projectPath } from '../lib/paths'
+import type { Poster } from '../lib/poster'
+import { date, local, number } from '../lib/words'
+import { Disk } from './Art'
+import { Share } from './Share'
+
+interface Props {
+  lang: Lang
+  slug: string
+}
+const { lang, slug } = Astro.props
+const t = local(lang)
+
+function readings(slug: string, pulls: number[]) {
+  const project = exhibit(entries.find((e) => e.slug === slug)!)
+  const cells = pulls.map((pr) => {
+    const observations = project.stars.later ?? []
+    const i = observations.findIndex((row) => row.pr === pr)
+    if (i < 0) throw new Error('Missing June 2018 source for ' + slug + ' PR ' + pr)
+    const id = 'later' + (i + 1)
+    const commit = findSnapshot(project.git, id)
+    return {
+      ...observations[i],
+      id,
+      commit,
+      href: projectPath(lang, slug) + '?stage=' + id + '#machine',
+    }
+  })
+  return { slug, name: project.name, cells }
+}
+const react = readings('react', [13033, 13090])
+const vue = readings('vue', [8345, 8395])
+const [a, b] = vue.cells
+const [first, last] = react.cells
+if (
+  a.sha !== b.sha ||
+  a.archive !== first.archive ||
+  b.archive !== last.archive ||
+  first.sha === last.sha ||
+  !first.commit.readme?.blob ||
+  first.commit.readme.blob !== last.commit.readme?.blob
+)
+  throw new Error('Recheck the June 2018 comparison against these revisions.')
+const delta = number(b.stars - a.stars)
+const intro = t(
+  `Two pull requests to Vue cited the same base commit. Their star counts were ${delta} apart. React’s two commits differed, yet their READMEs were identical. Five years after the one-star example, both still greeted John.`,
+  `Vue 的两条拉取请求指向同一个基准提交，记录的星数却相差 ${delta} 颗。再看同一时期的 React，提交号不同，README 却一字不差。距离那条一星记录已有五年，示例问候的依然是 John。`,
+)
+const poster: Poster = {
+  title: t('One Vue commit', '同一个 Vue 提交'),
+  label: t('Two readings in June 2018', '2018 年 6 月的两次读数'),
+  feature: number(a.stars) + ' → ' + number(b.stars),
+  stars: true,
+  body: t(
+    `Two pull requests, one base commit. The star counts in their archived records were ${delta} apart.`,
+    `两条拉取请求，基准提交完全相同，归档的星数读数却相差 ${delta}。`,
+  ),
+  foot: a.at.slice(0, 10) + ' / ' + b.at.slice(0, 10),
+  screen: [a.sha.slice(0, 7), 'SAME SHA', 'GH ARCHIVE'],
+}
+const compare =
+  projectPath(lang, 'vue') + '?view=compare&left=' + a.id + '&right=' + b.id + '&tab=readme#machine'
+---
+
+<section class="paired-reading" id="june-2018">
+  <div class="paired-intro">
+    <div class="eyebrow">
+      <CalendarDays size={16} />
+      {t('Field notes · June 2018', '档案手记 · 2018 年 6 月')}
+    </div>
+    <h2>
+      {lang === 'zh' ? (
+        <>
+          <span>同一次提交，</span>
+          <span>两种星数</span>
+        </>
+      ) : (
+        'One Vue commit, two star counts'
+      )}
+    </h2>
+    <p>{intro}</p>
+    <div class="row">
+      <Share
+        lang={lang}
+        main={poster}
+        filename="vue-june-2018"
+        label={t('Share finding', '分享发现')}
+        permalink={projectPath(lang, slug) + '#june-2018'}
+        client:visible
+      />
+      <a class="inline" href={compare}>
+        {t('Compare Vue', '对比两次 Vue 记录')} <ArrowUpRight size={15} />
+      </a>
+    </div>
+  </div>
+  <div>
+    <table>
+      <caption class="sr-only">
+        {t(
+          'Four GitHub counter readings in June 2018. Choose a reading to open its snapshot.',
+          '2018 年 6 月的四条 GitHub 星数记录，点击读数查看快照。',
+        )}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">UTC</th>
+          {vue.cells.map((c) => (
+            <th scope="col">{date(lang, c.at)}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {[react, vue].map((item) => (
+          <tr>
+            <th scope="row">
+              <Disk slug={item.slug} />
+              {item.name}
+            </th>
+            {item.cells.map((c) => (
+              <td>
+                <a href={c.href}>
+                  <strong>
+                    {number(c.stars)} <ArrowUpRight size={15} aria-hidden="true" />
+                  </strong>
+                  <time datetime={c.at}>{c.at.slice(11, 19)}</time>
+                  <code>{c.sha.slice(0, 7)}</code>
+                </a>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="fine-print">
+      {t(
+        'Open a reading to see the snapshot. Event times differ. The records cannot tell us where a branch pointed between observations.',
+        '点击读数回看快照。每条事件的时间不同，两次观测之间的分支状态无法由此确定。',
+      )}
+    </p>
+  </div>
+</section>
+
+<style>
+  .paired-intro h2 span {
+    display: inline-block;
+  }
+  .paired-reading {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 92px);
+    margin-top: var(--reading-space);
+    padding: clamp(24px, 3.3vw, 52px);
+    background: var(--hero);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    align-items: center;
+  }
+  .paired-intro h2 {
+    font-size: clamp(36px, 3.6vw, 55px);
+    margin: 18px 0 14px;
+  }
+  .paired-intro p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--body);
+  }
+  .row {
+    margin-top: 22px;
+    gap: 18px;
+    font-size: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead th {
+    padding: 0 4px 13px;
+    font: 13px var(--code);
+    color: var(--muted);
+  }
+  th,
+  td {
+    text-align: center;
+  }
+  th:first-child {
+    width: 22%;
+  }
+  tbody tr {
+    border-block: 1px solid var(--rule);
+  }
+  tbody th {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  tbody :global(.disk) {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 4px;
+  }
+  td {
+    padding: 0;
+  }
+  td a {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 15px 2px;
+    border-left: 1px solid var(--rule);
+  }
+  td a:hover {
+    background: var(--soft);
+  }
+  strong {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    font-size: 23px;
+    letter-spacing: -0.04em;
+  }
+  time,
+  code {
+    font: 12px var(--code);
+    color: var(--muted);
+  }
+  tbody tr:last-child code {
+    color: var(--cool);
+    box-shadow: 0 1px currentColor;
+  }
+  .fine-print {
+    margin-top: 13px;
+    line-height: 1.5;
+  }
+  @media (max-width: 960px) {
+    .paired-reading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 30px;
+    }
+  }
+  @media (max-width: 545px) {
+    .paired-reading {
+      padding: 21px 14px;
+    }
+    .paired-intro h2 {
+      font-size: 33px;
+    }
+    .paired-intro p {
+      font-size: 15px;
+    }
+    thead th {
+      font-size: 11px;
+    }
+    tbody th {
+      font-size: 13px;
+    }
+    tbody :global(.disk) {
+      width: 27px;
+      height: 27px;
+    }
+    td a {
+      padding-block: 11px;
+    }
+    strong {
+      font-size: 17px;
+      gap: 1px;
+    }
+    strong :global(svg) {
+      width: 12px;
+    }
+    time,
+    code {
+      font-size: 11px;
+    }
+  }
+</style>

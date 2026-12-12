@@ -1,0 +1,99 @@
+.share-sheet {
+  width: min(580px, 94vw);
+  padding: 23px;
+  max-height: 92dvh;
+}
+.share-head,
+.share-tabs,
+.copy-group,
+.badge-example {
+  display: flex;
+  align-items: center;
+}
+.share-head {
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+.share-head h2 {
+  font-size: 29px;
+}
+.share-tabs {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.share-tabs button {
+  font-size: 13px;
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  font-weight: 580;
+  border-radius: 5px;
+}
+.share-tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.poster-frame,
+.badge-example {
+  position: relative;
+  margin: 15px 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  border-radius: 5px;
+}
+.poster-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.poster-frame > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  gap: 12px;
+}
+.badge-example {
+  min-height: 124px;
+  justify-content: center;
+  padding: 10px;
+}
+.share-sheet p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.copy-group {
+  gap: 9px;
+  margin-top: 16px;
+}
+.copy-group input {
+  flex: 1;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font: 12px var(--code);
+  border: 1px solid var(--rule);
+  height: 40px;
+  background: var(--paper);
+}
+@media (max-width: 540px) {
+  .share-sheet {
+    padding: 17px;
+  }
+  .share-head h2 {
+    font-size: 24px;
+  }
+  .share-tabs {
+    gap: 5px;
+  }
+  .share-tabs button {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .copy-group .button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "bat",
+  "hook": {
+    "en": "At 81 stars, this cat alternative had syntax colors but no support for stdin.",
+    "zh": "81 颗星时，这个 cat 替代品已经能高亮代码，却还不能读取标准输入。"
+  },
+  "headline": {
+    "en": "The missing half of a pipe",
+    "zh": "管道的另一端"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Open a file in bat 0.2.0 and you could see its syntax in color, with a margin showing changes against the Git index. If the colors weren’t yours, the README even showed how to import a theme from Sublime Text.",
+        "zh": "用 bat 0.2.0 打开文件，能看到彩色语法高亮，页边还标出了相对 Git 暂存区的改动。要是配色不合心意，README 甚至教你如何导入 Sublime Text 的主题。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "But what if the text came straight from another program? The author had opened issue #2 about reading standard input on April 21, nine days before this snapshot. That basic piece of Unix plumbing was still a feature request.",
+        "zh": "可如果文字直接来自另一个程序呢？早在这份快照前九天，作者就在 4 月 21 日开了第 2 号议题，讨论怎样读取标准输入。这个基础的 Unix 功能当时还在愿望清单上。"
+      },
+      "source": "request"
+    },
+    {
+      "text": {
+        "en": "Follow the data in the other direction today. When a human is reading a long file, bat can open a pager. When another program is reading the output, the decoration goes away and plain file contents flow through.",
+        "zh": "今天再顺着数据往另一头看。人读长文件时，bat 可以打开分页器。如果接收输出的是另一个程序，颜色和装饰就会退场，只传递文件内容。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2018-04-21",
+      "text": {
+        "en": "The author opens issue #2 asking for standard input support.",
+        "zh": "作者提交第 2 号议题，提出支持标准输入。"
+      },
+      "source": "request"
+    },
+    {
+      "date": "2018-05-05",
+      "text": {
+        "en": "A commit adds automatic paging through less.",
+        "zh": "一次提交引入了用 less 自动分页的功能。"
+      },
+      "source": "pager"
+    },
+    {
+      "date": "2018-05-07",
+      "text": {
+        "en": "A commit adds support for reading standard input and closes issue #2.",
+        "zh": "读取标准输入的代码提交，第 2 号议题解决。"
+      },
+      "source": "input"
+    },
+    {
+      "date": "2019-02-07",
+      "text": {
+        "en": "Version 0.10.0 adds an option to highlight a specific line.",
+        "zh": "0.10.0 版加入高亮指定行的选项。"
+      },
+      "source": "changes"
+    }
+  ],
+  "then": [
+    {
+      "en": "Colored syntax highlighting",
+      "zh": "彩色语法高亮"
+    },
+    {
+      "en": "Git changes in the margin",
+      "zh": "页边标出 Git 改动"
+    },
+    {
+      "en": "Import Sublime Text themes",
+      "zh": "导入 Sublime Text 主题"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Automatic paging",
+      "zh": "自动分页"
+    },
+    {
+      "en": "Plain output for pipes",
+      "zh": "向管道输出纯文本"
+    },
+    {
+      "en": "File previews inside fzf",
+      "zh": "在 fzf 中预览文件"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "For a command-line tool, another program is a user too. Try your favorite feature with a pipe on either side.",
+    "zh": "对命令行工具而言，其他程序也是用户。试着在最得意的功能前后各接一条管道，看看会发生什么。"
+  },
+  "sources": {
+    "request": {
+      "title": "Add support for reading from stdin?",
+      "url": "https://github.com/sharkdp/bat/issues/2"
+    },
+    "pager": {
+      "title": "Add less pager",
+      "url": "https://github.com/sharkdp/bat/commit/418b3c5ea1b0673d061f29ce268a4ee6c07c5219"
+    },
+    "input": {
+      "title": "Add support for reading from stdin, closes #2",
+      "url": "https://github.com/sharkdp/bat/commit/7e2e0c82ac44583119a5e61cd438b28e9f89d409"
+    },
+    "changes": {
+      "title": "bat v0.10.0 changelog",
+      "url": "https://github.com/sharkdp/bat/blob/51f0085f39eb9898a4ff6b1a1ed05749cff7761f/CHANGELOG.md#L1118-L1122"
+    }
+  }
+}

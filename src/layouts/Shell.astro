@@ -1,0 +1,225 @@
+---
+import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Sun, X, ArrowUp } from 'lucide-preact'
+import type { Lang } from '../lib/schema'
+import { base, pathTo } from '../lib/paths'
+import { common, local } from '../lib/words'
+import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+import serif from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url'
+import italic from '@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2?url'
+import '../styles/base.css'
+interface Props {
+  lang: Lang
+  page: 'museum' | 'methodology' | 'explore' | 'missing'
+  title: string
+  description: string
+  route: string
+  image?: string
+  noindex?: boolean
+}
+const { lang, page, title, description, route, image = 'museum', noindex = false } = Astro.props
+const t = local(lang)
+const menu = ['museum', 'explore', 'methodology'] as const
+const urls = { museum: '', explore: 'explore/', methodology: 'methodology/' }
+const link = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path)
+const url = link(pathTo(lang, route))
+const locale = lang === 'zh' ? 'zh-CN' : 'en'
+const repo = import.meta.env.REPOSITORY_URL
+const socialImage = link(base + 'og/' + lang + '-' + image + '.png')
+const titleFull = title === 'Before 100 Stars' ? title : title + ' · Before 100 Stars'
+const largeHeading = lang === 'en' && ['', 'explore/'].includes(route)
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbf9f2" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{titleFull}</title>
+    {[sans, ...(largeHeading ? [serif, italic] : [])].map((href) => (
+      <link rel="preload" as="font" href={href} type="font/woff2" crossorigin="anonymous" />
+    ))}
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
+    {Astro.site && !noindex && (
+      <>
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang="en" href={link(pathTo('en', route))} />
+        <link rel="alternate" hreflang="zh-Hans" href={link(pathTo('zh', route))} />
+        <link rel="alternate" hreflang="x-default" href={link(pathTo('en', route))} />
+      </>
+    )}
+    <meta property="og:title" content={titleFull} />
+    <meta property="og:type" content={route.startsWith('project/') ? 'article' : 'website'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={titleFull} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Before 100 Stars" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const pref = localStorage.getItem('b100:theme')
+        const dark = pref ? pref === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t('Skip to content', '跳到正文')}
+    </a>
+    <header class="mast" id="top">
+      <div class="wrap mast-inner">
+        <a class="brand" href={pathTo(lang)}>
+          <img src={base + 'mark.svg'} width="45" height="33" alt="" />
+          Before 100 Stars
+        </a>
+        <nav aria-label={t('Main menu', '主导航')} class="nav-links" id="nav">
+          {menu.map((id) => (
+            <a
+              href={pathTo(lang, urls[id])}
+              aria-current={page === id ? (route === urls[id] ? 'page' : 'location') : undefined}
+            >
+              {common[id][lang]}
+            </a>
+          ))}
+        </nav>
+        <div class="mast-tools">
+          <details class="languages">
+            <summary aria-label={t('EN · Change language', '中文 · 切换语言')}>
+              <Globe2 size={17} aria-hidden="true" />
+              {lang === 'en' ? 'EN' : '中文'} <ChevronDown size={14} aria-hidden="true" />
+            </summary>
+            <div class="lang-menu">
+              {(['en', 'zh'] as const).map((code) => (
+                <a
+                  data-language
+                  href={pathTo(code, route)}
+                  lang={code === 'zh' ? 'zh-CN' : 'en'}
+                  aria-current={code === lang ? 'true' : undefined}
+                >
+                  {code === 'zh' ? '简体中文' : 'English'}
+                </a>
+              ))}
+            </div>
+          </details>
+          <span class="separator" aria-hidden="true"></span>
+          <button
+            class="icon-button theme-button"
+            aria-label={t('Dark mode', '深色模式')}
+            aria-pressed="false"
+            title={t('Toggle color theme', '切换色彩模式')}
+          >
+            <Moon size={19} class="moon" aria-hidden="true" />
+            <Sun size={20} class="sun" aria-hidden="true" />
+          </button>
+          {repo && (
+            <a class="repo-link" href={repo} rel="noopener noreferrer" target="_blank">
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          <button
+            class="icon-button menu-button"
+            aria-label={t('Navigation menu', '展开或收起导航')}
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <Menu size={21} class="hamburger" aria-hidden="true" />
+            <X size={21} class="cross" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="end">
+      <div class="wrap">
+        <div class="end-row">
+          <a class="brand" href={pathTo(lang)}>
+            <img src={base + 'mark.svg'} width="36" height="26" alt="" />
+            Before 100 Stars
+          </a>
+          <div class="end-links">
+            <a href={pathTo(lang, 'methodology/')}>{common.methodology[lang]}</a>
+            <a href={pathTo(lang, 'methodology/#contribute')}>{t('Contribute', '参与贡献')}</a>
+            <a href={pathTo(lang, 'methodology/#credits')}>{t('Credits', '鸣谢与授权')}</a>
+            {repo && (
+              <a href={repo} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            )}
+          </div>
+          <a href="#top" class="icon-button" aria-label={t('Back to top', '返回页首')}>
+            <ArrowUp size={18} aria-hidden="true" />
+          </a>
+        </div>
+        <div class="end-row fine">
+          <span>{common.slogan[lang]}</span>
+          <span>
+            {t(
+              'An independent archive. Not affiliated with GitHub.',
+              '独立的开源历史档案，与 GitHub 无隶属关系。',
+            )}
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement
+      const theme = document.querySelector<HTMLButtonElement>('.theme-button')!
+      const renderTheme = () => {
+        const dark = root.dataset.theme === 'dark'
+        theme.setAttribute('aria-pressed', String(dark))
+        document
+          .querySelector('meta[name="theme-color"]')!
+          .setAttribute('content', dark ? '#191b19' : '#fbf9f2')
+      }
+      renderTheme()
+      theme.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        try {
+          localStorage.setItem('b100:theme', root.dataset.theme)
+        } catch {}
+        renderTheme()
+      })
+      const languages = document.querySelector<HTMLDetailsElement>('.languages')!
+      const nav = document.querySelector<HTMLElement>('#nav')!
+      const button = document.querySelector<HTMLButtonElement>('.menu-button')!
+      function setMenu(open: boolean) {
+        button.setAttribute('aria-expanded', String(open))
+        nav.classList.toggle('is-open', open)
+      }
+      button.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')))
+      document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Node)) return
+        if (!languages.contains(event.target)) languages.open = false
+        if (!button.contains(event.target) && !nav.contains(event.target)) setMenu(false)
+      })
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        if (languages.open) {
+          languages.open = false
+          languages.querySelector('summary')?.focus()
+        } else if (nav.classList.contains('is-open')) {
+          setMenu(false)
+          button.focus()
+        }
+      })
+      // Keep a selected time or search across a language switch.
+      languages.addEventListener('toggle', () => {
+        for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-language]')) {
+          a.search = location.search
+          a.hash = location.hash
+        }
+      })
+    </script>
+  </body>
+</html>

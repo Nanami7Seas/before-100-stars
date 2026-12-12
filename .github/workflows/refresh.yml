@@ -1,0 +1,59 @@
+name: Prepare an evidence update
+on:
+  workflow_dispatch:
+    inputs:
+      free_only:
+        description: I checked the owner has no payment method or enforces zero paid storage spend
+        type: boolean
+        default: false
+      git_snapshots:
+        description: Also rebuild latest Git snapshots from public repositories
+        type: boolean
+        default: false
+      replay:
+        description: Recheck archived observations, contemporaries and activity queries
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: evidence-review
+  cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+jobs:
+  refresh:
+    if: github.event.repository.visibility == 'public' && inputs.free_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - run: pnpm data:current
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: inputs.replay
+        run: |
+          pnpm data:stars --all
+          pnpm data:peers --check
+      - if: inputs.git_snapshots
+        run: pnpm data:git --verify-tags
+      - run: pnpm test
+      - run: pnpm data:catalog
+      - run: pnpm build
+      - name: Show the review scope
+        run: |
+          git diff --stat -- data
+          git ls-files --others --exclude-standard -- data
+          pnpm data:prune
+      - name: Save reviewed-format data for manual comparison
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: museum-data-${{ github.run_id }}
+          path: |
+            data/**/*.json
+            docs/collection.md
+          if-no-files-found: error
+          retention-days: 1

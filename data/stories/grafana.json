@@ -1,0 +1,112 @@
+{
+  "slug": "grafana",
+  "hook": {
+    "en": "The first README in Grafana’s Git history calls it “Kibana Dashboard Preview”.",
+    "zh": "翻到 Grafana 的第一份 README，写的竟是「Kibana Dashboard Preview」。"
+  },
+  "headline": {
+    "en": "Two projects in one history",
+    "zh": "一部提交史，两个项目"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The January 2013 root of this Git history belongs to Kibana. Later that year, Torkel Ödegaard was looking for a better interface to Graphite. He liked Kibana’s dashboard enough to fork it and turn it toward time series.",
+        "zh": "这段 Git 历史在 2013 年 1 月留下的第一笔属于 Kibana。同年，Torkel Ödegaard 在为 Graphite 寻找更好用的界面。他喜欢 Kibana 的仪表盘，于是从它分出一支，专门展示时间序列。"
+      },
+      "source": "origin"
+    },
+    {
+      "text": {
+        "en": "At 87 stars, Grafana described itself as a browser app with no backend of its own. You could drag a graph into place and export a dashboard as JSON. One small wish in the README still carried a TODO label. Could the editor show the documentation for a Graphite function?",
+        "zh": "87 颗星时，Grafana 自称是一款没有自带后端的浏览器应用。你可以拖动图表调整位置，把仪表盘导出成 JSON。README 里有一个标着 TODO 的小心愿，能不能在编辑器里直接查看 Graphite 函数的说明？"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Look four years ahead to the release notes for Grafana 5.0. Past the new layout engine, light theme and dashboard folders, there it is. The Graphite query editor can show function documentation.",
+        "zh": "把时间拨到四年后，翻开 Grafana 5.0 的发布说明。越过全新的布局引擎、浅色主题和仪表盘文件夹，就能找到它了。Graphite 查询编辑器终于能直接显示函数说明。"
+      },
+      "source": "five"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-01-26",
+      "text": {
+        "en": "The inherited root commit holds a single README for Kibana.",
+        "zh": "继承来的根提交里只有一份 Kibana 的 README。"
+      },
+      "source": "root"
+    },
+    {
+      "date": "2013-12-05",
+      "text": {
+        "en": "A commit trims Kibana down for a custom dashboard.",
+        "zh": "一次提交开始精简 Kibana，准备做一款定制仪表盘。"
+      },
+      "source": "fork"
+    },
+    {
+      "date": "2018-03-02",
+      "text": {
+        "en": "The Grafana 5.0 announcement includes inline Graphite function docs.",
+        "zh": "Grafana 5.0 的发布公告列出了内嵌的 Graphite 函数文档。"
+      },
+      "source": "five"
+    }
+  ],
+  "then": [
+    {
+      "en": "Graphite expression editor",
+      "zh": "Graphite 表达式编辑器"
+    },
+    {
+      "en": "Drag-and-drop graphs",
+      "zh": "拖放图表"
+    },
+    {
+      "en": "JSON dashboard exports",
+      "zh": "以 JSON 导出仪表盘"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Multiple data sources in one graph",
+      "zh": "在一张图里混用多个数据源"
+    },
+    {
+      "en": "Live log streams",
+      "zh": "实时日志流"
+    },
+    {
+      "en": "Alert rules and notifications",
+      "zh": "告警规则与通知"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Read the oldest commit alongside the first one that changes the project’s purpose. In a fork, they can be months apart.",
+    "zh": "找到最早的提交，再找出第一次改变项目用途的提交。对于分叉项目，两者可能隔着好几个月。"
+  },
+  "sources": {
+    "origin": {
+      "title": "Grafana Labs · How We Got Here and Where We’re Going",
+      "url": "https://grafana.com/blog/grafana-labs-at-5-how-we-got-here-and-where-were-going/"
+    },
+    "root": {
+      "title": "Grafana · Inherited Kibana README",
+      "url": "https://github.com/grafana/grafana/blob/75d03fc49ab4f95ee414f730563f14cbdad9ee64/README.md"
+    },
+    "fork": {
+      "title": "Grafana · Custom dashboard commit",
+      "url": "https://github.com/grafana/grafana/commit/50e42c8bdd2099552dbc3e7a46f429d501f401ae"
+    },
+    "five": {
+      "title": "Grafana Labs · Grafana v5.0 Released",
+      "url": "https://grafana.com/blog/grafana-v5-0-released/"
+    }
+  }
+}

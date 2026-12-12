@@ -1,0 +1,29 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import Museum from '../../components/Museum'
+import { base, languagePages } from '../../lib/paths'
+import { collection } from '../../lib/collection'
+import { card } from '../../lib/museum'
+import type { Lang } from '../../lib/schema'
+import { local } from '../../lib/words'
+export const getStaticPaths = languagePages
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = local(lang)
+const items = collection().map((x, index) => card(lang, x, index))
+---
+
+<Shell
+  lang={lang}
+  route=""
+  page="museum"
+  title="Before 100 Stars"
+  description={t(
+    'What did popular GitHub projects look like before they had 100 stars? Read early commits or explore the origins of any public GitHub repository.',
+    '热门 GitHub 项目在 100 颗星之前长什么样？阅读早期代码，或输入任意公开 GitHub 仓库地址，探索它的起点。',
+  )}
+>
+  <Museum items={items} lang={lang} computer={base + 'art/studio.webp'} client:load />
+</Shell>

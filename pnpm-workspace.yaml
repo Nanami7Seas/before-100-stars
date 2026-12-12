@@ -1,0 +1,11 @@
+allowBuilds:
+  sharp: true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@astrojs/sitemap@3.7.8'
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - astro@7.5.1
+  - lucide-preact@1.90.0
+# Build-time selector parsers. Remove once the upstream ranges include 8.1.
+overrides:
+  'css-what@<8.1.0': 8.1.0

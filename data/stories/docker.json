@@ -1,0 +1,108 @@
+{
+  "slug": "docker",
+  "hook": {
+    "en": "Docker’s entire support list at 97 stars fit on two lines. Both said Ubuntu.",
+    "zh": "97 颗星时，Docker 的官方支持列表只有两行，写的都是 Ubuntu。"
+  },
+  "headline": {
+    "en": "A very useful worker",
+    "zh": "一个「很有用」的后台进程"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The 2013 README walks you through launching what its author calls a very useful process. Its entire job is to print “Hello world” once a second. Pull up its logs, stop it and you’ve taken a tour of a long-running service.",
+        "zh": "2013 年的 README 带你启动一个作者称为「很有用」的进程。它的全部工作就是每秒打印一次「Hello world」。再调出日志，停掉进程，你已经体验了一个常驻服务的日常操作。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The bigger ambition was to run the same mix of programs and libraries on different machines. The support list was admirably specific. Ubuntu 12.04 and 12.10 made the cut. Other distributions with a recent kernel, AUFS and LXC might work, the authors said, but they hadn’t tested them.",
+        "zh": "Docker 希望让同一套程序和依赖在不同机器上都能运行。支持列表却写得十分具体，只有 Ubuntu 12.04 和 12.10。作者说，其他发行版只要内核够新，具备 AUFS 和 LXC，也许能跑，但他们还没测过。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Follow the repository from dotcloud/docker and you end up at moby/moby. Its new audience builds container engines. Docker Engine uses the code here, alongside a broader family of components. The numbers in this exhibit follow that repository throughout its name changes.",
+        "zh": "沿着 dotcloud/docker 的仓库历史走到今天，会来到 moby/moby。它面向构建容器引擎的工程师，Docker Engine 也用这里的代码和一系列组件构建。这一展品的统计始终跟随同一个仓库。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2013-03-15",
+      "text": {
+        "en": "Solomon Hykes gives the first public Docker demo at PyCon.",
+        "zh": "Solomon Hykes 在 PyCon 首次公开演示 Docker。"
+      },
+      "source": "pycon"
+    },
+    {
+      "date": "2014-03-10",
+      "text": {
+        "en": "Docker 0.9 switches the default execution driver to the Go library libcontainer.",
+        "zh": "Docker 0.9 将默认执行驱动切换为用 Go 编写的 libcontainer。"
+      },
+      "source": "drivers"
+    },
+    {
+      "date": "2017-04-18",
+      "text": {
+        "en": "Docker introduces Moby for assembling custom container systems.",
+        "zh": "Docker 发布 Moby，供开发者组装自己的容器系统。"
+      },
+      "source": "moby"
+    }
+  ],
+  "then": [
+    {
+      "en": "Process isolation with LXC",
+      "zh": "借助 LXC 隔离进程"
+    },
+    {
+      "en": "Copy-on-write filesystems",
+      "zh": "写时复制文件系统"
+    },
+    {
+      "en": "Commit changes as a new image",
+      "zh": "将改动保存为新镜像"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Swappable engine components",
+      "zh": "可替换的引擎组件"
+    },
+    {
+      "en": "Dedicated Go client module",
+      "zh": "独立的 Go 客户端模块"
+    },
+    {
+      "en": "Shared API types for client and server",
+      "zh": "客户端和服务端共享 API 类型"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "A one-line loop makes a good teaching tool. You can see exactly when a service starts and stops, without learning the application inside it.",
+    "zh": "一行循环就是个好教具。你能看清服务什么时候启动、什么时候停下，连里面运行的应用都不用先学。"
+  },
+  "sources": {
+    "pycon": {
+      "title": "Docker: Nine Years YOUNG",
+      "url": "https://www.docker.com/blog/docker-nine-years-young/"
+    },
+    "drivers": {
+      "title": "Docker 0.9: Introducing Execution Drivers and libcontainer",
+      "url": "https://www.docker.com/blog/docker-0-9-introducing-execution-drivers-and-libcontainer/"
+    },
+    "moby": {
+      "title": "Introducing Moby Project",
+      "url": "https://www.docker.com/blog/introducing-the-moby-project/"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "custompacket",
+  "hook": {
+    "en": "At four stars, this project warned of bugs in two languages. It even invited grammar fixes.",
+    "zh": "只有 4 颗星时，它已经用两种语言提醒大家有 bug，还欢迎帮忙改语法。"
+  },
+  "headline": {
+    "en": "An invitation in two languages",
+    "zh": "一封双语的贡献邀请"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "The project had a small translation problem. A game client running a JavaScript mod needed to talk to a server running a PHP plugin. The November 2014 tree holds both halves of that exchange, a test script and a server example.",
+        "zh": "这个项目遇到了一个小小的翻译问题。运行 JavaScript 模组的游戏客户端，需要和运行 PHP 插件的服务器交换消息。2014 年 11 月的目录里可以看到对话的两端，还有测试脚本和服务端示例。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "The README did a little translating of its own. It warned readers in English and Korean that the project was buggy and still in development. The English invitation to help included a crossed-out aside welcoming corrections to the grammar.",
+        "zh": "README 本身也做了一点翻译。它用英语和韩语提醒读者，项目还在开发，问题不少。英文版的贡献邀请后面，有一句打了删除线的补充，欢迎大家顺便纠正语法。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "A later snapshot has examples for both the game client and the server plugin. Its shorter README still calls the library experimental, with a warning that it “Could eat your cat.”",
+        "zh": "后来的快照里，游戏客户端和服务器插件都有了示例。缩短后的 README 仍然说这个库处于实验阶段，警告后还多了个笑话，大意是「说不定会吃掉你的猫」。"
+      },
+      "source": "latest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2014-11-23",
+      "text": {
+        "en": "A contribution adds code documentation and closes issue #4.",
+        "zh": "一项贡献补上了代码文档，解决第 4 号议题。"
+      },
+      "source": "docs"
+    },
+    {
+      "date": "2014-12-27",
+      "text": {
+        "en": "A commit marks the Alpha 1.0 snapshot.",
+        "zh": "一次提交标记了 Alpha 1.0。"
+      },
+      "source": "alpha"
+    },
+    {
+      "date": "2015-02-26",
+      "text": {
+        "en": "A client-side example joins the server example.",
+        "zh": "继服务端示例之后，仓库加入客户端示例。"
+      },
+      "source": "client"
+    }
+  ],
+  "then": [
+    {
+      "en": "JavaScript client library",
+      "zh": "JavaScript 客户端库"
+    },
+    {
+      "en": "PHP server plugin",
+      "zh": "PHP 服务端插件"
+    },
+    {
+      "en": "Example server plugin",
+      "zh": "服务端插件示例"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Examples on both sides",
+      "zh": "客户端和服务端均有示例"
+    },
+    {
+      "en": "A plugin configuration file",
+      "zh": "独立的插件配置文件"
+    },
+    {
+      "en": "Still labeled experimental",
+      "zh": "仍标为实验性项目"
+    }
+  ],
+  "nowSource": "latest",
+  "note": {
+    "en": "Sometimes the most approachable contribution is a sentence. Naming a small thing a reader can fix may be enough to get someone started.",
+    "zh": "有时候，最容易参与的贡献就是改一句话。点明一个读者能帮忙的小地方，或许就有人愿意迈出第一步。"
+  },
+  "sources": {
+    "docs": {
+      "title": "CustomPacket · Code documentation",
+      "url": "https://github.com/if-Team/CustomPacket/commit/d343108f023253c943737d52522ebfbe90eb1c7e"
+    },
+    "alpha": {
+      "title": "CustomPacket · Alpha v1.0",
+      "url": "https://github.com/if-Team/CustomPacket/commit/291c3528166091a15f29d8718fd8a736408ec8c7"
+    },
+    "client": {
+      "title": "CustomPacket · Client-side example",
+      "url": "https://github.com/if-Team/CustomPacket/commit/37b32a00a5024976ad6dda893e13a44fb22b541e"
+    }
+  }
+}

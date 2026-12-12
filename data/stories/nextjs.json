@@ -1,0 +1,108 @@
+{
+  "slug": "nextjs",
+  "hook": {
+    "en": "One of the first Next.js demos used a talking cow to explain code splitting.",
+    "zh": "Next.js 最早的示例里，有一头会说话的牛负责讲解代码分割。"
+  },
+  "headline": {
+    "en": "A cow on just one page",
+    "zh": "一头只出现在某一页的牛"
+  },
+  "story": [
+    {
+      "text": {
+        "en": "Make a file in pages/, export a component and you have a URL. In the 2016 FAQ, the team named a surprising source of inspiration for a React framework. They admired how easy it was to put a PHP file on a server and get HTML back.",
+        "zh": "在 pages/ 下新建文件，导出一个组件，就有了一个网址。2016 年的常见问题里，团队提到一个出人意料的灵感来源。他们喜欢 PHP 那种把文件放上服务器就能拿到 HTML 的简单。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "A few paragraphs up, a page imports cowsay-browser to draw a cow saying “hi there!” The joke does real work. Only the page that imports the cow needs to download its code. The reader can imagine adding a second page and leaving the cow behind.",
+        "zh": "往上翻几段，有个页面引入 cowsay-browser，画出一头说着「hi there!」的牛。这个玩笑恰好解释了代码分割。只有引入牛的页面才需要下载画牛的代码，另一个页面就可以轻装上阵。"
+      },
+      "source": "early"
+    },
+    {
+      "text": {
+        "en": "Years later, a second routing system grew around the app/ directory. A folder can now describe a shared layout and several nested screens. The old premise is easy to spot. A glance at the file tree tells you where a reader can go.",
+        "zh": "几年后，围绕 app/ 目录诞生了第二套路由系统。一个文件夹可以描述共享布局和多个嵌套页面。最初那个想法仍然清晰可见，扫一眼文件树，就知道读者能去哪些地方。"
+      },
+      "source": "router"
+    }
+  ],
+  "events": [
+    {
+      "date": "2016-10-25",
+      "text": {
+        "en": "The team opens the framework powering its own website.",
+        "zh": "团队把支撑自家网站的框架开源。"
+      },
+      "source": "launch"
+    },
+    {
+      "date": "2020-03-09",
+      "text": {
+        "en": "Next.js 9.3 introduces getStaticProps for fetching data at build time.",
+        "zh": "Next.js 9.3 引入 getStaticProps，在构建时获取数据。"
+      },
+      "source": "static"
+    },
+    {
+      "date": "2023-05-04",
+      "text": {
+        "en": "Next.js 13.4 marks the App Router stable for production.",
+        "zh": "Next.js 13.4 将 App Router 标记为可用于生产环境的稳定功能。"
+      },
+      "source": "router"
+    }
+  ],
+  "then": [
+    {
+      "en": "Routes from files in pages/",
+      "zh": "由 pages/ 下的文件生成路由"
+    },
+    {
+      "en": "Hot code reloading",
+      "zh": "代码热重载"
+    },
+    {
+      "en": "Per-page bundles",
+      "zh": "按页面打包"
+    }
+  ],
+  "thenSource": "early",
+  "now": [
+    {
+      "en": "Shared layouts and nested routes",
+      "zh": "共享布局与嵌套路由"
+    },
+    {
+      "en": "React Server Components",
+      "zh": "React 服务端组件"
+    },
+    {
+      "en": "Streaming with Suspense",
+      "zh": "配合 Suspense 流式渲染"
+    }
+  ],
+  "nowSource": "router",
+  "note": {
+    "en": "Choose a deliberately odd dependency for your next demo. It makes the question “Why did this page download that?” surprisingly easy to ask.",
+    "zh": "给示例挑一个有点古怪的依赖。这样一来，读者很容易就会追问，为什么这个页面要下载它？"
+  },
+  "sources": {
+    "launch": {
+      "title": "Next.js",
+      "url": "https://vercel.com/blog/next"
+    },
+    "static": {
+      "title": "Next.js 9.3",
+      "url": "https://nextjs.org/blog/next-9-3"
+    },
+    "router": {
+      "title": "Next.js 13.4",
+      "url": "https://nextjs.org/blog/next-13-4"
+    }
+  }
+}

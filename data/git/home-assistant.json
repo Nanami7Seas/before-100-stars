@@ -1,0 +1,292 @@
+{
+  "repo": "home-assistant/core",
+  "defaultBranch": "dev",
+  "capturedAt": "2026-12-12T04:53:02.890Z",
+  "snapshots": [
+    {
+      "id": "first",
+      "sha": "d55e4d53cccc9123d03f45c53441e7cbfc58e515",
+      "committedAt": "2013-09-17T07:32:51.000Z",
+      "subject": "Initial commit",
+      "files": 17,
+      "tree": [
+        ".gitignore",
+        "README.md",
+        "app/Dependencies.py",
+        "app/EventBus.py",
+        "app/Logging.py",
+        "app/StateMachine.py",
+        "app/__init__.py",
+        "app/actor/HueTrigger.py",
+        "app/actor/__init__.py",
+        "app/observer/DeviceTracker.py",
+        "app/observer/Timer.py",
+        "app/observer/TomatoDeviceScanner.py",
+        "app/observer/WeatherWatcher.py",
+        "app/observer/__init__.py",
+        "app/util.py",
+        "home-assistant.conf.default",
+        "start.py"
+      ],
+      "lines": 370,
+      "sourceFiles": 14,
+      "languages": {
+        "Python": 370
+      },
+      "commits": 1,
+      "contributors": 1,
+      "readme": {
+        "path": "README.md",
+        "blob": "b0e1d9698a70db0ff49c42707ee61956eb628d43",
+        "bytes": 3181
+      },
+      "code": {
+        "path": "start.py",
+        "blob": "d86dc109d4a6df2731b28a23af697f4e19bb8cb6",
+        "bytes": 845
+      }
+    },
+    {
+      "id": "early",
+      "sha": "f4c77c85bdda261abf04ea1a87bfc7df739234a7",
+      "committedAt": "2014-04-18T04:57:01.000Z",
+      "subject": "Now using PyWemo instead of Ouimeaux to control WeMo",
+      "files": 34,
+      "tree": [
+        ".gitignore",
+        ".gitmodules",
+        "LICENSE",
+        "README.md",
+        "android-tasker/Home_Assistant.apk",
+        "android-tasker/Home_Assistant.prj.xml",
+        "docs/architecture.png",
+        "docs/screenshot-android-tasker.png",
+        "docs/screenshot-debug-interface.png",
+        "docs/states.png",
+        "home-assistant.conf.default",
+        "homeassistant/__init__.py",
+        "homeassistant/bootstrap.py",
+        "homeassistant/components/__init__.py",
+        "homeassistant/components/browser.py",
+        "homeassistant/components/chromecast.py",
+        "homeassistant/components/device_sun_light_trigger.py",
+        "homeassistant/components/device_tracker.py",
+        "homeassistant/components/downloader.py",
+        "homeassistant/components/group.py",
+        "homeassistant/components/httpinterface/__init__.py",
+        "homeassistant/components/httpinterface/www_static/favicon.ico",
+        "homeassistant/components/httpinterface/www_static/style.css",
+        "homeassistant/components/keyboard.py",
+        "homeassistant/components/light/__init__.py",
+        "homeassistant/components/light/light_profiles.csv",
+        "homeassistant/components/sun.py",
+        "homeassistant/components/wemo.py",
+        "homeassistant/external/__init__.py",
+        "homeassistant/remote.py",
+        "homeassistant/test.py",
+        "homeassistant/util.py",
+        "run_tests",
+        "start.py"
+      ],
+      "lines": 3042,
+      "sourceFiles": 17,
+      "languages": {
+        "Python": 3042
+      },
+      "commits": 212,
+      "contributors": 1,
+      "readme": {
+        "path": "README.md",
+        "blob": "5ae5de1cf84637376fe5f370166cecf18cd94c75",
+        "bytes": 10420,
+        "text": "Home Assistant\n==============\n\nHome Assistant is a home automation platform running on Python 3. It provides modules that observe and trigger actors to do various tasks.\n\nIt is currently able to do the following things:\n * Track if devices are home by monitoring connected devices to a wireless router (currently supporting modern Netgear routers or routers running Tomato firmware)\n * Track and control lights\n * Track and control WeMo switches\n * Track and control Chromecasts\n * Turn on the lights when people get home when the sun is setting or has set\n * Slowly turn on the lights to compensate for light loss when the sun sets and people are home\n * Turn off lights and connected devices when everybody leaves the house\n * Download files to the host machine\n * Open a url in the default browser at the host machine\n * Simulate key presses on the host for Play/Pause, Next track, Prev track, Volume up, Volume Down\n * Controllable via a REST API and web interface\n * Support for remoting Home Assistant instances through a Python API\n * Android Tasker project to control Home Assistant from your phone and report charging state.\n\n![screenshot-states](https://raw.github.com/balloob/home-assistant/master/docs/states.png)\n\nCurrent compatible devices:\n * [WeMo switches](http://www.belkin.com/us/Products/home-automation/c/wemo-home-automation/)\n * [Philips Hue](http://meethue.com)\n * [Google Chromecast](http://www.google.com/intl/en/chrome/devices/chromecast)\n * Wireless router running [Tomato firmware](http://www.polarcloud.com/tomato)\n * Netgear wireless routers (tested with R6300)\n\nThe system is built modular so support for other devices or actions can be implemented easily.\n\nInstallation instructions\n-------------------------\n* The core depends on [PyEphem](http://rhodesmill.org/pyephem/) and [Requests](http://python-requests.org). Depending on the components you would like to use you will need [PHue](https://github.com/studioimaginaire/phue) for Philips Hue support and [PyChromecast](https://github.com/balloob/pychromecast) for Chromecast support. Install these using `pip install pyephem requests phue pychromecast`.\n* Clone the repository and pull in the submodules `git clone --recursive https://github.com/balloob/home-assistant.git`\n* Copy home-assistant.conf.default to home-assistant.conf and adjust the config values to match your setup.\n  * For Tomato you will have to not only setup your host, username and password but also a http_id. The http_id can be retrieved by going to the admin console of your router, view the source of any of the pages and search for `http_id`.\n* If you want to use Hue, setup PHue by running `python -m phue --host HUE_BRIDGE_IP_ADDRESS` from the commandline and follow the instructions.\n* While running the script it will create and maintain a file called `known_devices.csv` which will contain the detected devices. Adjust the track variable for the devices you want the script to act on and restart the script or call the service `device_tracker/reload_devices_csv`.\n\nDone. Start it now by running `python start.py`\n\nWeb interface and API\n---------------------\nHome Assistent runs a webserver accessible on port 8123. \n\n  * At http://localhost:8123/ it will provide a debug interface showing the current state of the system and an overview of registered services.\n  * At http://localhost:8123/api/ it provides a password protected API.\n\nA screenshot of the debug interface:\n![screenshot-debug-interface](https://raw.github.com/balloob/home-assistant/master/docs/screenshot-debug-interface.png)\n\nAll API calls have to be accompanied by an 'api_password' parameter (as specified in `home-assistant.conf`) and will\nreturn JSON encoded objects. If successful calls will return status code 200 or 201.\n\nOther status codes that can occur are:\n - 400 (Bad Request)\n - 401 (Unauthorized)\n - 404 (Not Found)\n - 405 (Method not allowed)\n\nThe api supports the following actions:\n\n**/api/states - GET**<br>\nReturns a list of entity ids for which a state is available\n\n```json\n{\n    \"entity_ids\": [\n        \"Paulus_Nexus_4\", \n        \"weather.sun\", \n        \"all_devices\"\n    ]\n}\n```\n\n**/api/events - GET**<br>\nReturns a dict with as keys the events and as value the number of listeners.\n\n```json\n{\n    \"event_listeners\": {\n      \"state_changed\": 5,\n      \"time_changed\": 2\n    }  \n}\n```\n\n**/api/services - GET**<br>\nReturns a dict with as keys the domain and as value a list of published services.\n\n```json\n{\n    \"services\": {\n      \"browser\": [\n          \"browse_url\"\n      ],\n      \"keyboard\": [\n          \"volume_up\",\n          \"volume_down\"\n      ]\n    }  \n}\n```\n\n**/api/states/&lt;entity_id>** - GET<br>\nReturns the current state from an entity\n\n```json\n{\n    \"attributes\": {\n        \"next_rising\": \"07:04:15 29-10-2013\", \n        \"next_setting\": \"18:00:31 29-10-2013\"\n    }, \n    \"entity_id\": \"weather.sun\", \n    \"last_changed\": \"23:24:33 28-10-2013\", \n    \"state\": \"below_horizon\"\n}\n```\n\n**/api/states/&lt;entity_id>** - POST<br>\nUpdates the current state of an entity. Returns status code 201 if successful with location header of updated resource and the new state in the body.<br>\nparameter: new_state - string<br>\noptional parameter: attributes - JSON encoded object\n\n```json\n{\n    \"attributes\": {\n        \"next_rising\": \"07:04:15 29-10-2013\", \n        \"next_setting\": \"18:00:31 29-10-2013\"\n    }, \n    \"entity_id\": \"weather.sun\", \n    \"last_changed\": \"23:24:33 28-10-2013\", \n    \"state\": \"below_horizon\"\n}\n```\n\n**/api/events/&lt;event_type>** - POST<br>\nFires an event with event_type<br>\noptional parameter: event_data - JSON encoded object\n\n```json\n{\n    \"message\": \"Event download_file fired.\"\n}\n```\n\n**/api/services/&lt;domain>/&lt;service>** - POST<br>\nCalls a service within a specific domain.<br>\noptional parameter: service_data - JSON encoded object\n\n```json\n{\n    \"message\": \"Service keyboard/volume_up called.\"\n}\n```\n\nAndroid remote control\n----------------------\n\nAn app has been built using [Tasker for Android](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm) that:\n\n * Provides buttons to control the lights and the chromecast\n * Reports the charging state and battery level of the phone\n\nThe [APK](https://raw.github.com/balloob/home-assistant/master/android-tasker/Home_Assistant.apk) and [Tasker project XML](https://raw.github.com/balloob/home-assistant/master/android-tasker/Home_Assistant.prj.xml) can be found in [/android-tasker/](https://github.com/balloob/home-assistant/tree/master/android-tasker)\n\n![screenshot-android-tasker.jpg](https://raw.github.com/balloob/home-assistant/master/docs/screenshot-android-tasker.png)\n\nArchitecture\n------------\nThe core of Home Assistant exists of two parts; a Bus for calling services and firing events and a State Machine that keeps track of the state of things.\n\n![screenshot-android-tasker.jpg](https://raw.github.com/balloob/home-assistant/master/docs/architecture.png)\n\nFor example to control the lights there are two components. One is the device_tracker that polls the wireless router for connected devices and updates the state of the tracked devices in the State Machine to be either 'Home' or 'Not Home'.\n\nWhen a state is changed a state_changed event is fired for which the device_sun_light_trigger component is listening. Based on the new state of the device combined with the state of the sun it will decide if it should turn the lights on or off:\n\n    In the event that the state of device 'Paulus Nexus 5' changes to the 'Home' state:\n      If the sun has set and the lights are not on:\n        Turn on the lights\n    \n    In the event that the combined state of all tracked devices changes to 'Not Home':\n      If the lights are on:\n        Turn off the lights\n        \n    In the event of the sun setting:\n      If the lights are off and the combined state of all tracked device equals 'Home':\n        Turn on the lights\n\nBy using the Bus as a central communication hub between components it is easy to replace components or add functionality. For example if you would want to change the way devices are detected you only have to write a component that updates the device states in the State Machine.\n\n### Components\n\n**sun**\nTracks the state of the sun and when the next sun rising and setting will occur.\nDepends on: latitude and longitude\nAction: maintains state of `weather.sun` including attributes `next_rising` and `next_setting`\n\n**device_tracker**\nKeeps track of which devices are currently home.\nAction: sets the state per device and maintains a combined state called `all_devices`. Keeps track of known devices in the file `known_devices.csv`. \n\n**Light**\nKeeps track which lights are turned on and can control the lights.\n\n**WeMo**\nKeeps track which WeMo switches are in the network and allows you to control them.\n\n**device_sun_light_trigger**\nTurns lights on or off using a light control component based on state of the sun and devices that are home.\nDepends on: light control, track_sun, DeviceTracker\nAction: \n * Turns lights off when all devices leave home. \n * Turns lights on when a device is home while sun is setting. \n * Turns lights on when a device gets home after sun set.\n\nRegisters services `light_control/turn_light_on` and `light_control/turn_light_off` to turn a or all lights on or off.\n\nOptional service data:\n  - `light_id` - only act on specific light. Else targets all.\n  - `transition_seconds` - seconds to take to swithc to new state.\n\n**chromecast**\nRegisters three services to start playing YouTube video's on the ChromeCast.\n\nService `chromecast/play_youtube_video` starts playing the specified video on the YouTube app on the ChromeCast. Specify video using `video` in service_data.\n\nService `chromecast/start_fireplace` will start a YouTube movie simulating a fireplace and the `chromecast/start_epic_sax` service will start playing Epic Sax Guy 10h version.\n\n**media_buttons**\nRegisters services that will simulate key presses on the keyboard. It currently offers the following Buttons as a Service (BaaS): `keyboard/volume_up`, `keyboard/volume_down` and `keyboard/media_play_pause`\nThis actor depends on: PyUserInput\n\n**downloader**\nRegisters service `downloader/download_file` that will download files. File to download is specified in the `url` field in the service data.\n\n**browser**\nRegisters service `browser/browse_url` that opens `url` as specified in event_data in the system default browser.\n"
+      },
+      "code": {
+        "path": "homeassistant/bootstrap.py",
+        "blob": "48933f8c87c5eff881a2674670094c5018714fcb",
+        "bytes": 6433,
+        "text": "\"\"\"\nProvides methods to bootstrap a home assistant instance.\n\"\"\"\n\nimport importlib\nimport configparser\nimport logging\n\nimport homeassistant as ha\nimport homeassistant.components as components\n\n\n# pylint: disable=too-many-branches,too-many-locals,too-many-statements\ndef from_config_file(config_path):\n    \"\"\" Starts home assistant with all possible functionality\n        based on a config file. \"\"\"\n\n    # Setup the logging for home assistant.\n    logging.basicConfig(level=logging.INFO)\n\n    # Log errors to a file\n    err_handler = logging.FileHandler(\"home-assistant.log\",\n                                      mode='w', delay=True)\n    err_handler.setLevel(logging.ERROR)\n    err_handler.setFormatter(\n        logging.Formatter('%(asctime)s %(name)s: %(message)s',\n                          datefmt='%H:%M %d-%m-%y'))\n    logging.getLogger('').addHandler(err_handler)\n\n    # Start the actual bootstrapping\n    logger = logging.getLogger(__name__)\n\n    statusses = []\n\n    # Read config\n    config = configparser.ConfigParser()\n    config.read(config_path)\n\n    # Init core\n    bus = ha.Bus()\n    statemachine = ha.StateMachine(bus)\n\n    has_opt = config.has_option\n    get_opt = config.get\n    has_section = config.has_section\n    add_status = lambda name, result: statusses.append((name, result))\n    load_module = lambda module: importlib.import_module(\n        'homeassistant.components.'+module)\n\n    def get_opt_safe(section, option, default=None):\n        \"\"\" Failure proof option retriever. \"\"\"\n        try:\n            return config.get(section, option)\n        except (configparser.NoSectionError, configparser.NoOptionError):\n            return default\n\n    # Device scanner\n    dev_scan = None\n\n    try:\n        # For the error message if not all option fields exist\n        opt_fields = \"host, username, password\"\n\n        if has_section('device_tracker.tomato'):\n            device_tracker = load_module('device_tracker')\n\n            dev_scan_name = \"Tomato\"\n            opt_fields += \", http_id\"\n\n            dev_scan = device_tracker.TomatoDeviceScanner(\n                get_opt('device_tracker.tomato', 'host'),\n                get_opt('device_tracker.tomato', 'username'),\n                get_opt('device_tracker.tomato', 'password'),\n                get_opt('device_tracker.tomato', 'http_id'))\n\n        elif has_section('device_tracker.netgear'):\n            device_tracker = load_module('device_tracker')\n\n            dev_scan_name = \"Netgear\"\n\n            dev_scan = device_tracker.NetgearDeviceScanner(\n                get_opt('device_tracker.netgear', 'host'),\n                get_opt('device_tracker.netgear', 'username'),\n                get_opt('device_tracker.netgear', 'password'))\n\n    except configparser.NoOptionError:\n        # If one of the options didn't exist\n        logger.exception((\"Error initializing {}DeviceScanner, \"\n                          \"could not find one of the following config \"\n                          \"options: {}\".format(dev_scan_name, opt_fields)))\n\n",
+        "truncated": true
+      },
+      "license": {
+        "path": "LICENSE",
+        "notice": "90659db00593b213046e16ab1a135736bfff4533997f9e21f7356125c5f5a5a8"
+      }
+    },
+    {
+      "id": "release",
+      "tag": "2020.12.0",
+      "sha": "3600dec6e0da53a34e6b0629c622e1016bc6bae9",
+      "committedAt": "2020-12-13T21:21:47.000Z",
+      "subject": "Merge pull request #44175 from home-assistant/rc",
+      "files": 15132,
+      "tree": [
+        ".coveragerc",
+        ".devcontainer/",
+        ".dockerignore",
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        ".hadolint.yaml",
+        ".ignore",
+        ".pre-commit-config.yaml",
+        ".prettierignore",
+        ".readthedocs.yml",
+        ".travis.yml",
+        ".vscode/",
+        ".yamllint",
+        "CLA.md",
+        "CODEOWNERS",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "Dockerfile",
+        "Dockerfile.dev",
+        "LICENSE.md",
+        "MANIFEST.in",
+        "README.rst",
+        "azure-pipelines-ci.yml",
+        "azure-pipelines-release.yml",
+        "azure-pipelines-translation.yml",
+        "azure-pipelines-wheels.yml",
+        "build.json",
+        "codecov.yml",
+        "docs/",
+        "homeassistant/",
+        "machine/",
+        "pyproject.toml",
+        "requirements.txt",
+        "requirements_all.txt",
+        "requirements_docs.txt",
+        "requirements_test.txt",
+        "requirements_test_all.txt",
+        "requirements_test_pre_commit.txt",
+        "rootfs/",
+        "script/",
+        "setup.cfg",
+        "setup.py",
+        "tests/",
+        "tox.ini"
+      ],
+      "treePartial": true,
+      "lines": 421216,
+      "sourceFiles": 3641,
+      "languages": {
+        "Python": 421200,
+        "Shell": 16
+      },
+      "commits": 31987,
+      "contributors": 2495,
+      "manifest": {
+        "path": "pyproject.toml"
+      },
+      "readme": {
+        "path": "README.rst",
+        "blob": "0de30d43c650f0d2785a4ecda6ac1f41621fd3e3",
+        "bytes": 1728,
+        "redacted": true,
+        "text": "Home Assistant |Chat Status|\n=================================================================================\n\nOpen source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.\n\nCheck out `home-assistant.io <https://home-assistant.io>`__ for `a\ndemo <https://home-assistant.io/demo/>`__, `installation instructions <https://home-assistant.io/getting-started/>`__,\n`tutorials <https://home-assistant.io/getting-started/automation-2/>`__ and `documentation <https://home-assistant.io/docs/>`__.\n\n|screenshot-states|\n\nFeatured integrations\n---------------------\n\n|screenshot-components|\n\nThe system is built using a modular approach so support for other devices or actions can be implemented easily. See also the `section on architecture <https://developers.home-assistant.io/docs/en/architecture_index.html>`__ and the `section on creating your own\ncomponents <https://developers.home-assistant.io/docs/en/creating_component_index.html>`__.\n\nIf you run into issues while using Home Assistant or during development\nof a component, check the `Home Assistant help section <https://home-assistant.io/help/>`__ of our website for further help and information.\n\n.. |Chat Status| image:: https://img.shields.io/discord/330944238910963714.svg\n   :target: https://discord.gg/[redacted]\n.. |screenshot-states| image:: https://raw.github.com/home-assistant/home-assistant/master/docs/screenshots.png\n   :target: https://home-assistant.io/demo/\n.. |screenshot-components| image:: https://raw.github.com/home-assistant/home-assistant/dev/docs/screenshot-components.png\n   :target: https://home-assistant.io/integrations/\n"
+      },
+      "code": {
+        "path": "homeassistant/core.py",
+        "blob": "9eeaf6fcccac6e18310fbd0dafa9ddb6e2e47398",
+        "bytes": 58726,
+        "text": "\"\"\"\nCore components of Home Assistant.\n\nHome Assistant is a Home Automation framework for observing the state\nof entities and react to changes.\n\"\"\"\nimport asyncio\nimport datetime\nimport enum\nimport functools\nfrom ipaddress import ip_address\nimport logging\nimport os\nimport pathlib\nimport re\nimport threading\nfrom time import monotonic\nfrom types import MappingProxyType\nfrom typing import (\n    TYPE_CHECKING,\n    Any,\n    Awaitable,\n    Callable,\n    Collection,\n    Coroutine,\n    Dict,\n    Iterable,\n    List,\n    Mapping,\n    Optional,\n    Set,\n    TypeVar,\n    Union,\n    cast,\n)\n\nimport attr\nimport voluptuous as vol\nimport yarl\n\nfrom homeassistant import block_async_io, loader, util\nfrom homeassistant.const import (\n    ATTR_DOMAIN,\n    ATTR_FRIENDLY_NAME,\n    ATTR_NOW,\n    ATTR_SECONDS,\n    ATTR_SERVICE,\n    ATTR_SERVICE_DATA,\n    CONF_UNIT_SYSTEM_IMPERIAL,\n    EVENT_CALL_SERVICE,\n    EVENT_CORE_CONFIG_UPDATE,\n    EVENT_HOMEASSISTANT_CLOSE,\n    EVENT_HOMEASSISTANT_FINAL_WRITE,\n    EVENT_HOMEASSISTANT_START,\n    EVENT_HOMEASSISTANT_STARTED,\n    EVENT_HOMEASSISTANT_STOP,\n    EVENT_SERVICE_REGISTERED,\n    EVENT_SERVICE_REMOVED,\n    EVENT_STATE_CHANGED,\n    EVENT_TIME_CHANGED,\n    EVENT_TIMER_OUT_OF_SYNC,\n    LENGTH_METERS,\n    MATCH_ALL,\n    __version__,\n)\nfrom homeassistant.exceptions import (\n    HomeAssistantError,\n    InvalidEntityFormatError,\n    InvalidStateError,\n    ServiceNotFound,\n    Unauthorized,\n)\nfrom homeassistant.util import location, network\nfrom homeassistant.util.async_ import fire_coroutine_threadsafe, run_callback_threadsafe\nimport homeassistant.util.dt as dt_util\nfrom homeassistant.util.thread import fix_threading_exception_logging\nfrom homeassistant.util.timeout import TimeoutManager\nfrom homeassistant.util.unit_system import IMPERIAL_SYSTEM, METRIC_SYSTEM, UnitSystem\nimport homeassistant.util.uuid as uuid_util\n\n# Typing imports that create a circular dependency\nif TYPE_CHECKING:\n    from homeassistant.auth import AuthManager\n    from homeassistant.components.http import HomeAssistantHTTP\n    from homeassistant.config_entries import ConfigEntries\n\n\nblock_async_io.enable()\nfix_threading_exception_logging()\n\nT = TypeVar(\"T\")\n_UNDEF: dict = {}\n# pylint: disable=invalid-name\nCALLABLE_T = TypeVar(\"CALLABLE_T\", bound=Callable)\nCALLBACK_TYPE = Callable[[], None]\n# pylint: enable=invalid-name\n\nCORE_STORAGE_KEY = \"core.config\"\nCORE_STORAGE_VERSION = 1\n\nDOMAIN = \"homeassistant\"\n\n# How long to wait to log tasks that are blocking\nBLOCK_LOG_TIMEOUT = 60\n\n# How long we wait for the result of a service call\nSERVICE_CALL_LIMIT = 10  # seconds\n\n# Source of core configuration\nSOURCE_DISCOVERED = \"discovered\"\nSOURCE_STORAGE = \"storage\"\nSOURCE_YAML = \"yaml\"\n\n# How long to wait until things that run on startup have to finish.\nTIMEOUT_EVENT_START = 15\n\n_LOGGER = logging.getLogger(__name__)\n\n\ndef split_entity_id(entity_id: str) -> List[str]:\n    \"\"\"Split a state entity_id into domain, object_id.\"\"\"\n    return entity_id.split(\".\", 1)\n\n\nVALID_ENTITY_ID = re.compile(r\"^(?!.+__)(?!_)[\\da-z_]+(?<!_)\\.(?!_)[\\da-z_]+(?<!_)$\")\n",
+        "truncated": true
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "notice": "2375794599eeff18280b3514640fb4ef81ceacde05f31b1729b442687df56ddd"
+      }
+    },
+    {
+      "id": "now",
+      "sha": "3ca27646d32954a7e31c490ecd71a5b817aff29e",
+      "committedAt": "2026-12-12T00:04:21.000Z",
+      "subject": "Fix ViCare sensor snapshot for disabled PV string voltage sensors (#197931)",
+      "files": 31762,
+      "tree": [
+        ".claude/",
+        ".core_files.yaml",
+        ".devcontainer/",
+        ".dockerignore",
+        ".git-blame-ignore-revs",
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        ".hadolint.yaml",
+        ".pre-commit-config.yaml",
+        ".prettierignore",
+        ".prettierrc.js",
+        ".python-version",
+        ".strict-typing",
+        ".vscode/",
+        ".yamllint",
+        "AGENTS.md",
+        "AI_POLICY.md",
+        "CLA.md",
+        "CODEOWNERS",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "Dockerfile",
+        "Dockerfile.dev",
+        "LICENSE.md",
+        "MANIFEST.in",
+        "README.rst",
+        "benchmarks/",
+        "codecov.yml",
+        "homeassistant/",
+        "machine/",
+        "mypy.ini",
+        "mypy_plugins/",
+        "packages/",
+        "pyproject.toml",
+        "requirements.txt",
+        "requirements_all.txt",
+        "requirements_test.txt",
+        "requirements_test_pre_commit.txt",
+        "rootfs/",
+        "script/",
+        "stubs/",
+        "tests/"
+      ],
+      "treePartial": true,
+      "lines": 1538577,
+      "sourceFiles": 11506,
+      "languages": {
+        "Python": 1538498,
+        "Shell": 55,
+        "JavaScript": 24
+      },
+      "commits": 128281,
+      "contributors": 6303,
+      "manifest": {
+        "path": "pyproject.toml",
+        "name": "homeassistant",
+        "version": "2027.1.0.dev0",
+        "description": "Open-source home automation platform running on Python 3.",
+        "dependencies": 52
+      },
+      "readme": {
+        "path": "README.rst",
+        "blob": "4125a7ffbc53e65bad8efae56e947e6233e61710",
+        "bytes": 1964,
+        "text": "Home Assistant |Chat Status|\n=================================================================================\n\nOpen source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts. Perfect to run on a Raspberry Pi or a local server.\n\nCheck out `home-assistant.io <https://home-assistant.io>`__ for `a\ndemo <https://demo.home-assistant.io>`__, `installation instructions <https://home-assistant.io/getting-started/>`__,\n`tutorials <https://home-assistant.io/getting-started/automation/>`__ and `documentation <https://home-assistant.io/docs/>`__.\n\n|screenshot-states|\n\nFeatured integrations\n---------------------\n\n|screenshot-integrations|\n\nThe system is built using a modular approach so support for other devices or actions can be implemented easily. See also the `section on architecture <https://contributors.home-assistant.io/architecture/big-picture/>`__ and the `section on creating your own\ncomponents <https://contributors.home-assistant.io/core/integrations/create/>`__.\n\nIf you run into issues while using Home Assistant or during development\nof a component, check the `Home Assistant help section <https://home-assistant.io/help/>`__ of our website for further help and information.\n\n|ohf-logo|\n\n.. |Chat Status| image:: https://img.shields.io/discord/330944238910963714.svg\n   :target: https://www.home-assistant.io/join-chat/\n.. |screenshot-states| image:: https://raw.githubusercontent.com/home-assistant/core/dev/.github/assets/screenshot-states.png\n   :target: https://demo.home-assistant.io\n.. |screenshot-integrations| image:: https://raw.githubusercontent.com/home-assistant/core/dev/.github/assets/screenshot-integrations.png\n   :target: https://home-assistant.io/integrations/\n.. |ohf-logo| image:: https://www.openhomefoundation.org/badges/home-assistant.png\n   :alt: Home Assistant - A project from the Open Home Foundation\n   :target: https://www.openhomefoundation.org/\n"
+      },
+      "code": {
+        "path": "homeassistant/core.py",
+        "blob": "e7d1f850f369256f2926926d2a2524d6cf4fc2c3",
+        "bytes": 106644,
+        "text": "\"\"\"Core components of Home Assistant.\n\nHome Assistant is a Home Automation framework for observing the state\nof entities and react to changes.\n\"\"\"\n\nfrom annotationlib import Format\nimport asyncio\nfrom collections import UserDict, defaultdict, deque\nfrom collections.abc import (\n    Callable,\n    Collection,\n    Coroutine,\n    Iterable,\n    KeysView,\n    Mapping,\n    ValuesView,\n)\nimport concurrent.futures\nfrom dataclasses import dataclass\nimport datetime as dt\nimport enum\nimport functools\nimport inspect\nimport logging\nimport operator\nimport re\nimport threading\nimport time\nfrom time import monotonic\nfrom typing import (\n    TYPE_CHECKING,\n    Any,\n    Final,\n    Generic,\n    NotRequired,\n    Self,\n    TypedDict,\n    TypeVar,\n    cast,\n    final,\n    overload,\n    override,\n)\n\nimport probatio\nfrom propcache.api import cached_property, under_cached_property\n\n# 'typing_extensions.sentinel' is not supported by Pylance yet, requires >2026.4.1\n# Use temporary alias to make the switch easier later.\nfrom typing_extensions import Sentinel as sentinel\n\nfrom . import util\nfrom .const import (\n    ATTR_DOMAIN,\n    ATTR_SERVICE,\n    ATTR_SERVICE_DATA,\n    COMPRESSED_STATE_ATTRIBUTES,\n    COMPRESSED_STATE_CONTEXT,\n    COMPRESSED_STATE_LAST_CHANGED,\n    COMPRESSED_STATE_LAST_UPDATED,\n    COMPRESSED_STATE_STATE,\n    EVENT_CALL_SERVICE,\n    EVENT_CORE_CONFIG_UPDATE,\n    EVENT_HOMEASSISTANT_CLOSE,\n    EVENT_HOMEASSISTANT_FINAL_WRITE,\n    EVENT_HOMEASSISTANT_START,\n    EVENT_HOMEASSISTANT_STARTED,\n    EVENT_HOMEASSISTANT_STOP,\n    EVENT_LOGGING_CHANGED,\n    EVENT_SERVICE_REGISTERED,\n    EVENT_SERVICE_REMOVED,\n    EVENT_STATE_CHANGED,\n    EVENT_STATE_REPORTED,\n    MATCH_ALL,\n    MAX_EXPECTED_ENTITY_IDS,\n    MAX_LENGTH_EVENT_EVENT_TYPE,\n    MAX_LENGTH_STATE_STATE,\n    STATE_UNKNOWN,\n    EntityStateAttribute,\n    __version__,\n)\nfrom .exceptions import (\n    HomeAssistantError,\n    InvalidEntityFormatError,\n    InvalidStateError,\n    MaxLengthExceeded,\n    ServiceNotFound,\n    ServiceValidationError,\n    Unauthorized,\n)\nfrom .helpers.json import json_bytes, json_fragment\nfrom .helpers.typing import VolSchemaType\nfrom .util import dt as dt_util\nfrom .util.async_ import (\n    cancelling,\n    create_eager_task,\n    get_scheduled_timer_handles,\n    run_callback_threadsafe,\n    shutdown_run_callback_threadsafe,\n)\nfrom .util.event_type import EventType\nfrom .util.executor import InterruptibleThreadPoolExecutor\nfrom .util.hass_dict import HassDict\nfrom .util.json import JsonObjectType\nfrom .util.read_only_dict import ReadOnlyDict\nfrom .util.timeout import TimeoutManager\nfrom .util.ulid import ulid_at_time, ulid_now\n\n# Typing imports that create a circular dependency\nif TYPE_CHECKING:\n    from .auth import AuthManager\n    from .components.http import HomeAssistantHTTP\n    from .config_entries import ConfigEntries\n    from .helpers.entity import StateInfo\n\nSTOPPING_STAGE_SHUTDOWN_TIMEOUT = 20\nSTOP_STAGE_SHUTDOWN_TIMEOUT = 100\nFINAL_WRITE_STAGE_SHUTDOWN_TIMEOUT = 60\nCLOSE_STAGE_SHUTDOWN_TIMEOUT = 30\n\n\n_SENTINEL = sentinel(\"_SENTINEL\")\n",
+        "truncated": true
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "notice": "2375794599eeff18280b3514640fb4ef81ceacde05f31b1729b442687df56ddd"
+      }
+    }
+  ],
+  "notices": {
+    "90659db00593b213046e16ab1a135736bfff4533997f9e21f7356125c5f5a5a8": "LICENSE\n\nThe MIT License (MIT)\n\nCopyright (c) 2013 Paulus Schoutsen\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+    "2375794599eeff18280b3514640fb4ef81ceacde05f31b1729b442687df56ddd": "LICENSE.md\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n"
+  }
+}
