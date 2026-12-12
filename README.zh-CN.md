@@ -11,7 +11,7 @@
 **看看熟悉的开源项目最初是什么模样，也能回到自己仓库的起点。**
 
 <!-- demo:start -->
-[观看时间机器](#时间机器) · [查看公开仓库实例](#探索自己的仓库) · [本地运行](#本地运行)
+[在线体验](https://nanami7seas.github.io/before-100-stars/zh/) · [一颗星的 React](https://nanami7seas.github.io/before-100-stars/zh/project/react/) · [探索公开仓库](https://nanami7seas.github.io/before-100-stars/zh/explore/) · [本地运行](#本地运行)
 <!-- demo:end -->
 
 **45 颗星**时，[Svelte 的 README](data/git/svelte.json) 除了标题就一句「Coming soon...」。翻开目录，273 个文件里已经有 **208 个**在 `test/` 下面。

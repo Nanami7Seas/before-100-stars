@@ -11,7 +11,7 @@
 **Discover how great software began. Explore the origins of your own.**
 
 <!-- demo:start -->
-[Watch the time machine](#the-time-machine) · [See a public repo lookup](#bring-a-repository) · [Run locally](#run-it)
+[Live demo](https://nanami7seas.github.io/before-100-stars/) · [React at one star](https://nanami7seas.github.io/before-100-stars/project/react/) · [Explore your repo](https://nanami7seas.github.io/before-100-stars/explore/) · [Run locally](#run-it)
 <!-- demo:end -->
 
 At **45 stars**, [Svelte’s README](data/git/svelte.json) was a heading and two words. “Coming soon...” Open the tree and you’ll find **208 of its 273 files** under `test/`.

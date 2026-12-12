@@ -2,7 +2,7 @@
 
 **12 December 2026** · [Exhibits and evidence](collection.md) · [Reproduction commands](architecture.md#quality-checks) · [Publication checklist](deploy.md) · [中文结论](#中文结论)
 
-This is a local release review. No public URL, repository, production monitoring or third-party endorsement is implied.
+The first edition is live in [English](https://nanami7seas.github.io/before-100-stars/) and [简体中文](https://nanami7seas.github.io/before-100-stars/zh/). The figures below distinguish the first GitHub Pages deployment from measurements on local production builds.
 
 ## Seven ways through the museum
 
@@ -26,7 +26,9 @@ This is a local release review. No public URL, repository, production monitoring
 
 ## Static release checks
 
-The target host is a public GitHub Free repository with GitHub Pages. All deployment tests here used local HTTP. The Pages and data workflows were checked without running them on GitHub. No remote deploy time, real hosted throughput or social network preview cache was measured.
+The [first Pages run](https://github.com/Nanami7Seas/before-100-stars/actions/runs/48954395089) published [31e41bb](https://github.com/Nanami7Seas/before-100-stars/commit/31e41bb4712728649f1e840b4a5efd63c3992fba) over HTTPS. It took 2 minutes 44 seconds from dispatch to completion, including 13 seconds in the deployment job. [CI on Linux](https://github.com/Nanami7Seas/before-100-stars/actions/runs/48954338725) passed in Chromium, Firefox and WebKit and completed the bilingual collection tour. The separate data refresh workflow was left idle.
+
+On the public site we opened the home page, React and the repository explorer in both languages. We downloaded a comparison poster and reopened the [same six shared paths](https://nanami7seas.github.io/before-100-stars/project/react/?tab=readme&view=compare&left=early&right=release&paths=both). Both social images for React, the badge, evidence, sitemap and notices loaded. A missing page returned HTTP 404. An exhausted anonymous GitHub quota returned the reset time while the collection remained available. These checks do not measure sustained throughput or social network caching.
 
 | Local production build | HTML documents including 404 | Social images | Internal links checked | Uncompressed bytes |
 | --- | ---: | ---: | ---: | ---: |
@@ -65,4 +67,6 @@ The [license review](credits.md#release-checks) included 348 checks against cach
 
 首发首页展示 6 个项目，可在本地搜索全部 31 份档案。每份档案均有一条低于 100 颗星的公开观测和可核对的默认分支提交。143 份快照对应 142 个不同的 Git 提交，可作 273 组项目内对比。在线查询只展示从当前公开历史可验证的信息，无法确定首次越过百星的时刻。
 
-根路径和项目子目录均通过三种浏览器检查，共执行 306 项。两种构建的英文首页 Lighthouse 性能均为 97 分，中文均为 98 分，无障碍与 SEO 均为 100 分。最大实测首页传输量约 517 KB。结果来自本地生产预览，尚未验证实际托管流量、线上部署耗时、社交平台缓存、真机或完整读屏体验。发布前请先核对[免费条件与部署步骤](deploy.md#中文速查)。
+根路径和项目子目录均通过三种浏览器检查，共执行 306 项。两种构建的英文首页 Lighthouse 性能均为 97 分，中文均为 98 分，无障碍与 SEO 均为 100 分。最大实测首页传输量约 517 KB。以上结果来自本地生产预览。
+
+[首次上线](https://github.com/Nanami7Seas/before-100-stars/actions/runs/48954395089)从触发到完成用时 2 分 44 秒，其中部署任务用时 13 秒。线上已验证中英文首页、React 档案、仓库探索入口、对比海报下载、分享链接、证据文件及 404 响应。GitHub 匿名请求额度耗尽时，页面显示恢复时间，馆藏仍可浏览。尚未验证持续高流量、社交平台缓存、真机或完整读屏体验。再次发布前请核对[免费条件与部署步骤](deploy.md#中文速查)。
